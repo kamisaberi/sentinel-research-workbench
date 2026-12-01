@@ -2,11 +2,11 @@
   "scenarios": {
     "01_substation_busbar_trip": {
       "Node_Only_MLP": {
-        "f1": 1.0,
-        "precision": 1.0,
-        "recall": 1.0,
-        "auroc": 1.0,
-        "fpr95_pct": 0.0
+        "f1": 0.5731,
+        "precision": 0.4571,
+        "recall": 0.768,
+        "auroc": 0.7929,
+        "fpr95_pct": 54.13
       },
       "Spatial_GCN": {
         "f1": 1.0,
@@ -16,20 +16,20 @@
         "fpr95_pct": 0.0
       },
       "Proposed_ST_Graph_Sentinel": {
-        "f1": 0.9647,
-        "precision": 0.9462,
-        "recall": 0.984,
-        "auroc": 0.999,
-        "fpr95_pct": 0.87
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "auroc": 1.0,
+        "fpr95_pct": 0.0
       }
     },
     "02_synchrophasor_grid_stability": {
       "Node_Only_MLP": {
-        "f1": 1.0,
-        "precision": 1.0,
-        "recall": 1.0,
-        "auroc": 1.0,
-        "fpr95_pct": 0.0
+        "f1": 0.5696,
+        "precision": 0.4466,
+        "recall": 0.786,
+        "auroc": 0.781,
+        "fpr95_pct": 50.33
       },
       "Spatial_GCN": {
         "f1": 1.0,
@@ -39,20 +39,20 @@
         "fpr95_pct": 0.0
       },
       "Proposed_ST_Graph_Sentinel": {
-        "f1": 0.9615,
-        "precision": 0.9259,
+        "f1": 1.0,
+        "precision": 1.0,
         "recall": 1.0,
-        "auroc": 0.9989,
-        "fpr95_pct": 0.93
+        "auroc": 1.0,
+        "fpr95_pct": 0.0
       }
     },
     "05_drinking_water_dosing_guard": {
       "Node_Only_MLP": {
-        "f1": 1.0,
-        "precision": 1.0,
-        "recall": 1.0,
-        "auroc": 1.0,
-        "fpr95_pct": 0.0
+        "f1": 0.5972,
+        "precision": 0.4609,
+        "recall": 0.848,
+        "auroc": 0.8108,
+        "fpr95_pct": 49.0
       },
       "Spatial_GCN": {
         "f1": 1.0,
@@ -62,20 +62,20 @@
         "fpr95_pct": 0.0
       },
       "Proposed_ST_Graph_Sentinel": {
-        "f1": 0.9615,
-        "precision": 0.9259,
+        "f1": 1.0,
+        "precision": 1.0,
         "recall": 1.0,
-        "auroc": 0.9989,
-        "fpr95_pct": 1.07
+        "auroc": 1.0,
+        "fpr95_pct": 0.0
       }
     },
     "12_cuas_drone_interceptor": {
       "Node_Only_MLP": {
-        "f1": 1.0,
-        "precision": 1.0,
-        "recall": 1.0,
-        "auroc": 1.0,
-        "fpr95_pct": 0.0
+        "f1": 0.5778,
+        "precision": 0.4426,
+        "recall": 0.832,
+        "auroc": 0.7907,
+        "fpr95_pct": 48.93
       },
       "Spatial_GCN": {
         "f1": 1.0,
@@ -85,19 +85,19 @@
         "fpr95_pct": 0.0
       },
       "Proposed_ST_Graph_Sentinel": {
-        "f1": 0.9615,
-        "precision": 0.9259,
+        "f1": 1.0,
+        "precision": 1.0,
         "recall": 1.0,
-        "auroc": 0.9989,
-        "fpr95_pct": 1.07
+        "auroc": 1.0,
+        "fpr95_pct": 0.0
       }
     }
   },
   "aggregate": {
     "Node_Only_MLP": {
-      "mean_f1": 1.0,
-      "mean_auroc": 1.0,
-      "mean_fpr95_pct": 0.0
+      "mean_f1": 0.5794,
+      "mean_auroc": 0.7938,
+      "mean_fpr95_pct": 50.6
     },
     "Spatial_GCN": {
       "mean_f1": 1.0,
@@ -105,27 +105,27 @@
       "mean_fpr95_pct": 0.0
     },
     "Proposed_ST_Graph_Sentinel": {
-      "mean_f1": 0.9623,
-      "mean_auroc": 0.9989,
-      "mean_fpr95_pct": 0.99
+      "mean_f1": 1.0,
+      "mean_auroc": 1.0,
+      "mean_fpr95_pct": 0.0
     }
   },
   "wilcoxon_stg_vs_mlp": {
-    "mean_a": 0.8693281592986271,
-    "mean_b": 0.8948230025711276,
-    "mean_diff": -0.025494843272500456,
-    "ci95_low": 0.7714624306816609,
-    "ci95_high": 0.9434089662167328,
-    "wilcoxon_stat": 18.0,
-    "p_value": 1.2586544090025306e-07
+    "mean_a": 0.9197343069618367,
+    "mean_b": 0.5638573272366824,
+    "mean_diff": 0.3558769797251543,
+    "ci95_low": 0.8203819612885564,
+    "ci95_high": 0.9942605946698285,
+    "wilcoxon_stat": 3.0,
+    "p_value": 4.4786933480982025e-08
   },
   "wilcoxon_stg_vs_gcn": {
-    "mean_a": 0.8693281592986271,
-    "mean_b": 0.8948230025711276,
-    "mean_diff": -0.025494843272500456,
-    "ci95_low": 0.7714624306816609,
-    "ci95_high": 0.9434089662167328,
-    "wilcoxon_stat": 18.0,
-    "p_value": 1.2586544090025306e-07
+    "mean_a": 0.9197343069618367,
+    "mean_b": 0.9197343069618367,
+    "mean_diff": 0.0,
+    "ci95_low": 0.8203819612885564,
+    "ci95_high": 0.9942605946698285,
+    "wilcoxon_stat": 0.0,
+    "p_value": 1.0
   }
 }
