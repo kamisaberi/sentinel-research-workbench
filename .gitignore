@@ -28,3 +28,11 @@ prop06_spatiotemporal_graph_gnn/data/*
 prop07_packet_mae_sequence_transformer/models/*
 prop07_packet_mae_sequence_transformer/results/*
 prop07_packet_mae_sequence_transformer/data/*
+
+
+
+
+
+prop08_causal_fault_vs_attack/models/*
+prop08_causal_fault_vs_attack/results/*
+prop08_causal_fault_vs_attack/data/*
