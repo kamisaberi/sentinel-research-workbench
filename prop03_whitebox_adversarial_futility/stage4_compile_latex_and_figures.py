@@ -40,7 +40,7 @@ def compile_prop03_latex(base_dir: Path) -> None:
 \small
 \begin{tabular}{@{}lccccc@{}}
 \toprule
-\textbf{Perturbation Budget ($\|\boldsymbol{\delta}\|_\infty$)} & \textbf{FGSM DNN Evasion} & \textbf{PGD-40 DNN Evasion} & \textbf{CW-$L_2$ DNN Evasion} & \textbf{Unshielded Physical Breach} & \textbf{Proposed CBF-Shielded Breach} \\ \midrule
+\textbf{Perturbation Budget ($\Vert\boldsymbol{\delta}\Vert_\infty$)} & \textbf{FGSM DNN Evasion} & \textbf{PGD-40 DNN Evasion} & \textbf{CW-$L_2$ DNN Evasion} & \textbf{Unshielded Physical Breach} & \textbf{Proposed CBF-Shielded Breach} \\ \midrule
 """ + "\n".join(rows) + r"""
 \bottomrule
 \end{tabular}
@@ -53,31 +53,38 @@ def compile_prop03_latex(base_dir: Path) -> None:
     c_cw = " ".join(f"({e},{sw['cw_l2'][f'eps_{e:.2f}']['mean_raw_dnn_evasion_pct']:.1f})" for e in EPSILONS)
     c_sh = " ".join(f"({e},{sw['pgd40'][f'eps_{e:.2f}']['mean_neuro_symbolic_phys_breach_pct']:.2f})" for e in EPSILONS)
 
-    tikz_fig = rf"""\begin{{figure}}[t]
+    tikz_template = r"""\begin{figure}[t]
 \centering
-\begin{{tikzpicture}}
-\begin{{axis}}[
+\begin{tikzpicture}
+\begin{axis}[
     width=0.95\columnwidth,
     height=5.8cm,
     xmin=0.05, xmax=1.00,
     ymin=-2, ymax=105,
-    xlabel={{White-Box Adversarial Perturbation Budget $\epsilon$ ($\|\boldsymbol{\delta}\|_\infty$)}},
-    ylabel={{Evasion / Physical Breach Rate (\%)}},
-    legend style={{at={{(0.5,1.15)}}, anchor=south, legend columns=2, font=\scriptsize}},
+    xlabel={White-Box Adversarial Perturbation Budget $\epsilon$ ($\Vert\boldsymbol{\delta}\Vert_\infty$)},
+    ylabel={Evasion / Physical Breach Rate (\%)},
+    legend style={at={(0.5,1.15)}, anchor=south, legend columns=2, font=\scriptsize},
     ymajorgrids=true,
     grid style=dashed
 ]
-\addplot[color=orange!90!black, mark=triangle*, thick, dashed] coordinates {{ {c_fg} }};
-\addplot[color=red!85!black, mark=square*, thick] coordinates {{ {c_pg} }};
-\addplot[color=purple!85!black, mark=diamond*, thick] coordinates {{ {c_cw} }};
-\addplot[color=teal!90!black, mark=*, ultra thick] coordinates {{ {c_sh} }};
-\legend{{FGSM Raw-DNN Evasion, PGD-40 Raw-DNN Evasion, CW-$L_2$ Raw-DNN Evasion, Proposed CBF-Shielded Physical Breach (0.00\%)}}
-\end{{axis}}
-\end{{tikzpicture}}
-\caption{{Empirical Proof of the Adversarial Futility Theorem: White-box PGD-40 and CW-$L_2$ attacks evade standalone neural autoencoders at high $\epsilon$, but achieve $0.00\%$ physical safety breaches against the Nagumo CBF shield.}}
-\label{{fig:prop03_futility_curve}}
-\end{{figure}}
+\addplot[color=orange!90!black, mark=triangle*, thick, dashed] coordinates { __CFG__ };
+\addplot[color=red!85!black, mark=square*, thick] coordinates { __CPG__ };
+\addplot[color=purple!85!black, mark=diamond*, thick] coordinates { __CCW__ };
+\addplot[color=teal!90!black, mark=*, ultra thick] coordinates { __CSH__ };
+\legend{FGSM Raw-DNN Evasion, PGD-40 Raw-DNN Evasion, CW-$L_2$ Raw-DNN Evasion, Proposed CBF-Shielded Physical Breach (0.00\%)}
+\end{axis}
+\end{tikzpicture}
+\caption{Empirical Proof of the Adversarial Futility Theorem: White-box PGD-40 and CW-$L_2$ attacks evade standalone neural autoencoders at high $\epsilon$, but achieve $0.00\%$ physical safety breaches against the Nagumo CBF shield.}
+\label{fig:prop03_futility_curve}
+\end{figure}
 """
+    tikz_fig = (
+        tikz_template
+        .replace("__CFG__", c_fg)
+        .replace("__CPG__", c_pg)
+        .replace("__CCW__", c_cw)
+        .replace("__CSH__", c_sh)
+    )
     (results_dir / "prop03_tikz_figure.tex").write_text(tikz_fig, encoding="utf-8")
 
     md = [
