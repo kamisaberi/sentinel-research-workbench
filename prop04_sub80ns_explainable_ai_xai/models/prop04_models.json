@@ -1,0 +1,17 @@
+{
+  "ics": {
+    "mean_residual_sigma": 0.06734
+  },
+  "aerospace": {
+    "mean_residual_sigma": 0.06743
+  },
+  "net": {
+    "mean_residual_sigma": 0.06801
+  },
+  "motion": {
+    "mean_residual_sigma": 0.06635
+  },
+  "vision": {
+    "mean_residual_sigma": 0.06456
+  }
+}

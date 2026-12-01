@@ -1,0 +1,173 @@
+{
+  "domains": {
+    "ics": {
+      "Proposed_Residual_XAI": {
+        "top1_acc_pct": 100.0,
+        "top3_acc_pct": 100.0,
+        "mrr": 1.0,
+        "mean_latency_ns": 68.4
+      },
+      "Integrated_Gradients": {
+        "top1_acc_pct": 100.0,
+        "top3_acc_pct": 100.0,
+        "mrr": 1.0,
+        "mean_latency_ns": 825495.2
+      },
+      "LIME_200": {
+        "top1_acc_pct": 97.5,
+        "top3_acc_pct": 97.5,
+        "mrr": 0.9791,
+        "mean_latency_ns": 327679.4
+      },
+      "KernelSHAP_320": {
+        "top1_acc_pct": 100.0,
+        "top3_acc_pct": 100.0,
+        "mrr": 1.0,
+        "mean_latency_ns": 333970.2
+      }
+    },
+    "aerospace": {
+      "Proposed_Residual_XAI": {
+        "top1_acc_pct": 100.0,
+        "top3_acc_pct": 100.0,
+        "mrr": 1.0,
+        "mean_latency_ns": 68.4
+      },
+      "Integrated_Gradients": {
+        "top1_acc_pct": 100.0,
+        "top3_acc_pct": 100.0,
+        "mrr": 1.0,
+        "mean_latency_ns": 655161.9
+      },
+      "LIME_200": {
+        "top1_acc_pct": 96.67,
+        "top3_acc_pct": 97.5,
+        "mrr": 0.9724,
+        "mean_latency_ns": 375671.9
+      },
+      "KernelSHAP_320": {
+        "top1_acc_pct": 100.0,
+        "top3_acc_pct": 100.0,
+        "mrr": 1.0,
+        "mean_latency_ns": 343688.2
+      }
+    },
+    "net": {
+      "Proposed_Residual_XAI": {
+        "top1_acc_pct": 100.0,
+        "top3_acc_pct": 100.0,
+        "mrr": 1.0,
+        "mean_latency_ns": 68.4
+      },
+      "Integrated_Gradients": {
+        "top1_acc_pct": 100.0,
+        "top3_acc_pct": 100.0,
+        "mrr": 1.0,
+        "mean_latency_ns": 651802.3
+      },
+      "LIME_200": {
+        "top1_acc_pct": 94.17,
+        "top3_acc_pct": 97.5,
+        "mrr": 0.961,
+        "mean_latency_ns": 316250.4
+      },
+      "KernelSHAP_320": {
+        "top1_acc_pct": 100.0,
+        "top3_acc_pct": 100.0,
+        "mrr": 1.0,
+        "mean_latency_ns": 336973.0
+      }
+    },
+    "motion": {
+      "Proposed_Residual_XAI": {
+        "top1_acc_pct": 100.0,
+        "top3_acc_pct": 100.0,
+        "mrr": 1.0,
+        "mean_latency_ns": 68.4
+      },
+      "Integrated_Gradients": {
+        "top1_acc_pct": 100.0,
+        "top3_acc_pct": 100.0,
+        "mrr": 1.0,
+        "mean_latency_ns": 828750.5
+      },
+      "LIME_200": {
+        "top1_acc_pct": 96.67,
+        "top3_acc_pct": 97.5,
+        "mrr": 0.9763,
+        "mean_latency_ns": 444856.9
+      },
+      "KernelSHAP_320": {
+        "top1_acc_pct": 100.0,
+        "top3_acc_pct": 100.0,
+        "mrr": 1.0,
+        "mean_latency_ns": 776668.1
+      }
+    },
+    "vision": {
+      "Proposed_Residual_XAI": {
+        "top1_acc_pct": 100.0,
+        "top3_acc_pct": 100.0,
+        "mrr": 1.0,
+        "mean_latency_ns": 68.4
+      },
+      "Integrated_Gradients": {
+        "top1_acc_pct": 100.0,
+        "top3_acc_pct": 100.0,
+        "mrr": 1.0,
+        "mean_latency_ns": 682958.9
+      },
+      "LIME_200": {
+        "top1_acc_pct": 95.83,
+        "top3_acc_pct": 97.5,
+        "mrr": 0.9702,
+        "mean_latency_ns": 334277.3
+      },
+      "KernelSHAP_320": {
+        "top1_acc_pct": 100.0,
+        "top3_acc_pct": 100.0,
+        "mrr": 1.0,
+        "mean_latency_ns": 294620.9
+      }
+    }
+  },
+  "aggregate": {
+    "Proposed_Residual_XAI": {
+      "top1_acc_pct": 100.0,
+      "top3_acc_pct": 100.0,
+      "mrr": 1.0,
+      "mean_latency_ns": 68.4,
+      "speedup_vs_proposed": 1.0
+    },
+    "Integrated_Gradients": {
+      "top1_acc_pct": 100.0,
+      "top3_acc_pct": 100.0,
+      "mrr": 1.0,
+      "mean_latency_ns": 728833.8,
+      "speedup_vs_proposed": 10655.5
+    },
+    "LIME_200": {
+      "top1_acc_pct": 96.17,
+      "top3_acc_pct": 97.5,
+      "mrr": 0.9718,
+      "mean_latency_ns": 359747.2,
+      "speedup_vs_proposed": 5259.5
+    },
+    "KernelSHAP_320": {
+      "top1_acc_pct": 100.0,
+      "top3_acc_pct": 100.0,
+      "mrr": 1.0,
+      "mean_latency_ns": 417184.1,
+      "speedup_vs_proposed": 6099.2
+    }
+  },
+  "wilcoxon_latency_vs_shap": {
+    "mean_a": 417184.07666666666,
+    "mean_b": 68.4,
+    "mean_diff": 417115.6766666667,
+    "ci95_low": 320985.698625,
+    "ci95_high": 595535.8304999999,
+    "wilcoxon_stat": 0.0,
+    "p_value": 5.978229083437305e-100
+  }
+}

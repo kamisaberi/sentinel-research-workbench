@@ -2,7 +2,7 @@
   "ics": {
     "final_train_mse": 0.01301,
     "tau_ae_threshold": 1.030242,
-    "train_time_sec": 1.823,
+    "train_time_sec": 1.804,
     "fp32_onnx_path": "/home/kami/sentinel-research-workbench/prop01_neuro_symbolic_cbf_dl/models/ics/ics_autoencoder_fp32.onnx",
     "int8_onnx_path": "/home/kami/sentinel-research-workbench/prop01_neuro_symbolic_cbf_dl/models/ics/ics_autoencoder_int8.onnx",
     "fp32_size_kb": 6.45,
@@ -12,7 +12,7 @@
   "aerospace": {
     "final_train_mse": 0.013993,
     "tau_ae_threshold": 2.558127,
-    "train_time_sec": 1.985,
+    "train_time_sec": 1.879,
     "fp32_onnx_path": "/home/kami/sentinel-research-workbench/prop01_neuro_symbolic_cbf_dl/models/aerospace/aerospace_autoencoder_fp32.onnx",
     "int8_onnx_path": "/home/kami/sentinel-research-workbench/prop01_neuro_symbolic_cbf_dl/models/aerospace/aerospace_autoencoder_int8.onnx",
     "fp32_size_kb": 6.48,
@@ -22,7 +22,7 @@
   "net": {
     "final_train_mse": 0.014337,
     "tau_ae_threshold": 1.227297,
-    "train_time_sec": 1.939,
+    "train_time_sec": 2.031,
     "fp32_onnx_path": "/home/kami/sentinel-research-workbench/prop01_neuro_symbolic_cbf_dl/models/net/net_autoencoder_fp32.onnx",
     "int8_onnx_path": "/home/kami/sentinel-research-workbench/prop01_neuro_symbolic_cbf_dl/models/net/net_autoencoder_int8.onnx",
     "fp32_size_kb": 6.45,
@@ -32,7 +32,7 @@
   "motion": {
     "final_train_mse": 0.01396,
     "tau_ae_threshold": 1.468105,
-    "train_time_sec": 1.897,
+    "train_time_sec": 1.874,
     "fp32_onnx_path": "/home/kami/sentinel-research-workbench/prop01_neuro_symbolic_cbf_dl/models/motion/motion_autoencoder_fp32.onnx",
     "int8_onnx_path": "/home/kami/sentinel-research-workbench/prop01_neuro_symbolic_cbf_dl/models/motion/motion_autoencoder_int8.onnx",
     "fp32_size_kb": 6.46,
@@ -42,7 +42,7 @@
   "vision": {
     "final_train_mse": 0.012985,
     "tau_ae_threshold": 0.516521,
-    "train_time_sec": 1.952,
+    "train_time_sec": 1.862,
     "fp32_onnx_path": "/home/kami/sentinel-research-workbench/prop01_neuro_symbolic_cbf_dl/models/vision/vision_autoencoder_fp32.onnx",
     "int8_onnx_path": "/home/kami/sentinel-research-workbench/prop01_neuro_symbolic_cbf_dl/models/vision/vision_autoencoder_int8.onnx",
     "fp32_size_kb": 6.46,

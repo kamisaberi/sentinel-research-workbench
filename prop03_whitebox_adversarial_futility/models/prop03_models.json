@@ -1,0 +1,17 @@
+{
+  "ics": {
+    "tau_ae": 0.02673
+  },
+  "aerospace": {
+    "tau_ae": 0.0291
+  },
+  "net": {
+    "tau_ae": 0.02909
+  },
+  "motion": {
+    "tau_ae": 0.02827
+  },
+  "vision": {
+    "tau_ae": 0.02957
+  }
+}

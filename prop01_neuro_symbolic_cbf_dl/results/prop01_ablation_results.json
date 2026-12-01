@@ -3,71 +3,15 @@
     "ics": {
       "cpp_tier1_bench": {
         "domain": "ics",
-        "mean_ns": 12.0634,
-        "p99_ns": 13.99,
+        "mean_ns": 11.6249,
+        "p99_ns": 13.48,
         "returncode": 0,
-        "raw_excerpt": "[aryo-ics] Executing Sub-120 ns Hardware Cycle Benchmark...\n[+] Verified 100000 Modbus frames.\n[+] Mean Latency: 12.0634 ns (< 120 ns SLA Invariant Passed)"
+        "raw_excerpt": "[aryo-ics] Executing Sub-120 ns Hardware Cycle Benchmark...\n[+] Verified 100000 Modbus frames.\n[+] Mean Latency: 11.6249 ns (< 120 ns SLA Invariant Passed)"
       },
       "modes": {
         "fp32": {
-          "tier2_latency_p50_us": 9.0,
-          "tier2_latency_p99_us": 20.73,
-          "ModeA_CBF_Only": {
-            "threshold": 1e-05,
-            "precision": 1.0,
-            "recall": 0.08901515151515152,
-            "f1": 0.1634782608695652,
-            "fpr": 0.0,
-            "accuracy": 0.7595,
-            "tp": 94,
-            "fp": 0,
-            "tn": 2944,
-            "fn": 962,
-            "auroc": 0.4612,
-            "aupr": 0.3073,
-            "fpr95": 0.8964,
-            "unmitigated_physical_breaches": 142,
-            "gate_latency_ns": 12.0634
-          },
-          "ModeB_DNN_Only": {
-            "threshold": 1.030242,
-            "precision": 0.6642156862745098,
-            "recall": 0.7698863636363636,
-            "f1": 0.7131578947368421,
-            "fpr": 0.13960597826086957,
-            "accuracy": 0.8365,
-            "tp": 813,
-            "fp": 411,
-            "tn": 2533,
-            "fn": 243,
-            "auroc": 0.9103,
-            "aupr": 0.772,
-            "fpr95": 0.2405,
-            "unmitigated_physical_breaches": 29,
-            "gate_latency_us": 9.0
-          },
-          "ModeC_NeuroSymbolic_Hybrid": {
-            "threshold": 1.0817541000000002,
-            "precision": 0.6663914120561519,
-            "recall": 0.7642045454545454,
-            "f1": 0.7119541243934716,
-            "fpr": 0.13722826086956522,
-            "accuracy": 0.83675,
-            "tp": 807,
-            "fp": 404,
-            "tn": 2540,
-            "fn": 249,
-            "auroc": 0.9105,
-            "aupr": 0.7748,
-            "fpr95": 0.2415,
-            "unmitigated_physical_breaches": 0,
-            "tier1_reflex_latency_ns": 12.0634,
-            "tier2_deep_latency_us": 9.0
-          }
-        },
-        "int8": {
           "tier2_latency_p50_us": 8.96,
-          "tier2_latency_p99_us": 21.64,
+          "tier2_latency_p99_us": 17.28,
           "ModeA_CBF_Only": {
             "threshold": 1e-05,
             "precision": 1.0,
@@ -83,7 +27,7 @@
             "aupr": 0.3073,
             "fpr95": 0.8964,
             "unmitigated_physical_breaches": 142,
-            "gate_latency_ns": 12.0634
+            "gate_latency_ns": 11.6249
           },
           "ModeB_DNN_Only": {
             "threshold": 1.030242,
@@ -117,8 +61,64 @@
             "aupr": 0.7748,
             "fpr95": 0.2415,
             "unmitigated_physical_breaches": 0,
-            "tier1_reflex_latency_ns": 12.0634,
+            "tier1_reflex_latency_ns": 11.6249,
             "tier2_deep_latency_us": 8.96
+          }
+        },
+        "int8": {
+          "tier2_latency_p50_us": 8.82,
+          "tier2_latency_p99_us": 42.38,
+          "ModeA_CBF_Only": {
+            "threshold": 1e-05,
+            "precision": 1.0,
+            "recall": 0.08901515151515152,
+            "f1": 0.1634782608695652,
+            "fpr": 0.0,
+            "accuracy": 0.7595,
+            "tp": 94,
+            "fp": 0,
+            "tn": 2944,
+            "fn": 962,
+            "auroc": 0.4612,
+            "aupr": 0.3073,
+            "fpr95": 0.8964,
+            "unmitigated_physical_breaches": 142,
+            "gate_latency_ns": 11.6249
+          },
+          "ModeB_DNN_Only": {
+            "threshold": 1.030242,
+            "precision": 0.6642156862745098,
+            "recall": 0.7698863636363636,
+            "f1": 0.7131578947368421,
+            "fpr": 0.13960597826086957,
+            "accuracy": 0.8365,
+            "tp": 813,
+            "fp": 411,
+            "tn": 2533,
+            "fn": 243,
+            "auroc": 0.9103,
+            "aupr": 0.772,
+            "fpr95": 0.2405,
+            "unmitigated_physical_breaches": 29,
+            "gate_latency_us": 8.82
+          },
+          "ModeC_NeuroSymbolic_Hybrid": {
+            "threshold": 1.0817541000000002,
+            "precision": 0.6663914120561519,
+            "recall": 0.7642045454545454,
+            "f1": 0.7119541243934716,
+            "fpr": 0.13722826086956522,
+            "accuracy": 0.83675,
+            "tp": 807,
+            "fp": 404,
+            "tn": 2540,
+            "fn": 249,
+            "auroc": 0.9105,
+            "aupr": 0.7748,
+            "fpr95": 0.2415,
+            "unmitigated_physical_breaches": 0,
+            "tier1_reflex_latency_ns": 11.6249,
+            "tier2_deep_latency_us": 8.82
           }
         }
       }
@@ -126,15 +126,15 @@
     "aerospace": {
       "cpp_tier1_bench": {
         "domain": "aerospace",
-        "mean_ns": 22.9308,
-        "p99_ns": 26.6,
+        "mean_ns": 22.4505,
+        "p99_ns": 26.04,
         "returncode": 0,
-        "raw_excerpt": "[aryo-aerospace] Executing Sub-120 ns Hardware Cycle Benchmark...\n[+] Verified 100000 frames.\n[+] Mean Latency: 22.9308 ns (< 120 ns SLA Invariant Passed)"
+        "raw_excerpt": "[aryo-aerospace] Executing Sub-120 ns Hardware Cycle Benchmark...\n[+] Verified 100000 frames.\n[+] Mean Latency: 22.4505 ns (< 120 ns SLA Invariant Passed)"
       },
       "modes": {
         "fp32": {
-          "tier2_latency_p50_us": 9.1,
-          "tier2_latency_p99_us": 35.8,
+          "tier2_latency_p50_us": 8.88,
+          "tier2_latency_p99_us": 25.96,
           "ModeA_CBF_Only": {
             "threshold": 1e-05,
             "precision": 1.0,
@@ -150,7 +150,7 @@
             "aupr": 0.3915,
             "fpr95": 0.9252,
             "unmitigated_physical_breaches": 145,
-            "gate_latency_ns": 22.9308
+            "gate_latency_ns": 22.4505
           },
           "ModeB_DNN_Only": {
             "threshold": 2.558127,
@@ -167,7 +167,7 @@
             "aupr": 0.8729,
             "fpr95": 0.1985,
             "unmitigated_physical_breaches": 176,
-            "gate_latency_us": 9.1
+            "gate_latency_us": 8.88
           },
           "ModeC_NeuroSymbolic_Hybrid": {
             "threshold": 2.6860333499999998,
@@ -184,13 +184,13 @@
             "aupr": 0.8813,
             "fpr95": 0.1996,
             "unmitigated_physical_breaches": 1,
-            "tier1_reflex_latency_ns": 22.9308,
-            "tier2_deep_latency_us": 9.1
+            "tier1_reflex_latency_ns": 22.4505,
+            "tier2_deep_latency_us": 8.88
           }
         },
         "int8": {
-          "tier2_latency_p50_us": 9.03,
-          "tier2_latency_p99_us": 14.7,
+          "tier2_latency_p50_us": 8.74,
+          "tier2_latency_p99_us": 27.9,
           "ModeA_CBF_Only": {
             "threshold": 1e-05,
             "precision": 1.0,
@@ -206,7 +206,7 @@
             "aupr": 0.3915,
             "fpr95": 0.9252,
             "unmitigated_physical_breaches": 145,
-            "gate_latency_ns": 22.9308
+            "gate_latency_ns": 22.4505
           },
           "ModeB_DNN_Only": {
             "threshold": 2.558127,
@@ -223,7 +223,7 @@
             "aupr": 0.8729,
             "fpr95": 0.1985,
             "unmitigated_physical_breaches": 176,
-            "gate_latency_us": 9.03
+            "gate_latency_us": 8.74
           },
           "ModeC_NeuroSymbolic_Hybrid": {
             "threshold": 2.6860333499999998,
@@ -240,8 +240,8 @@
             "aupr": 0.8813,
             "fpr95": 0.1996,
             "unmitigated_physical_breaches": 1,
-            "tier1_reflex_latency_ns": 22.9308,
-            "tier2_deep_latency_us": 9.03
+            "tier1_reflex_latency_ns": 22.4505,
+            "tier2_deep_latency_us": 8.74
           }
         }
       }
@@ -252,12 +252,12 @@
         "mean_ns": 11.9,
         "p99_ns": 13.8,
         "returncode": 0,
-        "raw_excerpt": "[aryo-net] Mean Latency (100k GTP-U frames): 13.692 ns"
+        "raw_excerpt": "[aryo-net] Mean Latency (100k GTP-U frames): 13.234 ns"
       },
       "modes": {
         "fp32": {
-          "tier2_latency_p50_us": 8.99,
-          "tier2_latency_p99_us": 31.35,
+          "tier2_latency_p50_us": 8.95,
+          "tier2_latency_p99_us": 41.35,
           "ModeA_CBF_Only": {
             "threshold": 1e-05,
             "precision": 1.0,
@@ -290,7 +290,7 @@
             "aupr": 0.8203,
             "fpr95": 0.2091,
             "unmitigated_physical_breaches": 6,
-            "gate_latency_us": 8.99
+            "gate_latency_us": 8.95
           },
           "ModeC_NeuroSymbolic_Hybrid": {
             "threshold": 1.2886618500000002,
@@ -308,12 +308,12 @@
             "fpr95": 0.2104,
             "unmitigated_physical_breaches": 0,
             "tier1_reflex_latency_ns": 11.9,
-            "tier2_deep_latency_us": 8.99
+            "tier2_deep_latency_us": 8.95
           }
         },
         "int8": {
-          "tier2_latency_p50_us": 9.0,
-          "tier2_latency_p99_us": 13.7,
+          "tier2_latency_p50_us": 8.98,
+          "tier2_latency_p99_us": 21.93,
           "ModeA_CBF_Only": {
             "threshold": 1e-05,
             "precision": 1.0,
@@ -346,7 +346,7 @@
             "aupr": 0.8203,
             "fpr95": 0.2091,
             "unmitigated_physical_breaches": 6,
-            "gate_latency_us": 9.0
+            "gate_latency_us": 8.98
           },
           "ModeC_NeuroSymbolic_Hybrid": {
             "threshold": 1.2886618500000002,
@@ -364,7 +364,7 @@
             "fpr95": 0.2104,
             "unmitigated_physical_breaches": 0,
             "tier1_reflex_latency_ns": 11.9,
-            "tier2_deep_latency_us": 9.0
+            "tier2_deep_latency_us": 8.98
           }
         }
       }
@@ -375,12 +375,12 @@
         "mean_ns": 14.02,
         "p99_ns": 16.26,
         "returncode": 0,
-        "raw_excerpt": "[aryo-motion] Mean Latency (100k EtherCAT frames): 12.9299 ns"
+        "raw_excerpt": "[aryo-motion] Mean Latency (100k EtherCAT frames): 13.3227 ns"
       },
       "modes": {
         "fp32": {
-          "tier2_latency_p50_us": 8.96,
-          "tier2_latency_p99_us": 14.47,
+          "tier2_latency_p50_us": 9.08,
+          "tier2_latency_p99_us": 13.24,
           "ModeA_CBF_Only": {
             "threshold": 1e-05,
             "precision": 1.0,
@@ -413,7 +413,7 @@
             "aupr": 0.8083,
             "fpr95": 0.3152,
             "unmitigated_physical_breaches": 25,
-            "gate_latency_us": 8.96
+            "gate_latency_us": 9.08
           },
           "ModeC_NeuroSymbolic_Hybrid": {
             "threshold": 1.54151025,
@@ -431,12 +431,12 @@
             "fpr95": 0.3162,
             "unmitigated_physical_breaches": 0,
             "tier1_reflex_latency_ns": 14.02,
-            "tier2_deep_latency_us": 8.96
+            "tier2_deep_latency_us": 9.08
           }
         },
         "int8": {
           "tier2_latency_p50_us": 9.1,
-          "tier2_latency_p99_us": 11.52,
+          "tier2_latency_p99_us": 18.79,
           "ModeA_CBF_Only": {
             "threshold": 1e-05,
             "precision": 1.0,
@@ -498,12 +498,12 @@
         "mean_ns": 16.36,
         "p99_ns": 18.98,
         "returncode": 0,
-        "raw_excerpt": "[aryo-vision] Mean Latency (100k ShmVision frames): 15.6714 ns"
+        "raw_excerpt": "[aryo-vision] Mean Latency (100k ShmVision frames): 15.744 ns"
       },
       "modes": {
         "fp32": {
-          "tier2_latency_p50_us": 9.02,
-          "tier2_latency_p99_us": 29.6,
+          "tier2_latency_p50_us": 8.83,
+          "tier2_latency_p99_us": 25.12,
           "ModeA_CBF_Only": {
             "threshold": 1e-05,
             "precision": 1.0,
@@ -536,7 +536,7 @@
             "aupr": 0.7913,
             "fpr95": 0.1766,
             "unmitigated_physical_breaches": 3,
-            "gate_latency_us": 9.02
+            "gate_latency_us": 8.83
           },
           "ModeC_NeuroSymbolic_Hybrid": {
             "threshold": 0.54234705,
@@ -554,12 +554,12 @@
             "fpr95": 0.1773,
             "unmitigated_physical_breaches": 0,
             "tier1_reflex_latency_ns": 16.36,
-            "tier2_deep_latency_us": 9.02
+            "tier2_deep_latency_us": 8.83
           }
         },
         "int8": {
-          "tier2_latency_p50_us": 8.99,
-          "tier2_latency_p99_us": 18.3,
+          "tier2_latency_p50_us": 8.9,
+          "tier2_latency_p99_us": 12.34,
           "ModeA_CBF_Only": {
             "threshold": 1e-05,
             "precision": 1.0,
@@ -592,7 +592,7 @@
             "aupr": 0.7913,
             "fpr95": 0.1766,
             "unmitigated_physical_breaches": 3,
-            "gate_latency_us": 8.99
+            "gate_latency_us": 8.9
           },
           "ModeC_NeuroSymbolic_Hybrid": {
             "threshold": 0.54234705,
@@ -610,7 +610,7 @@
             "fpr95": 0.1773,
             "unmitigated_physical_breaches": 0,
             "tier1_reflex_latency_ns": 16.36,
-            "tier2_deep_latency_us": 8.99
+            "tier2_deep_latency_us": 8.9
           }
         }
       }

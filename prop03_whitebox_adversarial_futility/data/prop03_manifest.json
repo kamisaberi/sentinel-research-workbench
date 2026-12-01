@@ -1,0 +1,39 @@
+{
+  "domains": {
+    "ics": {
+      "train_frames": 6000,
+      "eval_frames": 3000,
+      "attack_frames": 1021,
+      "cbf_breach_frames": 96,
+      "slab_bytes": 0
+    },
+    "aerospace": {
+      "train_frames": 6000,
+      "eval_frames": 3000,
+      "attack_frames": 947,
+      "cbf_breach_frames": 60,
+      "slab_bytes": 0
+    },
+    "net": {
+      "train_frames": 6000,
+      "eval_frames": 3000,
+      "attack_frames": 1047,
+      "cbf_breach_frames": 54,
+      "slab_bytes": 0
+    },
+    "motion": {
+      "train_frames": 6000,
+      "eval_frames": 3000,
+      "attack_frames": 1066,
+      "cbf_breach_frames": 88,
+      "slab_bytes": 0
+    },
+    "vision": {
+      "train_frames": 6000,
+      "eval_frames": 3000,
+      "attack_frames": 1043,
+      "cbf_breach_frames": 140,
+      "slab_bytes": 0
+    }
+  }
+}

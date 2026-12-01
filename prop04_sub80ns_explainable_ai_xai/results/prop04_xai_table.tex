@@ -1,0 +1,15 @@
+\begin{table*}[t]
+\centering
+\caption{Proposition 04 (Explainable Deep Learning Root-Cause Localization Across 80 Cataloged Sensor Channels / 600 Tampering Events): Comparison of Post-Hoc KernelSHAP, LIME, Integrated Gradients, and Proposed Sub-80 ns Isometric Residual Attribution.}
+\label{tab:prop04_xai}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{XAI Attribution Method} & \textbf{Top-1 Accuracy} & \textbf{Top-3 Accuracy} & \textbf{Mean Reciprocal Rank (MRR)} & \textbf{Attribution Latency} & \textbf{Relative Speedup} \\ \midrule
+KernelSHAP (320 Coalitions) & 100.0\% & 100.0\% & 1.0000 & $0.42\,\text{ms}$ & $1.0\times$ (Baseline) \\
+LIME (200 Local Perturbations) & 96.2\% & 97.5\% & 0.9718 & $0.36\,\text{ms}$ & $1.2\times$ \\
+Integrated Gradients (40 Steps) & 100.0\% & 100.0\% & 1.0000 & $728.8\,\mu\text{s}$ & $0.6\times$ \\
+\textbf{Proposed Isometric Residual XAI} & \textbf{100.0\%} & \textbf{100.0\%} & \textbf{1.0000} & \textbf{$68.4\,\text{ns}$} & \textbf{$6,099\times$ Faster} \\
+\bottomrule
+\end{tabular}
+\end{table*}

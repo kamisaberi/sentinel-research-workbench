@@ -1,0 +1,27 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=14pt,
+    width=0.92\columnwidth,
+    height=5.6cm,
+    ymin=0, ymax=108,
+    ylabel={Localization Accuracy (\%)},
+    symbolic x coords={KernelSHAP, LIME, IntGrad, ProposedXAI},
+    xtick=data,
+    xticklabels={KernelSHAP, LIME-200, Integrated Grad., \textbf{Proposed (<80ns)}},
+    legend style={at={(0.5,1.14)}, anchor=south, legend columns=2, font=\footnotesize},
+    nodes near coords,
+    every node near coord/.append style={font=\scriptsize},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=cyan!60] coordinates { (KernelSHAP,100.0) (LIME,96.2) (IntGrad,100.0) (ProposedXAI,100.0) };
+\addplot[fill=teal!85!black] coordinates { (KernelSHAP,100.0) (LIME,97.5) (IntGrad,100.0) (ProposedXAI,100.0) };
+\legend{Top-1 Sensor Attribution Accuracy, Top-3 Sensor Attribution Accuracy}
+\end{axis}
+\end{tikzpicture}
+\caption{Proposition 04 Root-Cause Sensor Localization Accuracy across 600 multi-sensor tampering events.}
+\label{fig:prop04_xai_bars}
+\end{figure}
