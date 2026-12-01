@@ -39,3 +39,13 @@ prop08_causal_fault_vs_attack/data/*
 prop08_causal_fault_vs_attack/__pycache__
 
 
+
+prop09_crossbus_multimodal_infonce/models/*
+prop09_crossbus_multimodal_infonce/results/*
+prop09_crossbus_multimodal_infonce/data/*
+prop09_crossbus_multimodal_infonce/__pycache__
+
+# prop10_multimodal_causal_inference/models/*
+# prop10_multimodal_causal_inference/results/*
+# prop10_multimodal_causal_inference/data/*   
+
