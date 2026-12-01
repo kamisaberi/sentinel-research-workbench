@@ -1,0 +1,31 @@
+\begin{table*}[t]
+\centering
+\caption{Proposition 01 ($3\times 2$ Factorial Ablation): Empirical Comparison of Tier-1 Nagumo CBF Only, Tier-2 Deep Autoencoder Only, and the Proposed 2-Tier Neuro-Symbolic Hybrid Across All 5 Physical Domains ($N=20,000$ Test Frames). Wilcoxon Signed-Rank Significance: Hybrid vs.\ DNN-Only $p = 4.89e-02$; Hybrid vs.\ CBF-Only $p = 4.15e-14$.}
+\label{tab:prop01_ablation}
+\small
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+\textbf{Domain Cartridge} & \textbf{Defense Architecture Mode} & \textbf{Gate Latency} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{AUROC} & \textbf{Safety Breaches} \\ \midrule
+\texttt{ics-guard} (SCADA/Grid) & Mode A: Tier-1 CBF Only & $11.68\,\text{ns}$ & 1.000 & 0.089 & 0.163 & 0.461 & 142 \\
+ & Mode B: Tier-2 DNN Only (INT8) & $9.0\,\mu\text{s}$ & 0.664 & 0.770 & 0.713 & 0.910 & 29 \\
+ & \textbf{Mode C: Neuro-Symbolic (FP32)} & $11.68\,\text{ns} / 9.1\,\mu\text{s}$ & \textbf{0.666} & \textbf{0.764} & \textbf{0.712} & \textbf{0.910} & \textbf{0} \\
+ & \textbf{Mode C: Neuro-Symbolic (INT8)} & $11.68\,\text{ns} / 9.0\,\mu\text{s}$ & \textbf{0.666} & \textbf{0.764} & \textbf{0.712} & \textbf{0.910} & \textbf{0} \\ \midrule
+\texttt{ccsds-guard} (UAV/SatCom) & Mode A: Tier-1 CBF Only & $22.31\,\text{ns}$ & 1.000 & 0.100 & 0.182 & 0.540 & 145 \\
+ & Mode B: Tier-2 DNN Only (INT8) & $8.8\,\mu\text{s}$ & 0.860 & 0.405 & 0.551 & 0.945 & 176 \\
+ & \textbf{Mode C: Neuro-Symbolic (FP32)} & $22.31\,\text{ns} / 8.8\,\mu\text{s}$ & \textbf{0.870} & \textbf{0.432} & \textbf{0.577} & \textbf{0.946} & \textbf{1} \\
+ & \textbf{Mode C: Neuro-Symbolic (INT8)} & $22.31\,\text{ns} / 8.8\,\mu\text{s}$ & \textbf{0.870} & \textbf{0.432} & \textbf{0.577} & \textbf{0.946} & \textbf{1} \\ \midrule
+\texttt{net-guard} (5G/L2-GOOSE) & Mode A: Tier-1 CBF Only & $11.90\,\text{ns}$ & 1.000 & 0.105 & 0.190 & 0.538 & 127 \\
+ & Mode B: Tier-2 DNN Only (INT8) & $8.8\,\mu\text{s}$ & 0.784 & 0.749 & 0.766 & 0.938 & 6 \\
+ & \textbf{Mode C: Neuro-Symbolic (FP32)} & $11.90\,\text{ns} / 8.8\,\mu\text{s}$ & \textbf{0.786} & \textbf{0.744} & \textbf{0.764} & \textbf{0.939} & \textbf{0} \\
+ & \textbf{Mode C: Neuro-Symbolic (INT8)} & $11.90\,\text{ns} / 8.8\,\mu\text{s}$ & \textbf{0.786} & \textbf{0.744} & \textbf{0.764} & \textbf{0.939} & \textbf{0} \\ \midrule
+\texttt{motion-guard} (Surgical/TSN) & Mode A: Tier-1 CBF Only & $14.02\,\text{ns}$ & 1.000 & 0.094 & 0.171 & 0.430 & 138 \\
+ & Mode B: Tier-2 DNN Only (INT8) & $9.0\,\mu\text{s}$ & 0.790 & 0.615 & 0.692 & 0.923 & 25 \\
+ & \textbf{Mode C: Neuro-Symbolic (FP32)} & $14.02\,\text{ns} / 8.8\,\mu\text{s}$ & \textbf{0.804} & \textbf{0.601} & \textbf{0.688} & \textbf{0.924} & \textbf{0} \\
+ & \textbf{Mode C: Neuro-Symbolic (INT8)} & $14.02\,\text{ns} / 9.0\,\mu\text{s}$ & \textbf{0.804} & \textbf{0.601} & \textbf{0.688} & \textbf{0.924} & \textbf{0} \\ \midrule
+\texttt{vision-guard} (HIPAA/DMS) & Mode A: Tier-1 CBF Only & $16.36\,\text{ns}$ & 1.000 & 0.075 & 0.139 & 0.546 & 179 \\
+ & Mode B: Tier-2 DNN Only (INT8) & $9.1\,\mu\text{s}$ & 0.775 & 0.786 & 0.780 & 0.936 & 3 \\
+ & \textbf{Mode C: Neuro-Symbolic (FP32)} & $16.36\,\text{ns} / 8.9\,\mu\text{s}$ & \textbf{0.774} & \textbf{0.776} & \textbf{0.775} & \textbf{0.937} & \textbf{0} \\
+ & \textbf{Mode C: Neuro-Symbolic (INT8)} & $16.36\,\text{ns} / 9.1\,\mu\text{s}$ & \textbf{0.774} & \textbf{0.776} & \textbf{0.775} & \textbf{0.937} & \textbf{0} \\ \midrule
+\bottomrule
+\end{tabular}
+\end{table*}

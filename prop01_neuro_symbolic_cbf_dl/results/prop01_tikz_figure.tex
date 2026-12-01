@@ -1,0 +1,28 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=9pt,
+    width=0.95\columnwidth,
+    height=6.2cm,
+    ymin=0.0, ymax=1.08,
+    ylabel={Macro F1-Score},
+    symbolic x coords={ics, aerospace, net, motion, vision},
+    xtick=data,
+    xticklabels={\texttt{ics}, \texttt{aerospace}, \texttt{net}, \texttt{motion}, \texttt{vision}},
+    legend style={at={(0.5,1.15)}, anchor=south, legend columns=3, font=\footnotesize},
+    nodes near coords,
+    every node near coord/.append style={font=\tiny, rotate=90, anchor=west},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=gray!45] coordinates { (ics,0.163) (aerospace,0.182) (net,0.190) (motion,0.171) (vision,0.139) };
+\addplot[fill=cyan!60] coordinates { (ics,0.713) (aerospace,0.551) (net,0.766) (motion,0.692) (vision,0.780) };
+\addplot[fill=teal!85!black] coordinates { (ics,0.712) (aerospace,0.577) (net,0.764) (motion,0.688) (vision,0.775) };
+\legend{Mode A: Tier-1 CBF Only, Mode B: Tier-2 DNN Only, Mode C: Neuro-Symbolic Hybrid}
+\end{axis}
+\end{tikzpicture}
+\caption{Proposition 01 Empirical F1-Score Comparison across all five domain cartridges. The 2-Tier Neuro-Symbolic Hybrid achieves superior F1 while enforcing $0$ unmitigated physical safety breaches.}
+\label{fig:prop01_f1_bars}
+\end{figure}

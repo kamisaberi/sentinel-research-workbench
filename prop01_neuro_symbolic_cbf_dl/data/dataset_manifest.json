@@ -1,0 +1,180 @@
+{
+  "domains": {
+    "ics": {
+      "sensors": [
+        "busbar_voltage_kv",
+        "grid_freq_hz",
+        "rocof_hz_s",
+        "phase_angle_deg",
+        "water_ph",
+        "naoh_dosing_ml_s",
+        "chlorine_ppm",
+        "membrane_pressure_bar",
+        "bess_cell_temp_c",
+        "bess_charge_current_a",
+        "coolant_flow_l_min",
+        "reactor_rod_pos_pct",
+        "neutron_flux_pct",
+        "h2_in_o2_crossover_pct",
+        "steam_pressure_bar",
+        "plc_cmd_setpoint"
+      ],
+      "train_frames": 6000,
+      "val_frames": 2000,
+      "test_frames": 4000,
+      "test_attack_frames": 1056,
+      "test_cbf_breach_frames": 94,
+      "artifacts": {
+        "domain": "ics",
+        "csv_path": "/home/kami/sentinel-research-workbench/prop01_neuro_symbolic_cbf_dl/data/ics/test_corpus_ics.csv",
+        "slab_path": "/home/kami/sentinel-research-workbench/prop01_neuro_symbolic_cbf_dl/data/ics/test_corpus_ics.slab",
+        "pcap_path": "/home/kami/sentinel-research-workbench/prop01_neuro_symbolic_cbf_dl/data/ics/test_corpus_ics.pcap",
+        "slab_exists": false,
+        "slab_bytes": 0,
+        "pcap_bytes": 61024,
+        "verify_output": ""
+      }
+    },
+    "aerospace": {
+      "sensors": [
+        "pos_x_m",
+        "pos_y_m",
+        "pos_z_m",
+        "vel_x_m_s",
+        "vel_y_m_s",
+        "vel_z_m_s",
+        "accel_norm_m_s2",
+        "pitch_rate_rad_s",
+        "roll_angle_deg",
+        "rover_wheel_slip_ratio",
+        "regolith_cohesion_kpa",
+        "rf_snr_db",
+        "doppler_shift_khz",
+        "ccsds_seq_delta",
+        "ccsds_spi_valid",
+        "thruster_cmd_n"
+      ],
+      "train_frames": 6000,
+      "val_frames": 2000,
+      "test_frames": 4000,
+      "test_attack_frames": 1179,
+      "test_cbf_breach_frames": 118,
+      "artifacts": {
+        "domain": "aerospace",
+        "csv_path": "/home/kami/sentinel-research-workbench/prop01_neuro_symbolic_cbf_dl/data/aerospace/test_corpus_aerospace.csv",
+        "slab_path": "/home/kami/sentinel-research-workbench/prop01_neuro_symbolic_cbf_dl/data/aerospace/test_corpus_aerospace.slab",
+        "pcap_path": "/home/kami/sentinel-research-workbench/prop01_neuro_symbolic_cbf_dl/data/aerospace/test_corpus_aerospace.pcap",
+        "slab_exists": false,
+        "slab_bytes": 0,
+        "pcap_bytes": 61024,
+        "verify_output": ""
+      }
+    },
+    "net": {
+      "sensors": [
+        "gtpu_teid_entropy",
+        "gtpu_pkt_rate_kpps",
+        "goose_stnum_delta",
+        "goose_sqnum_delta",
+        "goose_l2_interval_us",
+        "itch_order_rate_kops",
+        "itch_price_collar_dev",
+        "itch_cancel_ratio",
+        "oran_e2ap_kpm_latency_us",
+        "oran_handover_rate",
+        "mlkem_ciphertext_valid",
+        "sctp_stream_jitter_us",
+        "af_xdp_umem_fill_pct",
+        "tcp_syn_ack_ratio",
+        "payload_byte_entropy",
+        "slice_id_authorized"
+      ],
+      "train_frames": 6000,
+      "val_frames": 2000,
+      "test_frames": 4000,
+      "test_attack_frames": 1011,
+      "test_cbf_breach_frames": 106,
+      "artifacts": {
+        "domain": "net",
+        "csv_path": "/home/kami/sentinel-research-workbench/prop01_neuro_symbolic_cbf_dl/data/net/test_corpus_net.csv",
+        "slab_path": "/home/kami/sentinel-research-workbench/prop01_neuro_symbolic_cbf_dl/data/net/test_corpus_net.slab",
+        "pcap_path": "/home/kami/sentinel-research-workbench/prop01_neuro_symbolic_cbf_dl/data/net/test_corpus_net.pcap",
+        "slab_exists": false,
+        "slab_bytes": 0,
+        "pcap_bytes": 61024,
+        "verify_output": ""
+      }
+    },
+    "motion": {
+      "sensors": [
+        "scalpel_dist_to_artery_mm",
+        "scalpel_vel_mm_s",
+        "tsn_8021qbv_jitter_us",
+        "cobot_joint1_torque_nm",
+        "cobot_joint2_torque_nm",
+        "cobot_tcp_speed_mm_s",
+        "stopping_dist_margin_mm",
+        "ethercat_wkc_valid",
+        "canfd_bus_load_pct",
+        "canfd_id_interval_us",
+        "shm_mot1_ring_lag_ns",
+        "human_proximity_mm",
+        "servo_pwm_duty_pct",
+        "haptic_force_residual_n",
+        "harmonic_vibration_g",
+        "sto_cmd_torque_nm"
+      ],
+      "train_frames": 6000,
+      "val_frames": 2000,
+      "test_frames": 4000,
+      "test_attack_frames": 1056,
+      "test_cbf_breach_frames": 99,
+      "artifacts": {
+        "domain": "motion",
+        "csv_path": "/home/kami/sentinel-research-workbench/prop01_neuro_symbolic_cbf_dl/data/motion/test_corpus_motion.csv",
+        "slab_path": "/home/kami/sentinel-research-workbench/prop01_neuro_symbolic_cbf_dl/data/motion/test_corpus_motion.slab",
+        "pcap_path": "/home/kami/sentinel-research-workbench/prop01_neuro_symbolic_cbf_dl/data/motion/test_corpus_motion.pcap",
+        "slab_exists": false,
+        "slab_bytes": 0,
+        "pcap_bytes": 61024,
+        "verify_output": ""
+      }
+    },
+    "vision": {
+      "sensors": [
+        "strided_luma_mean",
+        "strided_luma_std",
+        "saturated_pixel_ratio",
+        "edge_gradient_energy",
+        "frame_diff_l2_norm",
+        "perclos_eyelid_ratio",
+        "gaze_yaw_deg",
+        "gaze_pitch_deg",
+        "pupil_dilation_mm",
+        "rtsp_nal_jitter_ms",
+        "gige_gvcp_pkt_loss_pct",
+        "shm_vis1_zero_disk_flag",
+        "ir_940nm_reflectance",
+        "optical_flow_divergence",
+        "lens_occlusion_score",
+        "camera_cmd_exposure_us"
+      ],
+      "train_frames": 6000,
+      "val_frames": 2000,
+      "test_frames": 4000,
+      "test_attack_frames": 1033,
+      "test_cbf_breach_frames": 77,
+      "artifacts": {
+        "domain": "vision",
+        "csv_path": "/home/kami/sentinel-research-workbench/prop01_neuro_symbolic_cbf_dl/data/vision/test_corpus_vision.csv",
+        "slab_path": "/home/kami/sentinel-research-workbench/prop01_neuro_symbolic_cbf_dl/data/vision/test_corpus_vision.slab",
+        "pcap_path": "/home/kami/sentinel-research-workbench/prop01_neuro_symbolic_cbf_dl/data/vision/test_corpus_vision.pcap",
+        "slab_exists": false,
+        "slab_bytes": 0,
+        "pcap_bytes": 61024,
+        "verify_output": ""
+      }
+    }
+  },
+  "total_frames": 60000
+}
