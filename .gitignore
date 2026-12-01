@@ -1,3 +1,7 @@
 prop01_neuro_symbolic_cbf_dl/models/*
+prop01_neuro_symbolic_cbf_dl/results/*
+prop01_neuro_symbolic_cbf_dl/data/*
+
+prop02_continual_tabular_mae_infonce/models/*
 prop02_continual_tabular_mae_infonce/results/*
 prop02_continual_tabular_mae_infonce/data/*
