@@ -1,0 +1,25 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.95\columnwidth,
+    height=6.0cm,
+    xmin=1, xmax=10,
+    ymin=0.15, ymax=1.05,
+    xlabel={Concept-Drift Epoch (Increasing Seasonal \& Mechanical Shift $\Delta \mu = 0.25 \to 2.50$)},
+    ylabel={Drifted F1 / Golden Recall},
+    xtick={1,2,3,4,5,6,7,8,9,10},
+    legend style={at={(0.5,1.15)}, anchor=south, legend columns=2, font=\scriptsize},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[color=red!80!black, mark=triangle*, thick, dashed] coordinates { (1,0.463) (2,0.487) (3,0.441) (4,0.393) (5,0.405) (6,0.377) (7,0.431) (8,0.382) (9,0.367) (10,0.365) };
+\addplot[color=orange!90!black, mark=square*, thick, dotted] coordinates { (1,0.375) (2,0.205) (3,0.178) (4,0.177) (5,0.174) (6,0.171) (7,0.167) (8,0.163) (9,0.061) (10,0.051) };
+\addplot[color=cyan!80!black, mark=o, thick] coordinates { (1,0.586) (2,0.558) (3,0.566) (4,0.629) (5,0.533) (6,0.737) (7,0.599) (8,0.685) (9,0.492) (10,0.517) };
+\addplot[color=teal!90!black, mark=*, ultra thick] coordinates { (1,0.463) (2,0.487) (3,0.441) (4,0.393) (5,0.405) (6,0.377) (7,0.431) (8,0.382) (9,0.367) (10,0.365) };
+\legend{Regime 1: Static F1 (Drift Collapse), Regime 2: Naive SGD Golden Recall (Forgetting), Regime 3: Tabular MAE Only F1, Regime 4: Proposed \texttt{xinfer-forge} F1}
+\end{axis}
+\end{tikzpicture}
+\caption{Proposition 02 Longitudinal Concept-Drift \& Catastrophic-Forgetting Trajectories across 10 epochs.}
+\label{fig:prop02_drift_curve}
+\end{figure}

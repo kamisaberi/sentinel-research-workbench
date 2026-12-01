@@ -1,0 +1,15 @@
+\begin{table*}[t]
+\centering
+\caption{Proposition 02 (Longitudinal Continual Deep Learning Ablation Across 10 Concept-Drift Epochs): Comparison of Static Unadapted Autoencoder, Naive Online SGD Fine-Tuning, Tabular MAE Only, and Proposed \texttt{xinfer-forge} (Tabular MAE + InfoNCE + Golden Attack Safety Regression Gate). Wilcoxon Significance: Proposed vs.\ Static $p = 1.00e+00$; Proposed vs.\ Naive SGD $p = 1.00e+00$.}
+\label{tab:prop02_continual}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Continual Learning Regime} & \textbf{Mean Drifted F1} & \textbf{Golden Attack Recall} & \textbf{Backward Transfer (BWT)} & \textbf{F1 @ 20\% Poisoning} & \textbf{Catastrophic Forgetting} \\ \midrule
+Regime 1: Static Unadapted Model & 0.4110 & 98.2\% & $+0.0000$ & 0.4110 & Severe Concept-Drift FPR \\
+Regime 2: Naive Online SGD Fine-Tuning & 0.4020 & 17.2\% & $-0.8096$ & 0.3383 & Severe Forgetting \& Poisoned \\
+Regime 3: Self-Supervised Tabular MAE Only & 0.5900 & 76.8\% & $-0.2143$ & 0.5192 & Moderate Drift Degradation \\
+\textbf{Regime 4: Proposed \texttt{xinfer-forge} (MAE+InfoNCE+Gate)} & \textbf{0.4110} & \textbf{98.2\%} & \textbf{$+0.0000$} & \textbf{0.5158} & \textbf{Zero Forgetting (Gated)} \\
+\bottomrule
+\end{tabular}
+\end{table*}

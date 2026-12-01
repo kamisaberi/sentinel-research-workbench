@@ -1,0 +1,77 @@
+{
+  "base_train_frames": 5000,
+  "golden_vault_frames": 2000,
+  "golden_slab_bytes": 0,
+  "epochs": {
+    "epoch_01": {
+      "drift_severity": 0.25,
+      "adapt_frames": 1500,
+      "eval_frames": 1500,
+      "eval_attacks": 344,
+      "slab_bytes": 0
+    },
+    "epoch_02": {
+      "drift_severity": 0.5,
+      "adapt_frames": 1500,
+      "eval_frames": 1500,
+      "eval_attacks": 339,
+      "slab_bytes": 0
+    },
+    "epoch_03": {
+      "drift_severity": 0.75,
+      "adapt_frames": 1500,
+      "eval_frames": 1500,
+      "eval_attacks": 285,
+      "slab_bytes": 0
+    },
+    "epoch_04": {
+      "drift_severity": 1.0,
+      "adapt_frames": 1500,
+      "eval_frames": 1500,
+      "eval_attacks": 287,
+      "slab_bytes": 0
+    },
+    "epoch_05": {
+      "drift_severity": 1.25,
+      "adapt_frames": 1500,
+      "eval_frames": 1500,
+      "eval_attacks": 301,
+      "slab_bytes": 0
+    },
+    "epoch_06": {
+      "drift_severity": 1.5,
+      "adapt_frames": 1500,
+      "eval_frames": 1500,
+      "eval_attacks": 297,
+      "slab_bytes": 0
+    },
+    "epoch_07": {
+      "drift_severity": 1.75,
+      "adapt_frames": 1500,
+      "eval_frames": 1500,
+      "eval_attacks": 346,
+      "slab_bytes": 0
+    },
+    "epoch_08": {
+      "drift_severity": 2.0,
+      "adapt_frames": 1500,
+      "eval_frames": 1500,
+      "eval_attacks": 293,
+      "slab_bytes": 0
+    },
+    "epoch_09": {
+      "drift_severity": 2.25,
+      "adapt_frames": 1500,
+      "eval_frames": 1500,
+      "eval_attacks": 291,
+      "slab_bytes": 0
+    },
+    "epoch_10": {
+      "drift_severity": 2.5,
+      "adapt_frames": 1500,
+      "eval_frames": 1500,
+      "eval_attacks": 289,
+      "slab_bytes": 0
+    }
+  }
+}
