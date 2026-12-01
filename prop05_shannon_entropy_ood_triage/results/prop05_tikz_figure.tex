@@ -1,0 +1,27 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=14pt,
+    width=0.92\columnwidth,
+    height=5.6cm,
+    ymin=0, ymax=105,
+    ylabel={Metric Percentage (\%)},
+    symbolic x coords={MSP, MCDropout, EnergyOOD, ProposedShannon},
+    xtick=data,
+    xticklabels={Max-Softmax, MC-Dropout (10x), Energy-OOD, \textbf{Proposed Shannon-XDR}},
+    legend style={at={(0.5,1.14)}, anchor=south, legend columns=2, font=\footnotesize},
+    nodes near coords,
+    every node near coord/.append style={font=\scriptsize},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=teal!85!black] coordinates { (MSP,79.2) (MCDropout,85.3) (EnergyOOD,82.3) (ProposedShannon,99.6) };
+\addplot[fill=red!75!black] coordinates { (MSP,79.2) (MCDropout,68.8) (EnergyOOD,73.3) (ProposedShannon,1.4) };
+\legend{OOD Zero-Day AUROC ($\times 100\% \uparrow$), False Positive Rate @ 95\% TPR (FPR95 $\downarrow$)}
+\end{axis}
+\end{tikzpicture}
+\caption{Proposition 05 Open-Set Zero-Day Triage: Proposed Shannon Entropy XDR maximizes OOD AUROC while minimizing FPR95 in a single forward pass.}
+\label{fig:prop05_ood_bars}
+\end{figure}

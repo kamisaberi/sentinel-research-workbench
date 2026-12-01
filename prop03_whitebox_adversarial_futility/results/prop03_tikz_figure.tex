@@ -1,0 +1,24 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.95\columnwidth,
+    height=5.8cm,
+    xmin=0.05, xmax=1.00,
+    ymin=-2, ymax=105,
+    xlabel={White-Box Adversarial Perturbation Budget $\epsilon$ ($\Vert\boldsymbol{\delta}\Vert_\infty$)},
+    ylabel={Evasion / Physical Breach Rate (\%)},
+    legend style={at={(0.5,1.15)}, anchor=south, legend columns=2, font=\scriptsize},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[color=orange!90!black, mark=triangle*, thick, dashed] coordinates { (0.05,0.6) (0.1,0.8) (0.25,1.1) (0.5,0.7) (1.0,0.4) };
+\addplot[color=red!85!black, mark=square*, thick] coordinates { (0.05,0.6) (0.1,0.7) (0.25,1.1) (0.5,1.9) (1.0,9.2) };
+\addplot[color=purple!85!black, mark=diamond*, thick] coordinates { (0.05,0.6) (0.1,0.7) (0.25,1.0) (0.5,2.0) (1.0,8.0) };
+\addplot[color=teal!90!black, mark=*, ultra thick] coordinates { (0.05,0.00) (0.1,0.00) (0.25,0.00) (0.5,0.00) (1.0,0.00) };
+\legend{FGSM Raw-DNN Evasion, PGD-40 Raw-DNN Evasion, CW-$L_2$ Raw-DNN Evasion, Proposed CBF-Shielded Physical Breach (0.00\%)}
+\end{axis}
+\end{tikzpicture}
+\caption{Empirical Proof of the Adversarial Futility Theorem: White-box PGD-40 and CW-$L_2$ attacks evade standalone neural autoencoders at high $\epsilon$, but achieve $0.00\%$ physical safety breaches against the Nagumo CBF shield.}
+\label{fig:prop03_futility_curve}
+\end{figure}

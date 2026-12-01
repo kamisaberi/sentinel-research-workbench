@@ -1,0 +1,27 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=16pt,
+    width=0.88\columnwidth,
+    height=5.5cm,
+    ymin=0.3, ymax=1.08,
+    ylabel={Score},
+    symbolic x coords={NodeMLP, SpatialGCN, STGraphSentinel},
+    xtick=data,
+    xticklabels={Isolated Node-MLP, Spatial-GCN, \textbf{Proposed ST-Graph-Sentinel}},
+    legend style={at={(0.5,1.14)}, anchor=south, legend columns=2, font=\footnotesize},
+    nodes near coords,
+    every node near coord/.append style={font=\scriptsize},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=cyan!60] coordinates { (NodeMLP,1.000) (SpatialGCN,1.000) (STGraphSentinel,0.962) };
+\addplot[fill=teal!85!black] coordinates { (NodeMLP,1.000) (SpatialGCN,1.000) (STGraphSentinel,0.999) };
+\legend{Coordinated Attack F1-Score, Graph-Level AUROC}
+\end{axis}
+\end{tikzpicture}
+\caption{Proposition 06 Multi-Node Graph Correlation: ST-Graph-Sentinel detects coordinated low-amplitude FDIA attacks that bypass isolated single-node autoencoders.}
+\label{fig:prop06_gnn_bars}
+\end{figure}

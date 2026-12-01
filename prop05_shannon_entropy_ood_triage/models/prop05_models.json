@@ -1,0 +1,17 @@
+{
+  "ics": {
+    "id_train_acc_pct": 99.8
+  },
+  "aerospace": {
+    "id_train_acc_pct": 99.9
+  },
+  "net": {
+    "id_train_acc_pct": 99.11
+  },
+  "motion": {
+    "id_train_acc_pct": 99.77
+  },
+  "vision": {
+    "id_train_acc_pct": 99.66
+  }
+}

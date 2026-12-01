@@ -1,0 +1,34 @@
+{
+  "num_nodes": 9,
+  "num_features": 16,
+  "scenarios": {
+    "01_substation_busbar_trip": {
+      "domain": "ics",
+      "train_steps": 3000,
+      "test_steps": 2000,
+      "coordinated_attack_steps": 500,
+      "slab_bytes": 0
+    },
+    "02_synchrophasor_grid_stability": {
+      "domain": "ics",
+      "train_steps": 3000,
+      "test_steps": 2000,
+      "coordinated_attack_steps": 500,
+      "slab_bytes": 0
+    },
+    "05_drinking_water_dosing_guard": {
+      "domain": "ics",
+      "train_steps": 3000,
+      "test_steps": 2000,
+      "coordinated_attack_steps": 500,
+      "slab_bytes": 0
+    },
+    "12_cuas_drone_interceptor": {
+      "domain": "aerospace",
+      "train_steps": 3000,
+      "test_steps": 2000,
+      "coordinated_attack_steps": 500,
+      "slab_bytes": 0
+    }
+  }
+}

@@ -1,0 +1,15 @@
+\begin{table*}[t]
+\centering
+\caption{Proposition 05 (Open-Set Out-of-Distribution Zero-Day Triage Across 5 Domains): Comparison of Maximum Softmax Probability (MSP), 10-Pass Monte-Carlo Dropout, Energy-Based OOD Scoring, and Proposed Single-Pass Normalized Shannon Entropy + Autoencoder Surprise Routing.}
+\label{tab:prop05_ood}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Uncertainty Quantification Method} & \textbf{OOD AUROC ($\uparrow$)} & \textbf{OOD AUPR ($\uparrow$)} & \textbf{FPR95 ($\downarrow$)} & \textbf{Calibration ECE ($\downarrow$)} & \textbf{Per-Frame Latency} \\ \midrule
+Max-Softmax Probability (MSP) & 0.7924 & 0.4511 & 79.18\% & 0.1328 & $1.955\,\mu\text{s}$ \\
+Monte-Carlo Dropout (10 Passes) & 0.8529 & 0.5869 & 68.83\% & 0.1165 & $6.890\,\mu\text{s}$ \\
+Energy-Based OOD Score ($T=1.5$) & 0.8235 & 0.4948 & 73.29\% & 0.1129 & $2.052\,\mu\text{s}$ \\
+\textbf{Proposed Shannon Entropy XDR} & \textbf{0.9961} & \textbf{0.9676} & \textbf{1.40\%} & \textbf{0.0228} & \textbf{$1.955\,\mu\text{s}$} \\
+\bottomrule
+\end{tabular}
+\end{table*}

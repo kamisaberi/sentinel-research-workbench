@@ -1,0 +1,14 @@
+{
+  "01_substation_busbar_trip": {
+    "status": "trained_3_topologies"
+  },
+  "02_synchrophasor_grid_stability": {
+    "status": "trained_3_topologies"
+  },
+  "05_drinking_water_dosing_guard": {
+    "status": "trained_3_topologies"
+  },
+  "12_cuas_drone_interceptor": {
+    "status": "trained_3_topologies"
+  }
+}

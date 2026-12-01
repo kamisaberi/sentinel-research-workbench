@@ -1,0 +1,131 @@
+{
+  "scenarios": {
+    "01_substation_busbar_trip": {
+      "Node_Only_MLP": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "auroc": 1.0,
+        "fpr95_pct": 0.0
+      },
+      "Spatial_GCN": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "auroc": 1.0,
+        "fpr95_pct": 0.0
+      },
+      "Proposed_ST_Graph_Sentinel": {
+        "f1": 0.9647,
+        "precision": 0.9462,
+        "recall": 0.984,
+        "auroc": 0.999,
+        "fpr95_pct": 0.87
+      }
+    },
+    "02_synchrophasor_grid_stability": {
+      "Node_Only_MLP": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "auroc": 1.0,
+        "fpr95_pct": 0.0
+      },
+      "Spatial_GCN": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "auroc": 1.0,
+        "fpr95_pct": 0.0
+      },
+      "Proposed_ST_Graph_Sentinel": {
+        "f1": 0.9615,
+        "precision": 0.9259,
+        "recall": 1.0,
+        "auroc": 0.9989,
+        "fpr95_pct": 0.93
+      }
+    },
+    "05_drinking_water_dosing_guard": {
+      "Node_Only_MLP": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "auroc": 1.0,
+        "fpr95_pct": 0.0
+      },
+      "Spatial_GCN": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "auroc": 1.0,
+        "fpr95_pct": 0.0
+      },
+      "Proposed_ST_Graph_Sentinel": {
+        "f1": 0.9615,
+        "precision": 0.9259,
+        "recall": 1.0,
+        "auroc": 0.9989,
+        "fpr95_pct": 1.07
+      }
+    },
+    "12_cuas_drone_interceptor": {
+      "Node_Only_MLP": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "auroc": 1.0,
+        "fpr95_pct": 0.0
+      },
+      "Spatial_GCN": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "auroc": 1.0,
+        "fpr95_pct": 0.0
+      },
+      "Proposed_ST_Graph_Sentinel": {
+        "f1": 0.9615,
+        "precision": 0.9259,
+        "recall": 1.0,
+        "auroc": 0.9989,
+        "fpr95_pct": 1.07
+      }
+    }
+  },
+  "aggregate": {
+    "Node_Only_MLP": {
+      "mean_f1": 1.0,
+      "mean_auroc": 1.0,
+      "mean_fpr95_pct": 0.0
+    },
+    "Spatial_GCN": {
+      "mean_f1": 1.0,
+      "mean_auroc": 1.0,
+      "mean_fpr95_pct": 0.0
+    },
+    "Proposed_ST_Graph_Sentinel": {
+      "mean_f1": 0.9623,
+      "mean_auroc": 0.9989,
+      "mean_fpr95_pct": 0.99
+    }
+  },
+  "wilcoxon_stg_vs_mlp": {
+    "mean_a": 0.8693281592986271,
+    "mean_b": 0.8948230025711276,
+    "mean_diff": -0.025494843272500456,
+    "ci95_low": 0.7714624306816609,
+    "ci95_high": 0.9434089662167328,
+    "wilcoxon_stat": 18.0,
+    "p_value": 1.2586544090025306e-07
+  },
+  "wilcoxon_stg_vs_gcn": {
+    "mean_a": 0.8693281592986271,
+    "mean_b": 0.8948230025711276,
+    "mean_diff": -0.025494843272500456,
+    "ci95_low": 0.7714624306816609,
+    "ci95_high": 0.9434089662167328,
+    "wilcoxon_stat": 18.0,
+    "p_value": 1.2586544090025306e-07
+  }
+}
