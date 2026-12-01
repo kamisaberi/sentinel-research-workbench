@@ -50,4 +50,13 @@ prop10_safe_rl_cbf_shield/results/*
 prop10_safe_rl_cbf_shield/data/*   
 prop10_safe_rl_cbf_shield/__pycache__
 
+prop11_pinn_sensor_blinding_reconstruction/models/*
+prop11_pinn_sensor_blinding_reconstruction/results/*
+prop11_pinn_sensor_blinding_reconstruction/data/*
+prop11_pinn_sensor_blinding_reconstruction/__pycache__
+
+prop12_fourier_neural_operator_pde/models/*
+prop12_fourier_neural_operator_pde/results/*
+prop12_fourier_neural_operator_pde/data/*
+prop12_fourier_neural_operator_pde/__pycache__
 
