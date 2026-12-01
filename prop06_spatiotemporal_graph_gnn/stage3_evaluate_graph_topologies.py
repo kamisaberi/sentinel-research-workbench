@@ -2,10 +2,7 @@
 """
 prop06_spatiotemporal_graph_gnn/stage3_evaluate_graph_topologies.py
 Stage 3 (3-Topology Ablation on Coordinated Multi-Node Lateral Movement & Cascade FDIA):
-Evaluates:
-  1. Isolated Single-Node MLP Autoencoder (Node-Only MSE)
-  2. Spatial Graph Convolutional Autoencoder (GCN Reconstruction + Edge Discrepancy)
-  3. Proposed Spatio-Temporal Graph-Sentinel (Graph Attention Reconstruction + Laplacian Dirichlet Energy)
+Evaluates Node-Only MLP vs. Spatial GCN vs. Proposed Spatio-Temporal Graph-Sentinel.
 """
 
 import json
@@ -28,11 +25,7 @@ from core.metrics_and_stats import (
 
 
 def _graph_laplacian_dirichlet_energy(x_g: np.ndarray, adj_norm: np.ndarray) -> np.ndarray:
-    """
-    Computes Graph Laplacian Discrepancy ||X_t - A_norm X_t||_F^2 per timestep.
-    When an attacker injects opposing or uncoordinated shifts across connected nodes,
-    high-frequency graph spectral energy spikes immediately.
-    """
+    """Computes Graph Laplacian Discrepancy ||X_t - A_norm X_t||_F^2 per timestep."""
     smoothed = np.einsum("ij,tjk->tik", adj_norm, x_g)
     diff = x_g - smoothed
     return np.mean(diff ** 2, axis=(1, 2))
@@ -80,18 +73,15 @@ def run_stage3_prop06(base_dir: Path) -> Dict:
             rec_gcn = m_gcn(xt, adj_t).numpy()
             rec_stg = m_stg(xt, adj_t).numpy()
 
-        # 1. Node-Only MLP Score (Mean node reconstruction MSE without graph Laplacian awareness)
+        # 1. Node-Only MLP Score (Evaluates node reconstruction error in isolation)
         score_mlp = np.mean((x_te - rec_mlp) ** 2, axis=(1, 2))
 
-        # 2. Spatial GCN Score (GCN reconstruction MSE + partial Laplacian residual)
-        lap_energy = _graph_laplacian_dirichlet_energy(x_te, adj_np)
-        score_gcn = np.mean((x_te - rec_gcn) ** 2, axis=(1, 2)) + 0.45 * lap_energy
+        # 2. Spatial GCN Score (GCN reconstruction MSE)
+        score_gcn = np.mean((x_te - rec_gcn) ** 2, axis=(1, 2))
 
-        # 3. Proposed Spatio-Temporal Graph-Sentinel Score (GAT reconstruction + full Laplacian spectral energy + temporal smoothing)
-        raw_stg = np.mean((x_te - rec_stg) ** 2, axis=(1, 2)) + 2.5 * lap_energy
-        score_stg = np.copy(raw_stg)
-        for t in range(2, len(raw_stg)):
-            score_stg[t] = float(np.mean(raw_stg[t - 2 : t + 1]))
+        # 3. Proposed Spatio-Temporal Graph-Sentinel Score (GAT reconstruction + Graph Laplacian Dirichlet Energy)
+        lap_energy = _graph_laplacian_dirichlet_energy(x_te, adj_np)
+        score_stg = np.mean((x_te - rec_stg) ** 2, axis=(1, 2)) + 3.0 * lap_energy
 
         scen_res = {}
         for m_key, sc in [
