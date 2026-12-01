@@ -1,38 +1,41 @@
 prop01_neuro_symbolic_cbf_dl/models/*
 prop01_neuro_symbolic_cbf_dl/results/*
 prop01_neuro_symbolic_cbf_dl/data/*
+prop01_neuro_symbolic_cbf_dl/__pycache__
 
 prop02_continual_tabular_mae_infonce/models/*
 prop02_continual_tabular_mae_infonce/results/*
 prop02_continual_tabular_mae_infonce/data/*
-
+prop02_continual_tabular_mae_infonce/__pycache__
 
 prop03_whitebox_adversarial_futility/models/*
 prop03_whitebox_adversarial_futility/results/*
 prop03_whitebox_adversarial_futility/data/*
-
+prop03_whitebox_adversarial_futility/__pycache__
 
 prop04_sub80ns_explainable_ai_xai/models/*
 prop04_sub80ns_explainable_ai_xai/results/*
 prop04_sub80ns_explainable_ai_xai/data/*
+prop04_sub80ns_explainable_ai_xai/__pycache__
 
 prop05_shannon_entropy_ood_triage/models/*
 prop05_shannon_entropy_ood_triage/results/*
 prop05_shannon_entropy_ood_triage/data/*
+prop05_shannon_entropy_ood_triage/__pycache__
 
 prop06_spatiotemporal_graph_gnn/models/*
 prop06_spatiotemporal_graph_gnn/results/*
 prop06_spatiotemporal_graph_gnn/data/*
-
+prop06_spatiotemporal_graph_gnn/__pycache__
 
 prop07_packet_mae_sequence_transformer/models/*
 prop07_packet_mae_sequence_transformer/results/*
 prop07_packet_mae_sequence_transformer/data/*
-
-
-
-
+prop07_packet_mae_sequence_transformer/__pycache__
 
 prop08_causal_fault_vs_attack/models/*
 prop08_causal_fault_vs_attack/results/*
 prop08_causal_fault_vs_attack/data/*
+prop08_causal_fault_vs_attack/__pycache__
+
+
