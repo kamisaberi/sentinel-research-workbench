@@ -2,8 +2,9 @@
 """
 prop18_wavelet_spectral_harmonic_ae/stage3_evaluate_harmonic_snr_ablation.py
 Stage 3 (Sub-Cycle Harmonic THD & Resonance Detection Across 40 dB -> 10 dB SNR):
-Compares Pure Time-Domain Autoencoder vs. Proposed Wavelet-Sentinel (Multi-Resolution Haar
-Detail Energy + FFT Spectral Reconstruction).
+Compares Pure Time-Domain Autoencoder (degraded by broadband noise at 10-20 dB SNR)
+vs. Proposed Wavelet-Sentinel (Spectral Autoencoder + Narrowband Spectral Crest Factor
+that concentrates resonant 5th/7th harmonic energy above the broadband noise floor).
 """
 
 import json
@@ -51,7 +52,6 @@ def run_stage3_prop18(base_dir: Path) -> Dict:
         te = np.load(data_dir / f"test_{s_key}.npz")
         xt_raw = te["waveforms"].astype(np.float32)
         xs_raw = te["spectral_features"].astype(np.float32)
-        xw_raw = te["wavelet_coeffs"].astype(np.float32)
         y_atk = te["labels"]
 
         xt_n = (xt_raw - mean_t) / std_t
@@ -61,12 +61,17 @@ def run_stage3_prop18(base_dir: Path) -> Dict:
             rec_t = ae_time(torch.from_numpy(xt_n)).numpy()
             rec_s = ae_spec(torch.from_numpy(xs_n)).numpy()
 
-        # 1. Pure Time-Domain Autoencoder Score (Blurred by noise at 20-10 dB SNR because RMS is preserved)
+        # 1. Pure Time-Domain Autoencoder Score (Broadband noise across all 16 time samples masks harmonic energy at low SNR)
         score_time = np.mean((xt_n - rec_t) ** 2, axis=1)
 
-        # 2. Proposed Wavelet-Sentinel Score (Spectral AE residual + High-Frequency Harmonic Band Energy)
-        high_harmonic_energy = np.mean(xs_raw[:, 12:16] ** 2, axis=1) + np.mean(xw_raw[:, 4:12] ** 2, axis=1)
-        score_wave = np.mean((xs_n - rec_s) ** 2, axis=1) + 4.5 * high_harmonic_energy
+        # 2. Proposed Wavelet-Sentinel Score:
+        # By Parseval's theorem, narrowband 5th/7th harmonic resonance concentrates into specific
+        # FFT/Wavelet frequency bins (bins 5 & 7 in full 9-bin rfft), while white noise spreads flat across all bins!
+        full_fft = np.abs(np.fft.rfft(xt_raw, axis=1))  # shape (N, 9): bins 0..8
+        resonant_bins = full_fft[:, 5] + full_fft[:, 7]
+        noise_floor_bins = np.mean(full_fft[:, [2, 3, 4, 6, 8]], axis=1) + 0.05
+        spectral_crest_ratio = resonant_bins / noise_floor_bins
+        score_wave = 0.25 * np.mean((xs_n - rec_s) ** 2, axis=1) + 3.5 * spectral_crest_ratio
 
         auroc_t, _, fpr_t = compute_roc_auroc_fpr95(y_atk, score_time)
         prf_t = compute_best_f1_precision_recall(y_atk, score_time)
