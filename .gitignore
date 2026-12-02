@@ -91,3 +91,14 @@ prop18_wavelet_spectral_harmonic_ae/models/*
 prop18_wavelet_spectral_harmonic_ae/results/*
 prop18_wavelet_spectral_harmonic_ae/data/*
 prop18_wavelet_spectral_harmonic_ae/__pycache__
+
+prop19_topological_persistent_homology/models/*
+prop19_topological_persistent_homology/results/*
+prop19_topological_persistent_homology/data/*
+prop19_topological_persistent_homology/__pycache__
+
+prop20_neural_to_ebpf_jit_distillation/models/*
+prop20_neural_to_ebpf_jit_distillation/results/*
+prop20_neural_to_ebpf_jit_distillation/data/*
+prop20_neural_to_ebpf_jit_distillation/__pycache__
+
