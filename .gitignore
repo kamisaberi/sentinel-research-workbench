@@ -69,3 +69,15 @@ prop14_liquid_ssm_irregular_telemetry/models/*
 prop14_liquid_ssm_irregular_telemetry/results/*
 prop14_liquid_ssm_irregular_telemetry/data/*
 prop14_liquid_ssm_irregular_telemetry/__pycache__
+
+
+prop15_physics_constrained_diffusion/models/*
+prop15_physics_constrained_diffusion/results/*
+prop15_physics_constrained_diffusion/data/*
+prop15_physics_constrained_diffusion/__pycache__
+
+
+prop16_cbf_gated_test_time_training/models/*
+prop16_cbf_gated_test_time_training/results/*
+prop16_cbf_gated_test_time_training/data/*
+prop16_cbf_gated_test_time_training/__pycache__
