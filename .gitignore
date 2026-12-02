@@ -81,3 +81,13 @@ prop16_cbf_gated_test_time_training/models/*
 prop16_cbf_gated_test_time_training/results/*
 prop16_cbf_gated_test_time_training/data/*
 prop16_cbf_gated_test_time_training/__pycache__
+
+prop17_deep_survival_ttb_hazard/models/*
+prop17_deep_survival_ttb_hazard/results/*
+prop17_deep_survival_ttb_hazard/data/*
+prop17_deep_survival_ttb_hazard/__pycache__
+
+prop18_wavelet_spectral_harmonic_ae/models/*
+prop18_wavelet_spectral_harmonic_ae/results/*
+prop18_wavelet_spectral_harmonic_ae/data/*
+prop18_wavelet_spectral_harmonic_ae/__pycache__
