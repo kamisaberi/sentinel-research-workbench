@@ -60,3 +60,12 @@ prop12_fourier_neural_operator_pde/results/*
 prop12_fourier_neural_operator_pde/data/*
 prop12_fourier_neural_operator_pde/__pycache__
 
+prop13_deep_koopman_latent_cbf/models/*
+prop13_deep_koopman_latent_cbf/results/*
+prop13_deep_koopman_latent_cbf/data/*
+prop13_deep_koopman_latent_cbf/__pycache__
+
+prop14_liquid_ssm_irregular_telemetry/models/*
+prop14_liquid_ssm_irregular_telemetry/results/*
+prop14_liquid_ssm_irregular_telemetry/data/*
+prop14_liquid_ssm_irregular_telemetry/__pycache__

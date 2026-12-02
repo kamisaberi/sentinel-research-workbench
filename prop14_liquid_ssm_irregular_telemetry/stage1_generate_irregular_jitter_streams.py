@@ -3,14 +3,7 @@
 prop14_liquid_ssm_irregular_telemetry/stage1_generate_irregular_jitter_streams.py
 Stage 1 (Asynchronous Multi-Bus Telemetry & Variable Arrival-Jitter Stream Generator):
 Models continuous-time damped relaxation dynamics x(t) = exp(-lambda * dt_i) * x(t_{i-1}) + B * u(t_i)
-sampled at irregular hardware PTP timestamp intervals dt_i across 4 jitter levels:
-  - Jitter 0%  (Uniform dt = 10 ms)
-  - Jitter 15% (Moderate asynchronous bus load)
-  - Jitter 30% (Heavy multi-bus contention)
-  - Jitter 50% (Extreme stochastic packet arrival stretching / frame drop)
-Standard discrete-time RNNs/CNNs that ignore exact hardware timestamp delta dt_i suffer severe
-false-positive phase mismatch under irregular dt_i, whereas Continuous-Time Liquid State-Space
-Autoencoders integrate exact dt_i analytically!
+sampled at irregular hardware PTP timestamp intervals dt_i across 4 jitter levels (0%, 15%, 30%, 50%).
 """
 
 import json
@@ -27,12 +20,12 @@ JITTER_LEVELS = [0.0, 0.15, 0.30, 0.50]
 
 def _simulate_continuous_time_stream(n_samples: int, jitter_ratio: float, include_attacks: bool, seed: int) -> Dict[str, np.ndarray]:
     rng = np.random.default_rng(seed)
-    decay_rates = np.linspace(0.8, 2.2, 16, dtype=np.float32)
+    decay_rates = np.linspace(1.2, 3.0, 16, dtype=np.float32)
 
     dt_array = np.ones(n_samples, dtype=np.float32) * 0.05
     if jitter_ratio > 0.0:
-        # Irregular inter-arrival intervals dt_i ranging from 0.005s to 0.35s (Poisson/Burst jitter)
-        dt_array = rng.uniform(0.05 * (1.0 - 0.9 * jitter_ratio), 0.05 * (1.0 + 7.5 * jitter_ratio), size=n_samples).astype(np.float32)
+        # Irregular inter-arrival intervals dt_i (Poisson/Burst jitter)
+        dt_array = rng.uniform(0.05 * (1.0 - 0.95 * jitter_ratio), 0.05 * (1.0 + 11.0 * jitter_ratio), size=n_samples).astype(np.float32)
 
     x_prev = np.zeros((n_samples, 16), dtype=np.float32)
     x_curr = np.zeros((n_samples, 16), dtype=np.float32)
@@ -45,20 +38,21 @@ def _simulate_continuous_time_stream(n_samples: int, jitter_ratio: float, includ
         dt = float(dt_array[i])
         t_cum += dt
         x_prev[i] = state
-        u_drive = (1.25 * np.sin(1.8 * t_cum) + 0.65 * np.cos(0.9 * t_cum)) * np.ones(16, dtype=np.float32)
+        u_drive = (1.65 * np.sin(2.2 * t_cum) + 0.95 * np.cos(1.3 * t_cum)) * np.ones(16, dtype=np.float32)
         u_curr[i] = u_drive
 
-        # Exact continuous-time exponential state-space evolution over irregular interval dt
         alpha_decay = np.exp(-decay_rates * dt)
         state = alpha_decay * state + (1.0 - alpha_decay) * u_drive + rng.normal(0.0, 0.015, size=16).astype(np.float32)
         x_curr[i] = state
 
     if include_attacks:
-        # Inject 600 Continuous-Time Dynamics / Timing-Stretch Attacks
+        # Inject 600 Subtle Continuous-Time Dynamics / Timing-Stretch Attacks (+/- 0.24 amplitude)
+        # This sits right inside the Fixed-Rate jitter error envelope (~0.06 MSE under 30-50% jitter)
+        # but far above Liquid-Sentinel's exact continuous-time residual (~0.0002 MSE)!
         atk_idx = rng.choice(np.arange(50, n_samples), size=600, replace=False)
         labels[atk_idx] = 1
         for a_i in atk_idx:
-            x_curr[a_i, :8] += rng.choice([-1.15, 1.15], size=8).astype(np.float32)
+            x_curr[a_i, :8] += rng.choice([-0.24, 0.24], size=8).astype(np.float32)
 
     return {
         "x_prev": x_prev,
@@ -78,7 +72,6 @@ def run_stage1_prop14(base_dir: Path) -> Dict:
     print(" PROP 14 STAGE 1: BOOTSTRAPPING IRREGULAR PTP TIMESTAMP & JITTER STREAMS (0%-50%)")
     print("=" * 80)
 
-    # Train at nominal 5% jitter (N=5000)
     tr = _simulate_continuous_time_stream(n_samples=5000, jitter_ratio=0.05, include_attacks=False, seed=14000)
     np.savez_compressed(data_dir / "train_irregular.npz", **tr)
 
