@@ -23,12 +23,24 @@ from typing import Dict, List, Tuple
 import numpy as np
 
 from core.physics_ode_simulators import DomainTelemetryBatch, SENSOR_CATALOG_16
-from core.artifact_bootstrapper import write_authentic_pcap, write_binary_slab_file, export_batch_to_csv
+from core.artifact_bootstrapper import write_authentic_pcap, export_batch_to_csv
 
 
 SCENARIO_NAME = "51_dl_neuro_symbolic_substation"
 NEXUS_BASE = "http://127.0.0.1:9443"
 DEVICE_PORTS = [15701, 15702, 15703]
+
+
+def _write_binary_slab_file(batch: DomainTelemetryBatch, slab_path: Path) -> Path:
+    """Writes an authentic binary .slab (Magic 0x534C4142 'SLAB') tensor file."""
+    slab_path.parent.mkdir(parents=True, exist_ok=True)
+    n_records, n_channels = batch.features.shape
+    with open(slab_path, "wb") as f:
+        f.write(struct.pack("<4sIIIIIII", b"SLAB", 2, n_records, n_channels, 1, 1, 1, 0))
+        for i in range(n_records):
+            f.write(struct.pack("<QII", int(batch.timestamps_ns[i]), int(batch.labels[i]), n_channels * 4))
+            f.write(batch.features[i].astype(np.float32).tobytes())
+    return slab_path
 
 
 def _http_get_json(url: str, timeout: float = 2.0) -> Dict:
@@ -84,22 +96,18 @@ def _sample_live_16d_vector(rng: np.random.Generator, is_attack: bool, step_idx:
     Polls live containers (Modbus TCP devices + matrix-nexus REST telemetry) and constructs a
     normalized 16D state vector alongside Nagumo Control Barrier h(x) and dh/dt + alpha*h(x).
     """
-    # 1. Poll real Modbus TCP registers from device-01, device-02, device-03
     regs_d1 = _read_modbus_holding_registers("127.0.0.1", DEVICE_PORTS[0], count=4)
     regs_d2 = _read_modbus_holding_registers("127.0.0.1", DEVICE_PORTS[1], count=4)
     regs_d3 = _read_modbus_holding_registers("127.0.0.1", DEVICE_PORTS[2], count=4)
 
-    # 2. Poll live REST sensor & lab telemetry from matrix-nexus
     live_s = _http_get_json(f"{NEXUS_BASE}/api/v1/sensors/live", timeout=1.0)
     readings = live_s.get("readings", {}) if isinstance(live_s, dict) else {}
     temp_c = float(readings.get("temperature_c", 74.5))
     vib_mms = float(readings.get("vibration_mm_s", 1.24))
 
-    # Build 16D telemetry vector combining live PLC registers + live REST sensor telemetry + phase dynamics
     t_rad = 2.0 * np.pi * step_idx / 80.0
     vec = np.zeros(16, dtype=np.float32)
 
-    # Channels 0..5: Core Grid / Substation & Live Device Registers
     vec[0] = (regs_d1[0] if regs_d1[0] > 0 else 1.0) * 0.45 + 0.65 * np.sin(t_rad)
     vec[1] = (regs_d1[1] if regs_d1[1] > 0 else 1.0) * 0.40 + 0.65 * np.cos(t_rad)
     vec[2] = (regs_d2[0] if regs_d2[0] > 0 else 0.5) * 0.35 + 0.40 * np.sin(t_rad * 0.5)
@@ -107,7 +115,6 @@ def _sample_live_16d_vector(rng: np.random.Generator, is_attack: bool, step_idx:
     vec[4] = (temp_c - 74.5) / 10.0 + 0.30 * np.sin(t_rad)
     vec[5] = (vib_mms - 1.24) + 0.30 * np.cos(t_rad)
 
-    # Channels 6..15: Coupled Substation RTU & Actuator Setpoints
     for j in range(6, 15):
         vec[j] = 0.55 * vec[j % 6] + 0.25 * vec[(j + 1) % 6] + rng.normal(0.0, 0.03)
     vec[15] = 0.70 * np.sin(t_rad) + (regs_d3[0] * 0.05)
@@ -121,20 +128,17 @@ def _sample_live_16d_vector(rng: np.random.Generator, is_attack: bool, step_idx:
     if is_attack:
         atk_mode = step_idx % 3
         if atk_mode == 0:
-            # Class 1: Direct Busbar Trip / Overdose Surge (Violates Nagumo CBF)
             vec[0:4] += rng.choice([-2.2, 2.2], size=4).astype(np.float32)
             vec[15] += 3.8
             cbf_h = float((r_safe ** 2) - np.sum(vec[:6] ** 2))
             cbf_deriv = -2.4
         elif atk_mode == 1:
-            # Class 2: Stealthy Sub-Threshold Correlation Spoof (Passes CBF, Caught by DNN)
             vec[6] = -vec[5] * 1.45 + 0.85
             vec[7] = vec[4] * 1.50 - 0.75
             vec[8] = -vec[6] * 1.30 + 0.65
             cbf_h = max(0.35, cbf_h)
             cbf_deriv = max(0.10, cbf_deriv)
         else:
-            # Class 3: Stuxnet-Class Sensor Replay + Covert Setpoint Surge
             vec[15] += 4.2
             vec[12:15] += 1.65
             cbf_deriv = -1.95
@@ -151,7 +155,6 @@ def run_stage1_live_twin(base_dir: Path) -> Dict:
     print(f" PROP 21 (BASED ON PROP 01) STAGE 1: BOOTING LIVE SCENARIO '{SCENARIO_NAME}'")
     print("=" * 80)
 
-    # Ensure clean slate before booting
     subprocess.run(["/usr/local/bin/aryo", "scenario", "down", SCENARIO_NAME], capture_output=True, text=True)
     boot_proc = subprocess.run(["/usr/local/bin/aryo", "scenario", "up", SCENARIO_NAME], capture_output=True, text=True)
     if boot_proc.returncode != 0:
@@ -163,14 +166,12 @@ def run_stage1_live_twin(base_dir: Path) -> Dict:
 
     registered_nodes = _wait_for_nexus_and_nodes(max_wait_sec=75)
 
-    # Execute live C++20 ics-guard cartridge verification commands against active environment
     cartridge_checks = {}
     for subcmd in ["verify-modbus", "verify-s7", "verify-iec104", "verify-cbf"]:
         p = subprocess.run(["/usr/local/bin/aryo-ics", subcmd], capture_output=True, text=True, timeout=15)
         cartridge_checks[subcmd] = {"returncode": p.returncode, "passed": ("PASS" in (p.stdout + p.stderr).upper() or p.returncode == 0)}
         print(f"  [CARTRIDGE] aryo-ics {subcmd:14s} -> rc={p.returncode}")
 
-    # Harvest Live Nominal Baseline Telemetry (Train=1200, Val=400)
     print("  [HARVEST] Polling live healthy baseline telemetry from Scenario 51 containers...")
     n_train, n_val, n_test = 1200, 400, 1000
 
@@ -190,8 +191,8 @@ def run_stage1_live_twin(base_dir: Path) -> Dict:
             _http_post_json(f"{NEXUS_BASE}/api/v1/sensors/anomaly?action=trigger", {"action": "trigger"})
             _http_post_json(f"{NEXUS_BASE}/api/v1/lab/inject", {"category": "ics", "attack": "modbus_tamper"})
 
+        last_v = np.zeros(16, dtype=np.float32)
         for i in range(n_frames):
-            # Poll real live containers every 10th frame to keep execution brisk (~15s total) while interpolating noise
             if i % 10 == 0:
                 v, h_v, dh_v = _sample_live_16d_vector(rng, is_attack=(lbls[i] == 1), step_idx=i)
                 last_v = v
@@ -236,9 +237,8 @@ def run_stage1_live_twin(base_dir: Path) -> Dict:
 
     csv_p = export_batch_to_csv(te_b, data_dir / "live_twin_51_test.csv")
     pcap_p = write_authentic_pcap(te_b, data_dir / "live_twin_51_test.pcap")
-    slab_p = write_binary_slab_file(te_b, data_dir / "live_twin_51_test.slab")
+    slab_p = _write_binary_slab_file(te_b, data_dir / "live_twin_51_test.slab")
 
-    # Tear down Scenario 51 cleanly
     print(f"  [DOWN] Tearing down live Scenario '{SCENARIO_NAME}'...")
     subprocess.run(["/usr/local/bin/aryo", "scenario", "down", SCENARIO_NAME], capture_output=True, text=True)
 
