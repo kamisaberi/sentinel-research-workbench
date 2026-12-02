@@ -102,3 +102,7 @@ prop20_neural_to_ebpf_jit_distillation/results/*
 prop20_neural_to_ebpf_jit_distillation/data/*
 prop20_neural_to_ebpf_jit_distillation/__pycache__
 
+prop21_live_twin_neuro_symbolic_cbf_dl/models/*
+prop21_live_twin_neuro_symbolic_cbf_dl/results/*
+prop21_live_twin_neuro_symbolic_cbf_dl/data/*
+prop21_live_twin_neuro_symbolic_cbf_dl/__pycache__
