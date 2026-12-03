@@ -1,0 +1,244 @@
+{
+  "epochs_log": [
+    {
+      "epoch": 1,
+      "drift_severity": 0.25,
+      "hotswap_ms": 733.58,
+      "Regime1_Static": {
+        "drifted_f1": 0.918,
+        "golden_recall": 1.0
+      },
+      "Regime2_Naive": {
+        "drifted_f1": 1.0,
+        "golden_recall": 1.0
+      },
+      "Regime3_MAE": {
+        "drifted_f1": 0.9987,
+        "golden_recall": 1.0
+      },
+      "Regime4_Forge": {
+        "drifted_f1": 1.0,
+        "golden_recall": 1.0
+      }
+    },
+    {
+      "epoch": 2,
+      "drift_severity": 0.5,
+      "hotswap_ms": 258.9,
+      "Regime1_Static": {
+        "drifted_f1": 0.6466,
+        "golden_recall": 1.0
+      },
+      "Regime2_Naive": {
+        "drifted_f1": 1.0,
+        "golden_recall": 1.0
+      },
+      "Regime3_MAE": {
+        "drifted_f1": 0.996,
+        "golden_recall": 1.0
+      },
+      "Regime4_Forge": {
+        "drifted_f1": 1.0,
+        "golden_recall": 1.0
+      }
+    },
+    {
+      "epoch": 3,
+      "drift_severity": 0.75,
+      "hotswap_ms": 194.52,
+      "Regime1_Static": {
+        "drifted_f1": 0.5392,
+        "golden_recall": 1.0
+      },
+      "Regime2_Naive": {
+        "drifted_f1": 1.0,
+        "golden_recall": 1.0
+      },
+      "Regime3_MAE": {
+        "drifted_f1": 0.9881,
+        "golden_recall": 1.0
+      },
+      "Regime4_Forge": {
+        "drifted_f1": 0.9934,
+        "golden_recall": 1.0
+      }
+    },
+    {
+      "epoch": 4,
+      "drift_severity": 1.0,
+      "hotswap_ms": 153.45,
+      "Regime1_Static": {
+        "drifted_f1": 0.5037,
+        "golden_recall": 1.0
+      },
+      "Regime2_Naive": {
+        "drifted_f1": 1.0,
+        "golden_recall": 1.0
+      },
+      "Regime3_MAE": {
+        "drifted_f1": 0.9934,
+        "golden_recall": 1.0
+      },
+      "Regime4_Forge": {
+        "drifted_f1": 1.0,
+        "golden_recall": 1.0
+      }
+    },
+    {
+      "epoch": 5,
+      "drift_severity": 1.25,
+      "hotswap_ms": 141.02,
+      "Regime1_Static": {
+        "drifted_f1": 0.467,
+        "golden_recall": 1.0
+      },
+      "Regime2_Naive": {
+        "drifted_f1": 1.0,
+        "golden_recall": 1.0
+      },
+      "Regime3_MAE": {
+        "drifted_f1": 0.9868,
+        "golden_recall": 1.0
+      },
+      "Regime4_Forge": {
+        "drifted_f1": 0.9947,
+        "golden_recall": 1.0
+      }
+    },
+    {
+      "epoch": 6,
+      "drift_severity": 1.5,
+      "hotswap_ms": 161.81,
+      "Regime1_Static": {
+        "drifted_f1": 0.459,
+        "golden_recall": 1.0
+      },
+      "Regime2_Naive": {
+        "drifted_f1": 1.0,
+        "golden_recall": 1.0
+      },
+      "Regime3_MAE": {
+        "drifted_f1": 0.9894,
+        "golden_recall": 1.0
+      },
+      "Regime4_Forge": {
+        "drifted_f1": 0.996,
+        "golden_recall": 1.0
+      }
+    },
+    {
+      "epoch": 7,
+      "drift_severity": 1.75,
+      "hotswap_ms": 154.77,
+      "Regime1_Static": {
+        "drifted_f1": 0.4499,
+        "golden_recall": 1.0
+      },
+      "Regime2_Naive": {
+        "drifted_f1": 1.0,
+        "golden_recall": 1.0
+      },
+      "Regime3_MAE": {
+        "drifted_f1": 0.9804,
+        "golden_recall": 1.0
+      },
+      "Regime4_Forge": {
+        "drifted_f1": 0.9987,
+        "golden_recall": 1.0
+      }
+    },
+    {
+      "epoch": 8,
+      "drift_severity": 2.0,
+      "hotswap_ms": 153.99,
+      "Regime1_Static": {
+        "drifted_f1": 0.4446,
+        "golden_recall": 1.0
+      },
+      "Regime2_Naive": {
+        "drifted_f1": 1.0,
+        "golden_recall": 1.0
+      },
+      "Regime3_MAE": {
+        "drifted_f1": 0.9653,
+        "golden_recall": 1.0
+      },
+      "Regime4_Forge": {
+        "drifted_f1": 0.974,
+        "golden_recall": 1.0
+      }
+    },
+    {
+      "epoch": 9,
+      "drift_severity": 2.25,
+      "hotswap_ms": 159.91,
+      "Regime1_Static": {
+        "drifted_f1": 0.4353,
+        "golden_recall": 1.0
+      },
+      "Regime2_Naive": {
+        "drifted_f1": 1.0,
+        "golden_recall": 1.0
+      },
+      "Regime3_MAE": {
+        "drifted_f1": 0.9482,
+        "golden_recall": 1.0
+      },
+      "Regime4_Forge": {
+        "drifted_f1": 0.9579,
+        "golden_recall": 1.0
+      }
+    },
+    {
+      "epoch": 10,
+      "drift_severity": 2.5,
+      "hotswap_ms": 151.35,
+      "Regime1_Static": {
+        "drifted_f1": 0.436,
+        "golden_recall": 1.0
+      },
+      "Regime2_Naive": {
+        "drifted_f1": 1.0,
+        "golden_recall": 1.0
+      },
+      "Regime3_MAE": {
+        "drifted_f1": 0.9102,
+        "golden_recall": 1.0
+      },
+      "Regime4_Forge": {
+        "drifted_f1": 0.9169,
+        "golden_recall": 1.0
+      }
+    }
+  ],
+  "metrics": {
+    "Regime1_Static": {
+      "mean_f1": 0.5299,
+      "mean_golden_recall": 1.0,
+      "BWT": 0.0
+    },
+    "Regime2_Naive": {
+      "mean_f1": 1.0,
+      "mean_golden_recall": 1.0,
+      "BWT": 0.0
+    },
+    "Regime3_MAE": {
+      "mean_f1": 0.9756,
+      "mean_golden_recall": 1.0
+    },
+    "Regime4_Forge": {
+      "mean_f1": 0.9832,
+      "mean_golden_recall": 1.0,
+      "BWT": 0.0
+    }
+  },
+  "wilcoxon_forge_vs_static": {
+    "mean_a": 0.9831507617792283,
+    "mean_b": 0.5299233652768696,
+    "mean_diff": 0.4532273965023588,
+    "ci95_low": 0.9655534587338495,
+    "ci95_high": 0.9968162678667504,
+    "wilcoxon_stat": 0.0,
+    "p_value": 0.001953125
+  }
+}

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 WB_ROOT="/home/kami/sentinel-research-workbench"
-PROP_DIR="${WB_ROOT}/prop22_live_twin_continual_tabular_mae"
+PROP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PY_BIN="/opt/sentinel-stack/venv/bin/python3"
 
 export PYTHONPATH="${WB_ROOT}:${PYTHONPATH:-}"

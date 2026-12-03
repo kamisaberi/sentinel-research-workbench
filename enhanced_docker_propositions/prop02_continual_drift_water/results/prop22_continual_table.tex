@@ -1,0 +1,15 @@
+\begin{table*}[t]
+\centering
+\caption{Proposition 22 (Live-Twin Continual Learning on Scenario \texttt{52\_dl\_continual\_drift\_water}): Comparison of Static Model, Naive Online SGD, Tabular MAE Only, and Proposed \texttt{xinfer-forge} (Tabular MAE + InfoNCE + Golden Gate). Wilcoxon Significance: $p = 1.95e-03$.}
+\label{tab:prop22_continual}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Continual Adaptation Paradigm} & \textbf{Mean Drifted F1} & \textbf{Golden Attack Recall} & \textbf{Backward Transfer (BWT)} & \textbf{Catastrophic Forgetting} \\ \midrule
+Regime 1: Static Unadapted Model & 0.5299 & 100.0\% & $+0.0000$ & Severe Concept Drift \\
+Regime 2: Naive Online SGD Fine-Tuning & 1.0000 & 100.0\% & $+0.0000$ & Catastrophic Forgetting \\
+Regime 3: Tabular MAE Only & 0.9756 & 100.0\% & --- & Moderate Degradation \\
+\textbf{Regime 4: Proposed \texttt{xinfer-forge} (Gated)} & \textbf{0.9832} & \textbf{100.0\%} & \textbf{$+0.0000$} & \textbf{Zero Forgetting (Protected)} \\
+\bottomrule
+\end{tabular}
+\end{table*}

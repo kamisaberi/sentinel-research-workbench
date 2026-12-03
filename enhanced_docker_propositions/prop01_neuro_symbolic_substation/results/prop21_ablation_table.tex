@@ -1,0 +1,14 @@
+\begin{table*}[t]
+\centering
+\caption{Proposition 21 (Live-Twin Validation of Proposition 01 on Multi-Container Scenario \texttt{51\_dl\_neuro\_symbolic\_substation} Loaded via \texttt{ics-guard}): Empirical Comparison of Tier-1 CBF Only, Tier-2 INT8 Autoencoder Only, and Proposed 2-Tier Neuro-Symbolic Hybrid. Wilcoxon vs.\ CBF-Only: $p = 1.95e-03$.}
+\label{tab:prop21_live_twin}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Defense Mode (Scenario 51 Live Twin)} & \textbf{Latency} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{AUROC} & \textbf{Safety Breaches} \\ \midrule
+Mode A: Tier-1 \texttt{ics-guard} CBF Only & $12.05\,\text{ns}$ & 1.0000 & 0.6800 & 0.8095 & 0.8318 & 112 (Stealth) \\
+Mode B: Tier-2 INT8 Autoencoder Only & $7.6\,\mu\text{s}$ & 1.0000 & 1.0000 & 1.0000 & 1.0000 & 0 \\
+\textbf{Mode C: Proposed Neuro-Symbolic Hybrid} & $12.05\,\text{ns} / 7.6\,\mu\text{s}$ & \textbf{1.0000} & \textbf{1.0000} & \textbf{1.0000} & \textbf{1.0000} & \textbf{0} \\
+\bottomrule
+\end{tabular}
+\end{table*}

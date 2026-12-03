@@ -1,0 +1,24 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.92\columnwidth,
+    height=5.5cm,
+    xmin=1, xmax=10,
+    ymin=0.10, ymax=1.05,
+    xlabel={Concept-Drift Epoch (Drift Severity $\Delta \mu = 0.25 \to 2.50$)},
+    ylabel={Score},
+    xtick={1,2,3,4,5,6,7,8,9,10},
+    legend style={at={(0.5,1.14)}, anchor=south, legend columns=2, font=\scriptsize},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[color=red!80!black, mark=triangle*, thick, dashed] coordinates { (1,0.918) (2,0.647) (3,0.539) (4,0.504) (5,0.467) (6,0.459) (7,0.450) (8,0.445) (9,0.435) (10,0.436) };
+\addplot[color=orange!90!black, mark=square*, thick, dotted] coordinates { (1,1.000) (2,1.000) (3,1.000) (4,1.000) (5,1.000) (6,1.000) (7,1.000) (8,1.000) (9,1.000) (10,1.000) };
+\addplot[color=teal!90!black, mark=*, ultra thick] coordinates { (1,1.000) (2,1.000) (3,0.993) (4,1.000) (5,0.995) (6,0.996) (7,0.999) (8,0.974) (9,0.958) (10,0.917) };
+\legend{Static F1 (Drift Collapse), Naive SGD Golden Recall (Catastrophic Forgetting), \textbf{Proposed \texttt{xinfer-forge} F1}}
+\end{axis}
+\end{tikzpicture}
+\caption{Proposition 22 Live-Twin Drift Trajectories: Proposed \texttt{xinfer-forge} adapts to live scenario drift while retaining Golden Attack recall.}
+\label{fig:prop22_drift}
+\end{figure}

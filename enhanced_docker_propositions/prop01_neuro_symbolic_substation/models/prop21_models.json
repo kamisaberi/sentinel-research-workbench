@@ -1,0 +1,6 @@
+{
+  "final_train_mse": 0.015535,
+  "train_sec": 1.007,
+  "fp32_kb": 16.37,
+  "int8_kb": 19.06
+}
