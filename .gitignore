@@ -117,3 +117,10 @@ enhanced_docker_propositions/prop06_gnn_9node_synchrophasor/models/*
 enhanced_docker_propositions/prop06_gnn_9node_synchrophasor/results/*
 enhanced_docker_propositions/prop06_gnn_9node_synchrophasor/data/*
 enhanced_docker_propositions/prop06_gnn_9node_synchrophasor/__pycache__
+
+enhanced_docker_propositions/prop10_saferl_uav_swarm_shield/models/*
+enhanced_docker_propositions/prop10_saferl_uav_swarm_shield/results/*
+enhanced_docker_propositions/prop10_saferl_uav_swarm_shield/data/
+enhanced_docker_propositions/prop10_saferl_uav_swarm_shield/__pycache__
+
+
