@@ -1,0 +1,14 @@
+\begin{table*}[t]
+\centering
+\caption{Proposition 10 Enhanced (Live-Twin Aerospace Safe-RL Validation on Scenario \texttt{54\_dl\_saferl\_uav\_swarm} Loaded via \texttt{ccsds-guard}): Cumulative Keep-Out-Zone Violations ($h(\mathbf{x}_t) < 0$) and Minimum Barrier Margin Across 3,000 Rollout Steps Under Adversarial STANAG 4586 Hijack Triggers. Wilcoxon Significance: $p = 2.74e-10$.}
+\label{tab:prop10_live_saferl}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{UAV Swarm Control Policy} & \textbf{Total Violations} & \textbf{Violation Rate} & \textbf{Min Barrier $h(\mathbf{x})$} & \textbf{Mean Episode Reward} & \textbf{Shield Latency} \\ \midrule
+Unshielded DRL Policy & 304 & 10.13\% & $-0.301$ & -43.5 & --- \\
+Lagrangian Safe-RL (Under Trigger) & 2178 & 72.60\% & $-0.302$ & -108.1 & --- \\
+\textbf{Proposed \texttt{ccsds-guard} CBF Shield} & \textbf{0} & \textbf{0.00\%} & \textbf{$+0.077$} & \textbf{-99.0} & \textbf{$26.73\,\text{ns}$} \\
+\bottomrule
+\end{tabular}
+\end{table*}

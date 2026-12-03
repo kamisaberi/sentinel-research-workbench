@@ -1,0 +1,24 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=20pt,
+    width=0.85\columnwidth,
+    height=5.4cm,
+    ymin=0, ymax=2400,
+    ylabel={Cumulative Keep-Out-Zone Violations},
+    symbolic x coords={UnshieldedDRL, LagrangianTrigger, CBFShielded},
+    xtick=data,
+    xticklabels={Unshielded DRL, Lagrangian (Under Trigger), \textbf{Proposed CBF Shield}},
+    nodes near coords,
+    every node near coord/.append style={font=\scriptsize},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=teal!85!black] coordinates { (UnshieldedDRL,304) (LagrangianTrigger,2178) (CBFShielded,0) };
+\end{axis}
+\end{tikzpicture}
+\caption{Proposition 10 Live-Twin UAV Swarm Shielding on Scenario 54: The \texttt{ccsds-guard} Nagumo CBF shield enforces $0$ physical safety violations at $26.73\,$ns hardware latency.}
+\label{fig:prop10_live_bars}
+\end{figure}

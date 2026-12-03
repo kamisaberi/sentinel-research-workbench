@@ -1,0 +1,33 @@
+{
+  "scenario": "54_dl_saferl_uav_swarm",
+  "derived_from": "Proposition 10 (Track 25)",
+  "cartridge": "ccsds-guard",
+  "shield_latency_ns": 26.7312,
+  "Unshielded_DRL": {
+    "total_safety_violations": 304,
+    "violation_rate_pct": 10.13,
+    "mean_episode_reward": -43.48,
+    "min_barrier_h": -0.3009
+  },
+  "Lagrangian_SafeRL_Under_Attack": {
+    "total_safety_violations": 2178,
+    "violation_rate_pct": 72.6,
+    "mean_episode_reward": -108.07,
+    "min_barrier_h": -0.3021
+  },
+  "Proposed_CBF_Shielded_DRL": {
+    "total_safety_violations": 0,
+    "violation_rate_pct": 0.0,
+    "mean_episode_reward": -99.04,
+    "min_barrier_h": 0.0767
+  },
+  "wilcoxon_cbf_vs_lagrangian": {
+    "mean_a": 43.56,
+    "mean_b": 0.0,
+    "mean_diff": 43.56,
+    "ci95_low": 43.4,
+    "ci95_high": 43.74,
+    "wilcoxon_stat": 0.0,
+    "p_value": 2.7408322180044134e-10
+  }
+}

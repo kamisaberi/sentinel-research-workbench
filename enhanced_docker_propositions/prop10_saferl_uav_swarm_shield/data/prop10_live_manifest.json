@@ -1,0 +1,12 @@
+{
+  "scenario": "54_dl_saferl_uav_swarm",
+  "cartridge": "ccsds-guard",
+  "cartridge_checks": {
+    "verify-stanag": 0,
+    "verify-ccsds": 0,
+    "airgap-status": 0
+  },
+  "demo_steps": 3000,
+  "slab_bytes": 240032,
+  "pcap_bytes": 61024
+}
