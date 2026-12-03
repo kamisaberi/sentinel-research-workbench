@@ -106,3 +106,9 @@ prop21_live_twin_neuro_symbolic_cbf_dl/models/*
 prop21_live_twin_neuro_symbolic_cbf_dl/results/*
 prop21_live_twin_neuro_symbolic_cbf_dl/data/*
 prop21_live_twin_neuro_symbolic_cbf_dl/__pycache__
+
+
+prop22_live_twin_continual_tabular_mae/models/*
+prop22_live_twin_continual_tabular_mae/results/*
+prop22_live_twin_continual_tabular_mae/data/*
+prop22_live_twin_continual_tabular_mae/__pycache__
