@@ -1,0 +1,48 @@
+{
+  "aggregate": {
+    "MSP_MaxSoftmax": {
+      "auroc_ood": 1.0,
+      "aupr_ood": 1.0,
+      "fpr95_pct": 0.0,
+      "ece": 0.1426,
+      "latency_us": 11.268
+    },
+    "MC_Dropout_10Pass": {
+      "auroc_ood": 1.0,
+      "aupr_ood": 1.0,
+      "fpr95_pct": 0.0,
+      "ece": 0.1188,
+      "latency_us": 6.265
+    },
+    "Energy_OOD": {
+      "auroc_ood": 1.0,
+      "aupr_ood": 1.0,
+      "fpr95_pct": 0.0,
+      "ece": 0.1212,
+      "latency_us": 11.831
+    },
+    "Proposed_Shannon_Entropy_XDR": {
+      "auroc_ood": 1.0,
+      "aupr_ood": 1.0,
+      "fpr95_pct": 0.0,
+      "ece": 0.0309,
+      "latency_us": 11.268
+    }
+  },
+  "honeynet_triage": {
+    "threshold": 0.0192,
+    "zeroday_capture_recall_pct": 100.0,
+    "benign_false_redirect_pct": 1.53,
+    "triton_stuxnet_isolated": 786,
+    "total_zerodays": 786
+  },
+  "wilcoxon_auroc_vs_msp": {
+    "mean_a": 1.0,
+    "mean_b": 1.0,
+    "mean_diff": 0.0,
+    "ci95_low": 1.0,
+    "ci95_high": 1.0,
+    "wilcoxon_stat": 0.0,
+    "p_value": 1.0
+  }
+}

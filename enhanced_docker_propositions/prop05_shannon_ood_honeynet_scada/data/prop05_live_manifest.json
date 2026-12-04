@@ -1,0 +1,17 @@
+{
+  "scenario": "58_dl_shannon_ood_honeynet",
+  "nodes_registered": 0,
+  "cbf_verify_rc": 0,
+  "live_anchor": {
+    "oil_temp_c": 64.2,
+    "freq_hz": 50.0,
+    "busbar_kv": 220.4
+  },
+  "id_train_frames": 8000,
+  "test_total_frames": 4000,
+  "test_id_frames": 3214,
+  "test_ood_frames": 786,
+  "slab_bytes": 320032,
+  "pcap_bytes": 61024,
+  "csv_bytes": 819607
+}

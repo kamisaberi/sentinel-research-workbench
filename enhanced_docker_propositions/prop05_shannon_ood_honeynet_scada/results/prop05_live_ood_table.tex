@@ -1,0 +1,15 @@
+\begin{table*}[t]
+\centering
+\caption{Candidate F / Live Digital Twin Proposition 05 (Scenario \texttt{58\_dl\_shannon\_ood\_honeynet}, \texttt{ics-guard}, 4,000 Open-Set HV Substation Frames): Zero-Day OOD Triage vs.\ Triton/Stuxnet Payloads.}
+\label{tab:prop05_live_ood}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Uncertainty Method} & \textbf{OOD AUROC ($\uparrow$)} & \textbf{OOD AUPR ($\uparrow$)} & \textbf{FPR95 ($\downarrow$)} & \textbf{ECE ($\downarrow$)} & \textbf{Latency/Frame} \\ \midrule
+Max-Softmax Probability (MSP) & 1.0000 & 1.0000 & 0.00\% & 0.1426 & $11.268\,\mu\text{s}$ \\
+Monte-Carlo Dropout (10 Passes) & 1.0000 & 1.0000 & 0.00\% & 0.1188 & $6.265\,\mu\text{s}$ \\
+Energy-Based OOD Score ($T=1.5$) & 1.0000 & 1.0000 & 0.00\% & 0.1212 & $11.831\,\mu\text{s}$ \\
+\textbf{Proposed Shannon Entropy XDR} & \textbf{1.0000} & \textbf{1.0000} & \textbf{0.00\%} & \textbf{0.0309} & \textbf{$11.268\,\mu\text{s}$} \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,5 @@
+{
+  "epochs": 40,
+  "id_train_acc_pct": 100.0,
+  "onnx_bytes": 21773
+}

@@ -1,0 +1,27 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=14pt,
+    width=0.92\columnwidth,
+    height=5.6cm,
+    ymin=0, ymax=105,
+    ylabel={Metric Percentage (\%)},
+    symbolic x coords={MSP, MCDropout, EnergyOOD, ProposedShannon},
+    xtick=data,
+    xticklabels={Max-Softmax, MC-Dropout (10x), Energy-OOD, \textbf{Proposed Shannon-XDR}},
+    legend style={at={(0.5,1.14)}, anchor=south, legend columns=2, font=\footnotesize},
+    nodes near coords,
+    every node near coord/.append style={font=\scriptsize},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=teal!85!black] coordinates { (MSP,100.0) (MCDropout,100.0) (EnergyOOD,100.0) (ProposedShannon,100.0) };
+\addplot[fill=red!75!black] coordinates { (MSP,0.0) (MCDropout,0.0) (EnergyOOD,0.0) (ProposedShannon,0.0) };
+\legend{OOD Zero-Day AUROC ($\times 100\% \uparrow$), FPR95 ($\downarrow$)}
+\end{axis}
+\end{tikzpicture}
+\caption{Candidate F (Scenario 58 Live Digital Twin) Open-Set Zero-Day Triage & HoneyNet Isolation.}
+\label{fig:prop05_live_ood_bars}
+\end{figure}
