@@ -13,6 +13,7 @@ export PYTHONPATH="${WB_ROOT}:${PYTHONPATH:-}"
 "${PY_BIN}" "${PROP_DIR}/stage3_evaluate_ttb_cindex_and_jerk.py"
 "${PY_BIN}" "${PROP_DIR}/stage5_ablation_and_stress_tests.py"
 "${PY_BIN}" "${PROP_DIR}/stage6_closed_loop_cbf_mitigation.py"
+"${PY_BIN}" "${PROP_DIR}/stage7_real_datasets_and_sota_survival.py"
 "${PY_BIN}" "${PROP_DIR}/stage4_compile_latex_and_figures.py"
 
 echo ""
