@@ -3,7 +3,8 @@
 prop17_survival_tbreach_bess/stage7_real_datasets_and_sota_survival.py
 Derived from: Proposition 17 (Track 54: Deep Survival Analysis & TTB Hazard Forecasting)
 Stage 7 (Q1 Journal Real-Data & SOTA Architecture Validation):
-  1. Automatically downloads & caches real-world datasets and genuine OT/ICS .pcap captures:
+  1. Automatically downloads & caches real-world datasets and genuine OT/ICS .pcap captures
+     with a live streaming progress bar:
      - NASA Ames PCoE Li-Ion Battery Aging Dataset (real 18650 run-to-failure hardware)
      - HAI 22.04 HIL-based Augmented ICS Security Dataset (real GE/Emerson/FESTO + attacks)
      - Real .pcap captures: modbus.pcap, ModbusTCP.pcap, iec104.pcap, triton_malware_exec.pcap
@@ -14,14 +15,13 @@ Stage 7 (Q1 Journal Real-Data & SOTA Architecture Validation):
      - PatchTST_Survival_Transformer (Multi-Head Self-Attention)
      - Selective_SSM_Survival (Mamba/S4-inspired State-Space Block)
      - Proposed_PhysicsGuided_Transformer_TCN_Conformal (Hybrid TCN + Attention + Conformal)
-  4. Compiles Overleaf LaTeX tables for real hardware/ICS datasets and real .pcap inference.
 """
 
 import csv
 import gzip
 import json
-import math
 import struct
+import sys
 import time
 import urllib.request
 from pathlib import Path
@@ -60,6 +60,58 @@ EXTERNAL_SOURCES = {
 }
 
 
+def _stream_download(url: str, dst: Path, label: str, timeout: int = 30) -> bool:
+    tmp_path = dst.with_suffix(dst.suffix + ".part")
+    spinners = ["|", "/", "-", "\\"]
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Sentinel-Research/1.0"})
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            total_hdr = resp.headers.get("Content-Length")
+            total_bytes = int(total_hdr) if (total_hdr and total_hdr.isdigit()) else 0
+            downloaded = 0
+            t_start = time.perf_counter()
+            spin_idx = 0
+
+            with open(tmp_path, "wb") as f:
+                while True:
+                    chunk = resp.read(32768)
+                    if not chunk:
+                        break
+                    f.write(chunk)
+                    downloaded += len(chunk)
+                    elapsed = max(1e-3, time.perf_counter() - t_start)
+                    speed_mb = (downloaded / (1024.0 * 1024.0)) / elapsed
+                    dl_mb = downloaded / (1024.0 * 1024.0)
+
+                    if total_bytes > 0:
+                        pct = min(100.0, 100.0 * downloaded / float(total_bytes))
+                        tot_mb = total_bytes / (1024.0 * 1024.0)
+                        filled = int(24 * pct / 100.0)
+                        bar = "█" * filled + "░" * (24 - filled)
+                        sys.stdout.write(
+                            f"\r    [DL] {label:<24s} [{bar}] {pct:5.1f}% | {dl_mb:5.2f}/{tot_mb:5.2f} MB | {speed_mb:4.2f} MB/s"
+                        )
+                    else:
+                        sp = spinners[spin_idx % 4]
+                        spin_idx += 1
+                        sys.stdout.write(
+                            f"\r    [DL] {label:<24s} [{sp}] {dl_mb:6.2f} MB | {speed_mb:4.2f} MB/s"
+                        )
+                    sys.stdout.flush()
+
+            if downloaded >= 128:
+                tmp_path.replace(dst)
+                sys.stdout.write("\n")
+                sys.stdout.flush()
+                return True
+    except Exception:
+        pass
+
+    if tmp_path.exists():
+        tmp_path.unlink(missing_ok=True)
+    return False
+
+
 def _download_with_cache(ext_dir: Path, logger: ExecutiveLogger) -> Dict[str, Optional[Path]]:
     ext_dir.mkdir(parents=True, exist_ok=True)
     resolved: Dict[str, Optional[Path]] = {}
@@ -70,17 +122,10 @@ def _download_with_cache(ext_dir: Path, logger: ExecutiveLogger) -> Dict[str, Op
         if not dst.exists() or dst.stat().st_size < 128:
             ok = False
             for url in urls:
-                try:
-                    req = urllib.request.Request(url, headers={"User-Agent": "Sentinel-Research/1.0"})
-                    with urllib.request.urlopen(req, timeout=25) as resp:
-                        data = resp.read()
-                    if len(data) >= 128:
-                        dst.write_bytes(data)
-                        ok = True
-                        status = "DOWNLOADED"
-                        break
-                except Exception:
-                    continue
+                if _stream_download(url, dst, fname):
+                    ok = True
+                    status = "DOWNLOADED"
+                    break
             if not ok:
                 status = "UNAVAILABLE"
                 resolved[fname] = None
@@ -120,7 +165,6 @@ def _parse_real_pcap_features(pcap_path: Path, max_packets: int = 12000) -> Tupl
         dt = 0.0 if prev_ts is None else max(0.0, min(5.0, ts - prev_ts))
         prev_ts = ts
 
-        # Ethernet -> IPv4 -> TCP/UDP port extraction
         eth_type = struct.unpack(">H", pkt[12:14])[0]
         src_port, dst_port, tcp_flags, payload_len = 0, 0, 0, 0
         payload_bytes = b""
@@ -147,7 +191,6 @@ def _parse_real_pcap_features(pcap_path: Path, max_packets: int = 12000) -> Tupl
         else:
             proto_counts["other"] += 1
 
-        # Payload Shannon entropy
         ent = 0.0
         if payload_len > 0:
             arr = np.frombuffer(payload_bytes, dtype=np.uint8)
@@ -191,7 +234,6 @@ def _load_nasa_battery_windows(csv_path: Path, window_w: int = 16) -> Optional[D
         return None
 
     data = np.array(rows, dtype=np.float32)
-    # Group into physical discharge cycles
     cycles: List[np.ndarray] = []
     cur = [data[0]]
     for i in range(1, len(data)):
@@ -203,7 +245,6 @@ def _load_nasa_battery_windows(csv_path: Path, window_w: int = 16) -> Optional[D
     if len(cur) >= window_w + 10:
         cycles.append(np.array(cur, dtype=np.float32))
 
-    # Construct survival windows: barrier = Voltage <= 2.75V OR Temp >= 38.0C
     all_win, all_ttb, all_obs, all_lin = [], [], [], []
     for cyc_arr in cycles[:140]:
         v_col, c_col, t_col, tm_col = cyc_arr[:, 2], cyc_arr[:, 3], cyc_arr[:, 4], cyc_arr[:, 1]
@@ -219,7 +260,6 @@ def _load_nasa_battery_windows(csv_path: Path, window_w: int = 16) -> Optional[D
         b_step = int(breach_idx[0]) if len(breach_idx) > 0 else None
         obs = 1 if b_step is not None else 0
 
-        # Subsample every 2nd step for fast clean sequence coverage
         for k in range(window_w, len(cyc_arr), 2):
             if b_step is not None and k > b_step:
                 break
@@ -227,7 +267,6 @@ def _load_nasa_battery_windows(csv_path: Path, window_w: int = 16) -> Optional[D
             rem_s = float(tm_col[b_step] - tm_col[k]) if b_step is not None else float(tm_col[-1] - tm_col[k])
             all_ttb.append(max(0.0, rem_s))
             all_obs.append(obs)
-            # Naive linear extrapolation from dV/dt
             slope_v = max(1e-4, float(-dv[k]))
             dt_step = max(0.5, float(tm_col[k] - tm_col[k - 1]))
             all_lin.append(float(np.clip(((v_col[k] - 2.75) / slope_v) * dt_step, 0.0, 4000.0)))
@@ -252,7 +291,6 @@ def _load_hai_ics_windows(gz_path: Path, window_w: int = 16, max_rows: int = 360
             if "attack" in h.lower():
                 atk_col = i
                 break
-        # Select first 16 numeric sensor columns (excluding timestamp at col 0 and attack label)
         feat_cols = [i for i in range(1, len(header)) if i != atk_col][:16]
         for idx_r, r in enumerate(reader):
             if idx_r >= max_rows:
@@ -269,13 +307,12 @@ def _load_hai_ics_windows(gz_path: Path, window_w: int = 16, max_rows: int = 360
 
     x = np.array(rows, dtype=np.float32)
     y = np.array(labels, dtype=np.int64)
-    # Compute Time-to-Next-Attack-Breach (in seconds @ 1 Hz HAI sampling)
     horizon = 300
     all_win, all_ttb, all_obs, all_lin = [], [], [], []
     dx = np.abs(np.gradient(x[:, 0]))
     for k in range(window_w, len(x) - horizon, 3):
         if y[k] == 1:
-            continue  # evaluate pre-breach forecasting prior to active attack onset
+            continue
         future = y[k : k + horizon]
         atk_hits = np.where(future == 1)[0]
         if len(atk_hits) > 0:
@@ -325,8 +362,6 @@ class DeepSurvResNet(nn.Module):
 
 
 class PatchTSTSurvivalTransformer(nn.Module):
-    """Multi-Head Self-Attention Time-Series Transformer for Survival Forecasting."""
-
     def __init__(self, in_dim: int, seq_len: int = 16, d_model: int = 64, nhead: int = 4):
         super().__init__()
         self.proj = nn.Linear(in_dim, d_model)
@@ -344,8 +379,6 @@ class PatchTSTSurvivalTransformer(nn.Module):
 
 
 class SelectiveSSMSurvival(nn.Module):
-    """Mamba/S4-inspired Gated Selective State-Space Sequence Block."""
-
     def __init__(self, in_dim: int, d_model: int = 64):
         super().__init__()
         self.in_proj = nn.Linear(in_dim, d_model * 2)
@@ -362,11 +395,6 @@ class SelectiveSSMSurvival(nn.Module):
 
 
 class ProposedPhysicsTransformerTCN(nn.Module):
-    """
-    Proposed SOTA Hybrid: Multi-Scale Dilated Causal TCN + Multi-Head Self-Attention
-    + Physics-Residual Skip + 3-Quantile Pinball Head [q10, q50, q90].
-    """
-
     def __init__(self, in_dim: int, seq_len: int = 16, d_model: int = 64):
         super().__init__()
         self.phys_skip = nn.Linear(in_dim, 3)
@@ -504,21 +532,18 @@ def run_stage7_real_validation(base_dir: Path) -> Dict:
 
     summary: Dict = {"device": device.type, "datasets": {}, "real_pcaps": {}}
 
-    # 1. NASA Ames PCoE Li-Ion Battery Dataset
     if files.get("nasa_discharge.csv"):
         nasa_ds = _load_nasa_battery_windows(files["nasa_discharge.csv"], window_w=16)
         if nasa_ds is not None and len(nasa_ds["true_ttb"]) > 200:
             logger.step("ok", f"Loaded NASA Li-Ion Battery Dataset: {len(nasa_ds['true_ttb']):,} real hardware windows")
             summary["datasets"]["NASA_LiIon_Battery"] = _train_and_eval_suite("NASA Battery (s)", nasa_ds, device, logger)
 
-    # 2. HAI 22.04 ICS Dataset
     if files.get("hai_2204_test1.csv.gz"):
         hai_ds = _load_hai_ics_windows(files["hai_2204_test1.csv.gz"], window_w=16)
         if hai_ds is not None and len(hai_ds["true_ttb"]) > 200:
             logger.step("ok", f"Loaded HAI 22.04 ICS Dataset: {len(hai_ds['true_ttb']):,} real HIL-ICS windows")
             summary["datasets"]["HAI_2204_ICS"] = _train_and_eval_suite("HAI-22.04 ICS (s)", hai_ds, device, logger)
 
-    # 3. Real OT/ICS .pcap Wire Capture Throughput & Anomaly Inference Benchmark
     pcap_rows = []
     probe_net = ProposedPhysicsTransformerTCN(in_dim=8, seq_len=16).to(device)
     probe_net.eval()
