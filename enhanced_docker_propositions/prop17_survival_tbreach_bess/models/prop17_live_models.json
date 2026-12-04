@@ -1,17 +1,28 @@
 {
   "coxph_linear": {
-    "params": 17,
-    "train_uncensored_mae_ms": 88.09,
-    "onnx_bytes": 743
+    "params": 25,
+    "train_uncensored_mae_ms": 48.21,
+    "onnx_bytes": 765
+  },
+  "deepsurv_mlp": {
+    "params": 2897,
+    "train_uncensored_mae_ms": 18.28,
+    "onnx_bytes": 13075
+  },
+  "deephit_discrete": {
+    "params": 3524,
+    "train_uncensored_mae_ms": 15.49,
+    "onnx_bytes": 17164
   },
   "causal_gru": {
-    "params": 5345,
-    "train_uncensored_mae_ms": 10.07,
-    "onnx_bytes": 24596
+    "params": 6385,
+    "train_uncensored_mae_ms": 12.17,
+    "onnx_bytes": 28741
   },
   "physics_tcn": {
-    "params": 4002,
-    "train_uncensored_mae_ms": 9.34,
-    "onnx_bytes": 20769
-  }
+    "params": 7502,
+    "train_uncensored_mae_ms": 9.38,
+    "onnx_bytes": 36452
+  },
+  "conformal_q_hat_ms": 15.8
 }
