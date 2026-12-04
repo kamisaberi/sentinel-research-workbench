@@ -1,17 +1,17 @@
 {
   "coxph_linear": {
     "params": 17,
-    "train_uncensored_mae_ms": 90.97,
-    "onnx_bytes": 723
+    "train_uncensored_mae_ms": 88.09,
+    "onnx_bytes": 743
   },
   "causal_gru": {
     "params": 5345,
-    "train_uncensored_mae_ms": 12.29,
-    "onnx_bytes": 24703
+    "train_uncensored_mae_ms": 10.07,
+    "onnx_bytes": 24596
   },
   "physics_tcn": {
     "params": 4002,
-    "train_uncensored_mae_ms": 22.38,
-    "onnx_bytes": 20749
+    "train_uncensored_mae_ms": 9.34,
+    "onnx_bytes": 20769
   }
 }
