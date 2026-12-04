@@ -137,3 +137,12 @@ enhanced_docker_propositions/prop04_xai_570_sensor_water/models/*
 enhanced_docker_propositions/prop04_xai_570_sensor_water/results/*
 enhanced_docker_propositions/prop04_xai_570_sensor_water/data/*
 enhanced_docker_propositions/prop04_xai_570_sensor_water/__pycache__
+
+enhanced_docker_propositions/prop05_shannon_ood_honeynet_scada/models/*
+enhanced_docker_propositions/prop05_shannon_ood_honeynet_scada/results
+enhanced_docker_propositions/prop05_shannon_ood_honeynet_scada/data/*
+enhanced_docker_propositions/prop05_shannon_ood_honeynet_scada/__pycache__
+
+
+
+
