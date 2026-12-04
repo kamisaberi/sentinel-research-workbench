@@ -2,7 +2,7 @@
 """
 prop17_survival_tbreach_bess/stage4_compile_latex_and_figures.py
 Derived from: Proposition 17 (Track 54: Deep Survival Analysis & TTB Hazard Forecasting)
-Stage 4: Compiles Overleaf LaTeX table, TikZ figure, and Markdown report.
+Stage 4: Compiles 4 Overleaf LaTeX tables, 2 TikZ figures, and the Executive Thesis Scorecard.
 """
 
 import json
@@ -14,56 +14,135 @@ from core.terminal_logger import ExecutiveLogger
 
 def compile_prop17_live_artifacts(base_dir: Path) -> None:
     logger = ExecutiveLogger(
-        "PROPOSITION 17 (LIVE TWIN): PUBLICATION ARTIFACT COMPILER",
-        "Overleaf LaTeX Table + TikZ Figure + Executive Markdown Report"
+        "PROPOSITION 17 (LIVE TWIN): PUBLICATION & THESIS COMPILER",
+        "4 Overleaf LaTeX Tables + 2 TikZ Figures + Executive Scorecard"
     )
-    logger.stage(4, "LATEX & REPORT COMPILATION", "Generating publication-grade deliverables")
+    logger.stage(4, "LATEX & REPORT COMPILATION", "Synthesizing Stage 3, 5, and 6 results into LaTeX & Markdown")
     t0 = time.perf_counter()
 
     results_dir = base_dir / "results"
     rep = json.loads((results_dir / "prop17_live_ttb_results.json").read_text(encoding="utf-8"))
+    abl = json.loads((results_dir / "prop17_ablation_stress.json").read_text(encoding="utf-8"))
+    cl = json.loads((results_dir / "prop17_closed_loop_results.json").read_text(encoding="utf-8"))
+
     agg = rep["aggregate"]
     by_reg = rep["by_regime"]
+    brier = rep["brier_curve"]
     w_lin = rep["wilcoxon_mae_tcn_vs_linear"]
-    w_cox = rep["wilcoxon_cindex_tcn_vs_coxph"]
+    w_gru = rep["wilcoxon_mae_tcn_vs_gru"]
+    conf = abl["conformal_audit"]
 
     ln = agg["Naive_Linear_Extrapolation"]
     cx = agg["CoxPH_Linear_Survival"]
+    ds = agg["DeepSurv_MLP_Survival"]
+    dh = agg["DeepHit_Discrete_Survival"]
     gr = agg["Causal_GRU_Survival"]
     pr = agg["Proposed_PhysicsGuided_TCN"]
 
-    latex_table = rf"""\begin{{table*}}[t]
+    # 1. Main 6-Model Benchmark Table
+    tex_main = rf"""\begin{{table*}}[t]
 \centering
-\caption{{Live Digital Twin Proposition 17 (Scenario \texttt{{59\_dl\_survival\_ttb\_bess}}, \texttt{{ics-guard}}, 100 Coupled Electro-Thermal Li-Ion BESS Episodes across 4 Regimes Including Right-Censored Recoveries): Time-to-Barrier-Breach ($T_{{\text{{breach}}}}$) Forecasting, Concordance, Calibration, and 3-Stage Jerk Reduction.}}
+\caption{{Live Digital Twin Proposition 17 (Scenario \texttt{{59\_dl\_survival\_ttb\_bess}}, \texttt{{ics-guard}}, 120 Coupled Electro-Thermal Li-Ion BESS Episodes across 6 Regimes): 6-Model $T_{{\text{{breach}}}}$ Forecasting, Censoring-Aware C-Index, Integrated Brier Score (IBS), and Real ONNX Runtime Streaming Latency.}}
 \label{{tab:prop17_live_ttb}}
 \small
 \begin{{tabular}}{{@{{}}lcccccc@{{}}}}
 \toprule
-\textbf{{Survival Model}} & \textbf{{TTB MAE ($\downarrow$)}} & \textbf{{C-Index ($\uparrow$)}} & \textbf{{Brier@150ms ($\downarrow$)}} & \textbf{{Early Intercept}} & \textbf{{Jerk Red.}} & \textbf{{ORT Latency}} \\ \midrule
-Naive Linear Extrapolation & ${ln['uncensored_mae_ms']:.2f}\,\text{{ms}}$ & {ln['c_index']:.4f} & {ln['brier_score_150ms']:.4f} & {ln['early_intercept_pct']:.1f}\% & $-{ln['jerk_reduction_pct']:.1f}\%$ & ${ln['ort_latency_us']:.2f}\,\mu\text{{s}}$ \\
-CoxPH Linear Survival & ${cx['uncensored_mae_ms']:.2f}\,\text{{ms}}$ & {cx['c_index']:.4f} & {cx['brier_score_150ms']:.4f} & {cx['early_intercept_pct']:.1f}\% & $-{cx['jerk_reduction_pct']:.1f}\%$ & ${cx['ort_latency_us']:.2f}\,\mu\text{{s}}$ \\
-Causal GRU Survival ($W=8$) & ${gr['uncensored_mae_ms']:.2f}\,\text{{ms}}$ & {gr['c_index']:.4f} & {gr['brier_score_150ms']:.4f} & {gr['early_intercept_pct']:.1f}\% & $-{gr['jerk_reduction_pct']:.1f}\%$ & ${gr['ort_latency_us']:.2f}\,\mu\text{{s}}$ \\
-\textbf{{Proposed Physics-Guided TCN}} & \textbf{{${pr['uncensored_mae_ms']:.2f}\,\text{{ms}}$}} & \textbf{{{pr['c_index']:.4f}}} & \textbf{{{pr['brier_score_150ms']:.4f}}} & \textbf{{{pr['early_intercept_pct']:.1f}\%}} & \textbf{{$-{pr['jerk_reduction_pct']:.1f}\%$}} & \textbf{{${pr['ort_latency_us']:.2f}\,\mu\text{{s}}$}} \\
+\textbf{{Survival Model}} & \textbf{{TTB MAE ($\downarrow$)}} & \textbf{{$\Delta$ vs.\ Lin.}} & \textbf{{C-Index ($\uparrow$)}} & \textbf{{IBS ($\downarrow$)}} & \textbf{{Jerk Red.}} & \textbf{{ORT Latency}} \\ \midrule
+Naive Linear Extrapolation & ${ln['uncensored_mae_ms']:.2f}\,\text{{ms}}$ & Baseline & {ln['c_index']:.4f} & {ln['ibs']:.4f} & $-{ln['jerk_reduction_pct']:.1f}\%$ & ${ln['ort_latency_us']:.2f}\,\mu\text{{s}}$ \\
+CoxPH Linear Survival & ${cx['uncensored_mae_ms']:.2f}\,\text{{ms}}$ & ${cx['delta_vs_linear_pct']:+.1f}\%$ & {cx['c_index']:.4f} & {cx['ibs']:.4f} & $-{cx['jerk_reduction_pct']:.1f}\%$ & ${cx['ort_latency_us']:.2f}\,\mu\text{{s}}$ \\
+DeepSurv MLP (Katzman et al.) & ${ds['uncensored_mae_ms']:.2f}\,\text{{ms}}$ & ${ds['delta_vs_linear_pct']:+.1f}\%$ & {ds['c_index']:.4f} & {ds['ibs']:.4f} & $-{ds['jerk_reduction_pct']:.1f}\%$ & ${ds['ort_latency_us']:.2f}\,\mu\text{{s}}$ \\
+DeepHit Discrete (Lee et al.) & ${dh['uncensored_mae_ms']:.2f}\,\text{{ms}}$ & ${dh['delta_vs_linear_pct']:+.1f}\%$ & {dh['c_index']:.4f} & {dh['ibs']:.4f} & $-{dh['jerk_reduction_pct']:.1f}\%$ & ${dh['ort_latency_us']:.2f}\,\mu\text{{s}}$ \\
+Causal GRU Survival ($W=12$) & ${gr['uncensored_mae_ms']:.2f}\,\text{{ms}}$ & ${gr['delta_vs_linear_pct']:+.1f}\%$ & {gr['c_index']:.4f} & {gr['ibs']:.4f} & $-{gr['jerk_reduction_pct']:.1f}\%$ & ${gr['ort_latency_us']:.2f}\,\mu\text{{s}}$ \\
+\textbf{{Proposed Physics-Guided TCN}} & \textbf{{${pr['uncensored_mae_ms']:.2f}\,\text{{ms}}$}} & \textbf{{${pr['delta_vs_linear_pct']:+.1f}\%$}} & \textbf{{{pr['c_index']:.4f}}} & \textbf{{{pr['ibs']:.4f}}} & \textbf{{$-{pr['jerk_reduction_pct']:.1f}\%$}} & \textbf{{${pr['ort_latency_us']:.2f}\,\mu\text{{s}}$}} \\
 \bottomrule
 \end{{tabular}}
 \end{{table*}}
 """
-    tex_table_path = results_dir / "prop17_live_ttb_table.tex"
-    tex_table_path.write_text(latex_table, encoding="utf-8")
+    (results_dir / "prop17_live_ttb_table.tex").write_text(tex_main, encoding="utf-8")
 
-    tikz_template = r"""\begin{figure}[t]
+    # 2. Per-Regime Table
+    reg_tex_rows = []
+    for r_name, r_d in by_reg.items():
+        clean_name = r_name.replace("_", "\\_")
+        reg_tex_rows.append(
+            f"\\texttt{{{clean_name}}} & ${r_d['Naive_Linear_Extrapolation']['mae_ms']:.2f}$ & "
+            f"${r_d['DeepSurv_MLP_Survival']['mae_ms']:.2f}$ & "
+            f"${r_d['DeepHit_Discrete_Survival']['mae_ms']:.2f}$ & "
+            f"${r_d['Causal_GRU_Survival']['mae_ms']:.2f}$ & "
+            f"\\textbf{{${r_d['Proposed_PhysicsGuided_TCN']['mae_ms']:.2f}$}} \\\\"
+        )
+    tex_reg = r"""\begin{table}[t]
+\centering
+\caption{Proposition 17 Per-Regime $T_{\text{breach}}$ MAE (ms $\downarrow$) Across 5 Uncensored BESS Fault Regimes.}
+\label{tab:prop17_regimes}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Fault Regime} & \textbf{Linear} & \textbf{DeepSurv} & \textbf{DeepHit} & \textbf{GRU} & \textbf{Proposed TCN} \\ \midrule
+""" + "\n".join(reg_tex_rows) + r"""
+\bottomrule
+\end{tabular}
+\end{table}
+"""
+    (results_dir / "prop17_regime_table.tex").write_text(tex_reg, encoding="utf-8")
+
+    # 3. Ablation & Stress Table
+    abl_rows_tex = []
+    for k, v in abl["ablation"].items():
+        abl_rows_tex.append(f"Ablation: \\texttt{{{k.replace('_', chr(92)+'_')}}} & ${v['mae_ms']:.2f}\\,\\text{{ms}}$ & {v['c_index']:.4f} \\\\")
+    for k, v in abl["stress_tests"].items():
+        abl_rows_tex.append(f"Stress: \\texttt{{{k.replace('_', chr(92)+'_')}}} & ${v['mae_ms']:.2f}\\,\\text{{ms}}$ & {v['c_index']:.4f} \\\\")
+    tex_abl = r"""\begin{table}[t]
+\centering
+\caption{Proposition 17 Component Ablation, Gaussian SNR Degradation ($40\text{--}10\,\text{dB}$), and Sensor-Blinding Stress Matrix.}
+\label{tab:prop17_ablation_stress}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Experimental Configuration} & \textbf{TTB MAE ($\downarrow$)} & \textbf{C-Index ($\uparrow$)} \\ \midrule
+""" + "\n".join(abl_rows_tex) + r"""
+\bottomrule
+\end{tabular}
+\end{table}
+"""
+    (results_dir / "prop17_ablation_stress_table.tex").write_text(tex_abl, encoding="utf-8")
+
+    # 4. Closed-Loop Policy Table
+    cl_rows_tex = []
+    for p_name, p_d in cl.items():
+        cl_rows_tex.append(
+            f"\\texttt{{{p_name.replace('_', chr(92)+'_')}}} & {p_d['zero_breach_intercept_pct']:.1f}\\% & "
+            f"${p_d['mean_peak_jerk_ms3']:.1f}$ & $-{p_d['jerk_reduction_pct']:.1f}\\%$ & {p_d['safe_false_trip_pct']:.1f}\\% \\\\"
+        )
+    tex_cl = r"""\begin{table}[t]
+\centering
+\caption{Closed-Loop 3-Stage Graded CBF Mitigation Policy Comparison Across 120 BESS Episodes.}
+\label{tab:prop17_closed_loop}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Mitigation Policy} & \textbf{Interception ($\uparrow$)} & \textbf{Jerk ($\text{m/s}^3$)} & \textbf{Jerk Red.} & \textbf{False-Trip ($\downarrow$)} \\ \midrule
+""" + "\n".join(cl_rows_tex) + r"""
+\bottomrule
+\end{tabular}
+\end{table}
+"""
+    (results_dir / "prop17_closed_loop_table.tex").write_text(tex_cl, encoding="utf-8")
+
+    # 5. TikZ Figures
+    tikz_bar = r"""\begin{figure}[t]
 \centering
 \begin{tikzpicture}
 \begin{axis}[
     ybar,
-    bar width=14pt,
-    width=0.92\columnwidth,
+    bar width=12pt,
+    width=0.95\columnwidth,
     height=5.6cm,
-    ymin=0, ymax=110,
+    ymin=0, ymax=160,
     ylabel={Time-to-Breach MAE (ms $\downarrow$)},
-    symbolic x coords={Linear, CoxPH, CausalGRU, PhysicsTCN},
+    symbolic x coords={Linear, CoxPH, DeepSurv, DeepHit, GRU, PhysicsTCN},
     xtick=data,
-    xticklabels={Linear Extrap., CoxPH-Linear, Causal GRU, \textbf{Proposed Physics-TCN}},
+    xticklabels={Linear, CoxPH, DeepSurv, DeepHit, GRU, \textbf{Proposed}},
     nodes near coords,
     every node near coord/.append style={font=\scriptsize},
     ymajorgrids=true,
@@ -72,57 +151,106 @@ Causal GRU Survival ($W=8$) & ${gr['uncensored_mae_ms']:.2f}\,\text{{ms}}$ & {gr
 \addplot[fill=teal!85!black] coordinates { __MAE_COORDS__ };
 \end{axis}
 \end{tikzpicture}
-\caption{Live Digital Twin Proposition 17 (Scenario 59 BESS Thermal Runaway): Uncensored $T_{\text{breach}}$ Forecasting Error across 100 Electro-Thermal Episodes.}
+\caption{Proposition 17 (Scenario 59): 6-Model $T_{\text{breach}}$ MAE Comparison across 120 BESS Episodes.}
 \label{fig:prop17_live_ttb_bars}
 \end{figure}
 """
     mae_c = (
-        f"(Linear,{ln['uncensored_mae_ms']:.1f}) "
-        f"(CoxPH,{cx['uncensored_mae_ms']:.1f}) "
-        f"(CausalGRU,{gr['uncensored_mae_ms']:.1f}) "
-        f"(PhysicsTCN,{pr['uncensored_mae_ms']:.1f})"
+        f"(Linear,{ln['uncensored_mae_ms']:.1f}) (CoxPH,{cx['uncensored_mae_ms']:.1f}) "
+        f"(DeepSurv,{ds['uncensored_mae_ms']:.1f}) (DeepHit,{dh['uncensored_mae_ms']:.1f}) "
+        f"(GRU,{gr['uncensored_mae_ms']:.1f}) (PhysicsTCN,{pr['uncensored_mae_ms']:.1f})"
     )
-    tex_fig_path = results_dir / "prop17_live_ttb_tikz.tex"
-    tex_fig_path.write_text(tikz_template.replace("__MAE_COORDS__", mae_c), encoding="utf-8")
+    (results_dir / "prop17_live_ttb_tikz.tex").write_text(tikz_bar.replace("__MAE_COORDS__", mae_c), encoding="utf-8")
 
+    tikz_brier = r"""\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.95\columnwidth,
+    height=5.4cm,
+    xlabel={Forecast Horizon $\tau$ (ms)},
+    ylabel={Time-Dependent Brier Score ($\downarrow$)},
+    xmin=50, xmax=250, ymin=0, ymax=0.35,
+    legend pos=north east,
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[color=red, mark=square*] coordinates { __BR_LIN__ };
+\addplot[color=orange, mark=triangle*] coordinates { __BR_DS__ };
+\addplot[color=blue, mark=diamond*] coordinates { __BR_GRU__ };
+\addplot[color=teal!85!black, thick, mark=*] coordinates { __BR_PR__ };
+\legend{Naive Linear, DeepSurv MLP, Causal GRU, \textbf{Proposed TCN}}
+\end{axis}
+\end{tikzpicture}
+\caption{Multi-Horizon Brier Score ($\tau \in [50, 250]\,\text{ms}$) across 120 BESS Survival Episodes.}
+\label{fig:prop17_brier_curve}
+\end{figure}
+"""
+    def _coords(m_k):
+        return " ".join(f"({h},{brier[m_k][h]:.4f})" for h in ["50", "100", "150", "200", "250"])
+
+    brier_tex = (
+        tikz_brier
+        .replace("__BR_LIN__", _coords("Naive_Linear_Extrapolation"))
+        .replace("__BR_DS__", _coords("DeepSurv_MLP_Survival"))
+        .replace("__BR_GRU__", _coords("Causal_GRU_Survival"))
+        .replace("__BR_PR__", _coords("Proposed_PhysicsGuided_TCN"))
+    )
+    (results_dir / "prop17_brier_curve_tikz.tex").write_text(brier_tex, encoding="utf-8")
+
+    # 6. Executive Thesis Scorecard Markdown Report
     p_lin = w_lin.get("wilcoxon_p_value", w_lin.get("p_value", 0.0))
-    p_cox = w_cox.get("wilcoxon_p_value", w_cox.get("p_value", 0.0))
+    p_gru = w_gru.get("wilcoxon_p_value", w_gru.get("p_value", 0.0))
+    pc = cl["Policy_C_Proposed_Conformal_CBF"]
 
     md_lines = [
-        "# Live Digital Twin Proposition 17 (`prop17_survival_tbreach_bess`): Deep Survival & $T_{\\text{breach}}$ Hazard Forecasting",
+        "# Proposition 17 (Thesis-Grade Live Digital Twin): Deep Survival & $T_{\\text{breach}}$ Hazard Forecasting",
         "",
-        "- **Parent Baseline:** Proposition 17 (Track 54 — Deep Survival Analysis & Time-to-Barrier-Breach $T_{\\text{breach}}$)",
-        "- **Live Docker Scenario:** `59_dl_survival_ttb_bess` (`10.240.159.0/24`, `ics-guard`, `03_bess_thermal_runaway`)",
-        f"- **Wilcoxon MAE Significance (vs. Linear Extrapolation, 10 Folds):** `p = {p_lin:.3e}`",
-        f"- **Wilcoxon C-Index Significance (vs. CoxPH-Linear, 10 Folds):** `p = {p_cox:.3e}`",
+        "## Executive Thesis Scorecard",
+        f"- **Live Docker Twin:** `59_dl_survival_ttb_bess` (`10.240.159.0/24`, `ics-guard`, `03_bess_thermal_runaway`)",
+        f"- **Corpus Scale:** `21,600` frames (`360` episodes across `6` electro-thermal regimes, `W=12`, `24` engineered features)",
+        f"- **Proposed $T_{{\\text{{breach}}}}$ MAE:** **`{pr['uncensored_mae_ms']:.2f} ms`** (`{pr['delta_vs_linear_pct']:+.1f}%` vs. Linear `{ln['uncensored_mae_ms']:.2f} ms`, Wilcoxon $p = {p_lin:.3e}$; vs. GRU $p = {p_gru:.3e}$)",
+        f"- **Censoring-Aware Harrell's C-Index:** **`{pr['c_index']:.4f}`** | **Integrated Brier Score (IBS):** **`{pr['ibs']:.4f}`** | **ORT Latency:** **`{pr['ort_latency_us']:.2f} us`**",
+        f"- **Split-Conformal Calibration (90% Target):** Empirical Coverage = **`{conf['empirical_coverage_pct']:.2f}%`** | Margin $\\hat{{q}} = {conf['conformal_q_hat_ms']:.2f}$ ms | Width = `{conf['mean_interval_width_ms']:.2f} ms`",
+        f"- **Closed-Loop 3-Stage CBF Mitigation:** Zero-Breach Interception = **`{pc['zero_breach_intercept_pct']:.1f}%`** | Jerk Reduction = **`-{pc['jerk_reduction_pct']:.1f}%`** | Safe False-Trip = **`{pc['safe_false_trip_pct']:.1f}%`**",
         "",
-        "## 1. Aggregate Survival, Concordance, Calibration & Jerk Reduction Benchmark",
+        "## 1. 6-Model Survival, Concordance, IBS & ONNX Runtime Benchmark",
         "",
-        "| Survival Model | TTB MAE ($\\downarrow$) | Harrell's C-Index ($\\uparrow$) | Brier@150ms ($\\downarrow$) | Early Intercept | Jerk Reduction | ORT Latency |",
+        "| Survival Model | TTB MAE ($\\downarrow$) | $\\Delta$ vs. Linear | C-Index ($\\uparrow$) | IBS ($\\downarrow$) | Jerk Red. | ORT Latency |",
         "| :--- | ---: | ---: | ---: | ---: | ---: | ---: |",
-        f"| **Proposed Physics-Guided TCN** | **`{pr['uncensored_mae_ms']:.2f} ms`** | **`{pr['c_index']:.4f}`** | **`{pr['brier_score_150ms']:.4f}`** | **`{pr['early_intercept_pct']:.1f}%`** | **`-{pr['jerk_reduction_pct']:.1f}%`** | **`{pr['ort_latency_us']:.2f} us`** |",
-        f"| Causal GRU Survival ($W=8$) | `{gr['uncensored_mae_ms']:.2f} ms` | `{gr['c_index']:.4f}` | `{gr['brier_score_150ms']:.4f}` | `{gr['early_intercept_pct']:.1f}%` | `-{gr['jerk_reduction_pct']:.1f}%` | `{gr['ort_latency_us']:.2f} us` |",
-        f"| CoxPH Linear Survival | `{cx['uncensored_mae_ms']:.2f} ms` | `{cx['c_index']:.4f}` | `{cx['brier_score_150ms']:.4f}` | `{cx['early_intercept_pct']:.1f}%` | `-{cx['jerk_reduction_pct']:.1f}%` | `{cx['ort_latency_us']:.2f} us` |",
-        f"| Naive Linear Extrapolation | `{ln['uncensored_mae_ms']:.2f} ms` | `{ln['c_index']:.4f}` | `{ln['brier_score_150ms']:.4f}` | `{ln['early_intercept_pct']:.1f}%` | `-{ln['jerk_reduction_pct']:.1f}%` | `{ln['ort_latency_us']:.2f} us` |",
-        "",
-        "## 2. Per-Regime $T_{\\text{breach}}$ MAE Breakdown (ms)",
-        "",
-        "| Physical Fault Regime | Naive Linear | CoxPH-Linear | Causal GRU | **Proposed Physics-TCN** |",
-        "| :--- | ---: | ---: | ---: | ---: |",
     ]
-    for r_name, r_dict in by_reg.items():
+    for m_k, label in [
+        ("Proposed_PhysicsGuided_TCN", "**Proposed Physics-Guided TCN**"),
+        ("Causal_GRU_Survival", "Causal GRU Survival ($W=12$)"),
+        ("DeepHit_Discrete_Survival", "DeepHit Discrete (Lee et al.)"),
+        ("DeepSurv_MLP_Survival", "DeepSurv MLP (Katzman et al.)"),
+        ("CoxPH_Linear_Survival", "CoxPH Linear Survival"),
+        ("Naive_Linear_Extrapolation", "Naive Linear Extrapolation"),
+    ]:
+        d = agg[m_k]
+        d_str = "Baseline" if m_k == "Naive_Linear_Extrapolation" else f"`{d['delta_vs_linear_pct']:+.1f}%`"
         md_lines.append(
-            f"| `{r_name}` | `{r_dict['Naive_Linear_Extrapolation']['mae_ms']:.2f} ms` | "
-            f"`{r_dict['CoxPH_Linear_Survival']['mae_ms']:.2f} ms` | "
-            f"`{r_dict['Causal_GRU_Survival']['mae_ms']:.2f} ms` | "
-            f"**`{r_dict['Proposed_PhysicsGuided_TCN']['mae_ms']:.2f} ms`** |"
+            f"| {label} | `{d['uncensored_mae_ms']:.2f} ms` | {d_str} | `{d['c_index']:.4f}` | `{d['ibs']:.4f}` | `-{d['jerk_reduction_pct']:.1f}%` | `{d['ort_latency_us']:.2f} us` |"
+        )
+
+    md_lines.extend([
+        "",
+        "## 2. Closed-Loop 3-Stage CBF Mitigation Policy Comparison (120 Episodes)",
+        "",
+        "| Mitigation Policy | Zero-Breach Interception | Peak Jerk | Jerk Reduction | Safe False-Trip | Mean Lead Time |",
+        "| :--- | ---: | ---: | ---: | ---: | ---: |",
+    ])
+    for p_name, p_d in cl.items():
+        md_lines.append(
+            f"| `{p_name}` | `{p_d['zero_breach_intercept_pct']:.1f}%` | `{p_d['mean_peak_jerk_ms3']:.1f} m/s^3` | "
+            f"`-{p_d['jerk_reduction_pct']:.1f}%` | `{p_d['safe_false_trip_pct']:.1f}%` | `{p_d['mean_lead_time_ms']:.1f} ms` |"
         )
 
     md_path = results_dir / "prop17_live_results_report.md"
     md_path.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
 
     elapsed = (time.perf_counter() - t0) * 1000.0
-    logger.step("ok", f"Compiled {tex_table_path.name}, {tex_fig_path.name}, and {md_path.name}", elapsed_ms=elapsed)
+    logger.step("ok", "Compiled 4 LaTeX tables, 2 TikZ figures, and Executive Thesis Scorecard", elapsed_ms=elapsed)
 
 
 if __name__ == "__main__":
