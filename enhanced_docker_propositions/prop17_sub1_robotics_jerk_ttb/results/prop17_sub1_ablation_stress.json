@@ -1,0 +1,56 @@
+{
+  "ablation": {
+    "Full_PhysicsGuided_TCN": {
+      "mae_ms": 7.69,
+      "c_index": 0.995
+    },
+    "wo_RK4_Physics_Skip": {
+      "mae_ms": 15.93,
+      "c_index": 0.9936
+    },
+    "wo_Temporal_Window_W1": {
+      "mae_ms": 20.49,
+      "c_index": 0.9836
+    },
+    "wo_Pairwise_Ranking_Loss": {
+      "mae_ms": 373.56,
+      "c_index": 0.5
+    },
+    "wo_Censoring_Hinge_Loss": {
+      "mae_ms": 6.81,
+      "c_index": 0.9905
+    }
+  },
+  "stress_tests": {
+    "Clean_Nominal": {
+      "mae_ms": 7.69,
+      "c_index": 0.995
+    },
+    "AWGN_30dB_SNR": {
+      "mae_ms": 8.8,
+      "c_index": 0.9941
+    },
+    "AWGN_20dB_SNR": {
+      "mae_ms": 15.54,
+      "c_index": 0.9877
+    },
+    "AWGN_10dB_SNR": {
+      "mae_ms": 45.73,
+      "c_index": 0.956
+    },
+    "Encoder_Resolver_Blinded": {
+      "mae_ms": 23.4,
+      "c_index": 0.9882
+    },
+    "Servo_Current_Blinded": {
+      "mae_ms": 58.85,
+      "c_index": 0.83
+    }
+  },
+  "conformal_audit": {
+    "target_coverage_pct": 90.0,
+    "empirical_coverage_pct": 87.59,
+    "conformal_q_hat_ms": 8.97,
+    "mean_interval_width_ms": 27.18
+  }
+}

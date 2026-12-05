@@ -1,0 +1,26 @@
+{
+  "Policy_A_Reactive_STO_Slam": {
+    "zero_breach_intercept_pct": 0.0,
+    "barrier_breach_pct": 100.0,
+    "mean_peak_jerk_ms3": 245.0,
+    "jerk_reduction_pct": 0.0,
+    "safe_false_trip_pct": 0.0,
+    "mean_lead_time_ms": 0.0
+  },
+  "Policy_B_Linear_TTB": {
+    "zero_breach_intercept_pct": 58.89,
+    "barrier_breach_pct": 41.11,
+    "mean_peak_jerk_ms3": 114.72,
+    "jerk_reduction_pct": 53.18,
+    "safe_false_trip_pct": 0.0,
+    "mean_lead_time_ms": 58.9
+  },
+  "Policy_C_Proposed_Conformal_CBF": {
+    "zero_breach_intercept_pct": 73.33,
+    "barrier_breach_pct": 26.67,
+    "mean_peak_jerk_ms3": 69.9,
+    "jerk_reduction_pct": 71.47,
+    "safe_false_trip_pct": 0.0,
+    "mean_lead_time_ms": 93.4
+  }
+}

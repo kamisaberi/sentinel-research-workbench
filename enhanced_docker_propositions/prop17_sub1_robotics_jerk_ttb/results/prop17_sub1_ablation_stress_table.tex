@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\caption{Proposition 17 Subject \#1 Component Ablation, Gaussian SNR Degradation ($40\text{--}10\,\text{dB}$), and Encoder/Current-Blinding Stress Matrix.}
+\label{tab:prop17_sub1_ablation_stress}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Experimental Configuration} & \textbf{TTB MAE ($\downarrow$)} & \textbf{C-Index ($\uparrow$)} \\ \midrule
+Ablation: \texttt{Full\_PhysicsGuided\_TCN} & $7.69\,\text{ms}$ & 0.9950 \\
+Ablation: \texttt{wo\_RK4\_Physics\_Skip} & $15.93\,\text{ms}$ & 0.9936 \\
+Ablation: \texttt{wo\_Temporal\_Window\_W1} & $20.49\,\text{ms}$ & 0.9836 \\
+Ablation: \texttt{wo\_Pairwise\_Ranking\_Loss} & $373.56\,\text{ms}$ & 0.5000 \\
+Ablation: \texttt{wo\_Censoring\_Hinge\_Loss} & $6.81\,\text{ms}$ & 0.9905 \\
+Stress: \texttt{Clean\_Nominal} & $7.69\,\text{ms}$ & 0.9950 \\
+Stress: \texttt{AWGN\_30dB\_SNR} & $8.80\,\text{ms}$ & 0.9941 \\
+Stress: \texttt{AWGN\_20dB\_SNR} & $15.54\,\text{ms}$ & 0.9877 \\
+Stress: \texttt{AWGN\_10dB\_SNR} & $45.73\,\text{ms}$ & 0.9560 \\
+Stress: \texttt{Encoder\_Resolver\_Blinded} & $23.40\,\text{ms}$ & 0.9882 \\
+Stress: \texttt{Servo\_Current\_Blinded} & $58.85\,\text{ms}$ & 0.8300 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

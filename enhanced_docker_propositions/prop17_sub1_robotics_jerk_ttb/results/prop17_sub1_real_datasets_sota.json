@@ -1,0 +1,93 @@
+{
+  "device": "cpu",
+  "datasets": {
+    "UCI_6Axis_Robot_ForceTorque": {
+      "Naive_Linear_Extrapolation": {
+        "mae": 82.8,
+        "c_index": 0.7808,
+        "params": 0,
+        "lat_us": 0.25
+      },
+      "CoxPH_Linear": {
+        "mae": 44.14,
+        "c_index": 0.742,
+        "params": 13,
+        "lat_us": 0.99
+      },
+      "DeepSurv_ResNet": {
+        "mae": 47.11,
+        "c_index": 0.8604,
+        "params": 52097,
+        "lat_us": 0.63
+      },
+      "PatchTST_Transformer": {
+        "mae": 46.95,
+        "c_index": 0.8231,
+        "params": 70529,
+        "lat_us": 43.05
+      },
+      "Selective_SSM_Mamba": {
+        "mae": 15.14,
+        "c_index": 0.9491,
+        "params": 52033,
+        "lat_us": 8.19
+      },
+      "Proposed_Hybrid_TCN_Attn": {
+        "mae": 24.51,
+        "c_index": 0.9216,
+        "params": 36778,
+        "lat_us": 7.13
+      }
+    },
+    "SKAB_Motorized_Actuator": {
+      "Naive_Linear_Extrapolation": {
+        "mae": 35.26,
+        "c_index": 0.7777,
+        "params": 0,
+        "lat_us": 0.25
+      },
+      "CoxPH_Linear": {
+        "mae": 25.74,
+        "c_index": 0.5634,
+        "params": 13,
+        "lat_us": 0.33
+      },
+      "DeepSurv_ResNet": {
+        "mae": 37.19,
+        "c_index": 0.5665,
+        "params": 52097,
+        "lat_us": 0.5
+      },
+      "PatchTST_Transformer": {
+        "mae": 77.8,
+        "c_index": 0.5823,
+        "params": 70785,
+        "lat_us": 8.53
+      },
+      "Selective_SSM_Mamba": {
+        "mae": 31.76,
+        "c_index": 0.5971,
+        "params": 52033,
+        "lat_us": 10.59
+      },
+      "Proposed_Hybrid_TCN_Attn": {
+        "mae": 27.93,
+        "c_index": 0.6252,
+        "params": 36778,
+        "lat_us": 4.76
+      }
+    }
+  },
+  "real_pcaps": {
+    "modbus.pcap": {
+      "packets": 12000,
+      "windows": 11985,
+      "throughput_pps": 15544.9
+    },
+    "ModbusTCP.pcap": {
+      "packets": 12000,
+      "windows": 11985,
+      "throughput_pps": 78989.1
+    }
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "aggregate": {
+    "Naive_Linear_Extrapolation": {
+      "uncensored_mae_ms": 271.64,
+      "delta_vs_linear_pct": 0.0,
+      "c_index": 0.853,
+      "ibs": 0.0248,
+      "early_intercept_pct": 87.35,
+      "jerk_reduction_pct": 63.13,
+      "ort_latency_us": 0.25
+    },
+    "CoxPH_Linear_Survival": {
+      "uncensored_mae_ms": 305.94,
+      "delta_vs_linear_pct": 12.6,
+      "c_index": 0.8806,
+      "ibs": 0.4322,
+      "early_intercept_pct": 100.0,
+      "jerk_reduction_pct": 60.33,
+      "ort_latency_us": 3.95
+    },
+    "DeepSurv_MLP_Survival": {
+      "uncensored_mae_ms": 14.16,
+      "delta_vs_linear_pct": -94.8,
+      "c_index": 0.9894,
+      "ibs": 0.0113,
+      "early_intercept_pct": 100.0,
+      "jerk_reduction_pct": 84.15,
+      "ort_latency_us": 5.31
+    },
+    "DeepHit_Discrete_Survival": {
+      "uncensored_mae_ms": 12.12,
+      "delta_vs_linear_pct": -95.5,
+      "c_index": 0.9928,
+      "ibs": 0.0119,
+      "early_intercept_pct": 99.8,
+      "jerk_reduction_pct": 84.32,
+      "ort_latency_us": 5.62
+    },
+    "Causal_GRU_Survival": {
+      "uncensored_mae_ms": 7.37,
+      "delta_vs_linear_pct": -97.3,
+      "c_index": 0.9957,
+      "ibs": 0.0111,
+      "early_intercept_pct": 100.0,
+      "jerk_reduction_pct": 84.7,
+      "ort_latency_us": 11.88
+    },
+    "Proposed_PhysicsGuided_TCN": {
+      "uncensored_mae_ms": 7.69,
+      "delta_vs_linear_pct": -97.2,
+      "c_index": 0.995,
+      "ibs": 0.0112,
+      "early_intercept_pct": 100.0,
+      "jerk_reduction_pct": 84.68,
+      "ort_latency_us": 13.79
+    }
+  },
+  "by_regime": {
+    "Quadratic_Servo_Torque_Creep": {
+      "Naive_Linear_Extrapolation": {
+        "mae_ms": 289.95
+      },
+      "CoxPH_Linear_Survival": {
+        "mae_ms": 347.93
+      },
+      "DeepSurv_MLP_Survival": {
+        "mae_ms": 14.13
+      },
+      "DeepHit_Discrete_Survival": {
+        "mae_ms": 10.46
+      },
+      "Causal_GRU_Survival": {
+        "mae_ms": 6.99
+      },
+      "Proposed_PhysicsGuided_TCN": {
+        "mae_ms": 6.94
+      }
+    },
+    "EtherCAT_Joint_Surge_Crush": {
+      "Naive_Linear_Extrapolation": {
+        "mae_ms": 245.39
+      },
+      "CoxPH_Linear_Survival": {
+        "mae_ms": 227.88
+      },
+      "DeepSurv_MLP_Survival": {
+        "mae_ms": 7.98
+      },
+      "DeepHit_Discrete_Survival": {
+        "mae_ms": 9.61
+      },
+      "Causal_GRU_Survival": {
+        "mae_ms": 5.29
+      },
+      "Proposed_PhysicsGuided_TCN": {
+        "mae_ms": 6.03
+      }
+    },
+    "Haptic_Resolver_Lag_Sabotage": {
+      "Naive_Linear_Extrapolation": {
+        "mae_ms": 295.0
+      },
+      "CoxPH_Linear_Survival": {
+        "mae_ms": 301.97
+      },
+      "DeepSurv_MLP_Survival": {
+        "mae_ms": 8.22
+      },
+      "DeepHit_Discrete_Survival": {
+        "mae_ms": 6.32
+      },
+      "Causal_GRU_Survival": {
+        "mae_ms": 4.93
+      },
+      "Proposed_PhysicsGuided_TCN": {
+        "mae_ms": 4.11
+      }
+    },
+    "Harmonic_Gear_Resonance": {
+      "Naive_Linear_Extrapolation": {
+        "mae_ms": 269.32
+      },
+      "CoxPH_Linear_Survival": {
+        "mae_ms": 325.69
+      },
+      "DeepSurv_MLP_Survival": {
+        "mae_ms": 8.77
+      },
+      "DeepHit_Discrete_Survival": {
+        "mae_ms": 8.44
+      },
+      "Causal_GRU_Survival": {
+        "mae_ms": 7.43
+      },
+      "Proposed_PhysicsGuided_TCN": {
+        "mae_ms": 6.13
+      }
+    },
+    "Surgical_KOZ_Micro_Creep": {
+      "Naive_Linear_Extrapolation": {
+        "mae_ms": 257.27
+      },
+      "CoxPH_Linear_Survival": {
+        "mae_ms": 325.72
+      },
+      "DeepSurv_MLP_Survival": {
+        "mae_ms": 32.58
+      },
+      "DeepHit_Discrete_Survival": {
+        "mae_ms": 26.64
+      },
+      "Causal_GRU_Survival": {
+        "mae_ms": 12.79
+      },
+      "Proposed_PhysicsGuided_TCN": {
+        "mae_ms": 15.7
+      }
+    }
+  },
+  "brier_curve": {
+    "Naive_Linear_Extrapolation": {
+      "50": 0.0042,
+      "100": 0.0078,
+      "150": 0.017,
+      "200": 0.0352,
+      "250": 0.0599
+    },
+    "CoxPH_Linear_Survival": {
+      "50": 0.2606,
+      "100": 0.3685,
+      "150": 0.4314,
+      "200": 0.4999,
+      "250": 0.6009
+    },
+    "DeepSurv_MLP_Survival": {
+      "50": 0.0052,
+      "100": 0.0097,
+      "150": 0.0126,
+      "200": 0.0143,
+      "250": 0.0145
+    },
+    "DeepHit_Discrete_Survival": {
+      "50": 0.006,
+      "100": 0.0094,
+      "150": 0.0133,
+      "200": 0.0152,
+      "250": 0.0154
+    },
+    "Causal_GRU_Survival": {
+      "50": 0.0048,
+      "100": 0.0086,
+      "150": 0.0123,
+      "200": 0.0146,
+      "250": 0.015
+    },
+    "Proposed_PhysicsGuided_TCN": {
+      "50": 0.0049,
+      "100": 0.0089,
+      "150": 0.0126,
+      "200": 0.0145,
+      "250": 0.015
+    }
+  },
+  "wilcoxon_mae_tcn_vs_linear": {
+    "mean_a": 272.18056335449216,
+    "mean_b": 7.692212247848511,
+    "mean_diff": 264.4883511066437,
+    "ci95_low": 266.1632801818848,
+    "ci95_high": 277.6551266479492,
+    "wilcoxon_stat": 0.0,
+    "p_value": 0.001953125
+  },
+  "wilcoxon_mae_tcn_vs_gru": {
+    "mean_a": 7.394006156921387,
+    "mean_b": 7.692212247848511,
+    "mean_diff": -0.298206090927124,
+    "ci95_low": 6.539613548517227,
+    "ci95_high": 8.212613079547882,
+    "wilcoxon_stat": 15.0,
+    "p_value": 0.232421875
+  }
+}

@@ -1,0 +1,23 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.92\textwidth,
+    height=5.4cm,
+    xlabel={Forecast Horizon $\tau$ (ms)},
+    ylabel={Time-Dependent Brier Score ($\downarrow$)},
+    xmin=50, xmax=250, ymin=0, ymax=0.35,
+    legend pos=north east,
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[color=red, mark=square*] coordinates { (50,0.0042) (100,0.0078) (150,0.0170) (200,0.0352) (250,0.0599) };
+\addplot[color=orange, mark=triangle*] coordinates { (50,0.0052) (100,0.0097) (150,0.0126) (200,0.0143) (250,0.0145) };
+\addplot[color=blue, mark=diamond*] coordinates { (50,0.0048) (100,0.0086) (150,0.0123) (200,0.0146) (250,0.0150) };
+\addplot[color=teal!85!black, thick, mark=*] coordinates { (50,0.0049) (100,0.0089) (150,0.0126) (200,0.0145) (250,0.0150) };
+\legend{Naive Linear, DeepSurv MLP, Causal GRU, \textbf{Proposed RK4-TCN}}
+\end{axis}
+\end{tikzpicture}
+\caption{Multi-Horizon Brier Score ($\tau \in [50, 250]\,\text{ms}$) across 120 Robotic Survival Episodes.}
+\label{fig:prop17_sub1_brier_curve}
+\end{figure}

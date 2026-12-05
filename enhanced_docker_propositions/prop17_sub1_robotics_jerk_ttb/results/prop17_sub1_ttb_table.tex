@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{Live Digital Twin Proposition 17 Subject \#1 (Scenario \texttt{60\_dl\_survival\_ttb\_robotics}, \texttt{motion-guard}, 120 RK4 Collaborative \& Surgical Robotic Episodes across 6 Regimes): 6-Model $\text{TTB}$ Forecasting, Censoring-Aware C-Index, Integrated Brier Score (IBS), and Real ONNX Runtime Streaming Latency.}
+\label{tab:prop17_sub1_ttb}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Survival Model} & \textbf{TTB MAE ($\downarrow$)} & \textbf{$\Delta$ vs.\ Lin.} & \textbf{C-Index ($\uparrow$)} & \textbf{IBS ($\downarrow$)} & \textbf{Jerk Red.} & \textbf{ORT Latency} \\ \midrule
+Naive Linear Extrapolation & $271.64\,\text{ms}$ & Baseline & 0.8530 & 0.0248 & $-63.1\%$ & $0.25\,\mu\text{s}$ \\
+CoxPH Linear Survival & $305.94\,\text{ms}$ & $+12.6\%$ & 0.8806 & 0.4322 & $-60.3\%$ & $3.95\,\mu\text{s}$ \\
+DeepSurv MLP (Katzman et al.) & $14.16\,\text{ms}$ & $-94.8\%$ & 0.9894 & 0.0113 & $-84.2\%$ & $5.31\,\mu\text{s}$ \\
+DeepHit Discrete (Lee et al.) & $12.12\,\text{ms}$ & $-95.5\%$ & 0.9928 & 0.0119 & $-84.3\%$ & $5.62\,\mu\text{s}$ \\
+Causal GRU Survival ($W=12$) & $7.37\,\text{ms}$ & $-97.3\%$ & 0.9957 & 0.0111 & $-84.7\%$ & $11.88\,\mu\text{s}$ \\
+\textbf{Proposed RK4-Physics-TCN} & \textbf{$7.69\,\text{ms}$} & \textbf{$-97.2\%$} & \textbf{0.9950} & \textbf{0.0112} & \textbf{$-84.7\%$} & \textbf{$13.79\,\mu\text{s}$} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

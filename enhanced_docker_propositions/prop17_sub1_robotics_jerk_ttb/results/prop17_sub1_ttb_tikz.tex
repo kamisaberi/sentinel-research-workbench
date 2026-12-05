@@ -1,0 +1,24 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=12pt,
+    width=0.92\textwidth,
+    height=5.6cm,
+    ymin=0, ymax=160,
+    ylabel={Time-to-Breach MAE (ms $\downarrow$)},
+    symbolic x coords={Linear, CoxPH, DeepSurv, DeepHit, GRU, PhysicsTCN},
+    xtick=data,
+    xticklabels={Linear, CoxPH, DeepSurv, DeepHit, GRU, \textbf{Proposed}},
+    nodes near coords,
+    every node near coord/.append style={font=\scriptsize},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=teal!85!black] coordinates { (Linear,271.6) (CoxPH,305.9) (DeepSurv,14.2) (DeepHit,12.1) (GRU,7.4) (PhysicsTCN,7.7) };
+\end{axis}
+\end{tikzpicture}
+\caption{Proposition 17 Subject \#1 (Scenario 60 Robotics): 6-Model $\text{TTB}$ MAE Comparison across 120 Episodes.}
+\label{fig:prop17_sub1_ttb_bars}
+\end{figure}

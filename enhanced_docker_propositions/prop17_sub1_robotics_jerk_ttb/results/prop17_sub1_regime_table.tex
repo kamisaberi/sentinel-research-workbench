@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\caption{Proposition 17 Subject \#1 Per-Regime $\text{TTB}$ MAE (ms $\downarrow$) Across 5 Uncensored Robotic Kinematic Regimes.}
+\label{tab:prop17_sub1_regimes}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Robotic Fault Regime} & \textbf{Linear} & \textbf{DeepSurv} & \textbf{DeepHit} & \textbf{GRU} & \textbf{Proposed TCN} \\ \midrule
+\texttt{Quadratic\_Servo\_Torque\_Creep} & $289.95$ & $14.13$ & $10.46$ & $6.99$ & \textbf{$6.94$} \\
+\texttt{EtherCAT\_Joint\_Surge\_Crush} & $245.39$ & $7.98$ & $9.61$ & $5.29$ & \textbf{$6.03$} \\
+\texttt{Haptic\_Resolver\_Lag\_Sabotage} & $295.00$ & $8.22$ & $6.32$ & $4.93$ & \textbf{$4.11$} \\
+\texttt{Harmonic\_Gear\_Resonance} & $269.32$ & $8.77$ & $8.44$ & $7.43$ & \textbf{$6.13$} \\
+\texttt{Surgical\_KOZ\_Micro\_Creep} & $257.27$ & $32.58$ & $26.64$ & $12.79$ & \textbf{$15.70$} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
