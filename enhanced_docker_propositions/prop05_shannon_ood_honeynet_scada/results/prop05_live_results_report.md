@@ -10,7 +10,7 @@
 
 | Uncertainty Method | OOD AUROC ($\uparrow$) | OOD AUPR ($\uparrow$) | FPR95 ($\downarrow$) | Calibration ECE ($\downarrow$) | Latency/Frame |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| **Proposed Shannon Entropy XDR** | **`1.0000`** | **`1.0000`** | **`0.00%`** | **`0.0309`** | **`11.268 us`** |
-| Energy-Based OOD Score ($T=1.5$) | `1.0000` | `1.0000` | `0.00%` | `0.1212` | `11.831 us` |
-| Monte-Carlo Dropout (10 Passes) | `1.0000` | `1.0000` | `0.00%` | `0.1188` | `6.265 us` |
-| Max-Softmax Probability (MSP) | `1.0000` | `1.0000` | `0.00%` | `0.1426` | `11.268 us` |
+| **Proposed Shannon Entropy XDR** | **`1.0000`** | **`1.0000`** | **`0.00%`** | **`0.0309`** | **`5.480 us`** |
+| Energy-Based OOD Score ($T=1.5$) | `1.0000` | `1.0000` | `0.00%` | `0.1212` | `5.754 us` |
+| Monte-Carlo Dropout (10 Passes) | `1.0000` | `1.0000` | `0.00%` | `0.1188` | `10.260 us` |
+| Max-Softmax Probability (MSP) | `1.0000` | `1.0000` | `0.00%` | `0.1426` | `5.480 us` |

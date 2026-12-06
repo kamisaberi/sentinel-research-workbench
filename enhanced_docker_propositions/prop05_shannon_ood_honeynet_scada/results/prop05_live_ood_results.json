@@ -5,28 +5,28 @@
       "aupr_ood": 1.0,
       "fpr95_pct": 0.0,
       "ece": 0.1426,
-      "latency_us": 11.268
+      "latency_us": 5.48
     },
     "MC_Dropout_10Pass": {
       "auroc_ood": 1.0,
       "aupr_ood": 1.0,
       "fpr95_pct": 0.0,
       "ece": 0.1188,
-      "latency_us": 6.265
+      "latency_us": 10.26
     },
     "Energy_OOD": {
       "auroc_ood": 1.0,
       "aupr_ood": 1.0,
       "fpr95_pct": 0.0,
       "ece": 0.1212,
-      "latency_us": 11.831
+      "latency_us": 5.754
     },
     "Proposed_Shannon_Entropy_XDR": {
       "auroc_ood": 1.0,
       "aupr_ood": 1.0,
       "fpr95_pct": 0.0,
       "ece": 0.0309,
-      "latency_us": 11.268
+      "latency_us": 5.48
     }
   },
   "honeynet_triage": {
