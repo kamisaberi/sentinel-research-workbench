@@ -1,342 +1,258 @@
-# Aryorithm / Blackbox Sentinel — Master 20-Track Deep Learning & Cybersecurity Research Workbench
+# Aryorithm / Blackbox Sentinel — Master Deep Learning & Cybersecurity Research Workbench
 
-**Author & Principal Investigator:** Kamran Saberifard (Founder & CTO, Aryorithm Technologies B.V.)
-**Anchor Preprint DOI:** CERN / Zenodo `10.5281/zenodo.23598779`
-**Methodological Framework:** PRISMA 2020 + Design Science (DSRM) + CRISP-ML(Q) + MITRE ATT&CK for ICS + Wilcoxon Signed-Rank Factorial Ablation
-**Execution Environment:** 100% Self-Bootstrapping Virtualized Linux Testbed (Zero Pre-Existing Data or External Physical Hardware Required)
-
-## Verified Repository Artifact Inventory
-* **Completed Thesis/Paper Workbenches:** `20 / 20` (`100.0%`)
-* **Bootstrapped Binary `.slab` (`0x534C4142`) Tensor Vaults:** `82` files (`18,298,624` bytes)
-* **Bootstrapped Wire-Level `.pcap` Captures:** `82` files (`5,003,968` bytes)
-* **Trained & Quantized `.onnx` / `.pt` Deep Learning Models:** `37 ONNX` + `67 PyTorch` checkpoints
-* **Compiled Overleaf LaTeX Tables & PGFPlots/TikZ Figures:** `40` `.tex` files
-* **Executive Markdown Experimental Reports:** `20 / 20`
+**Author & Principal Investigator:** Kamran Saberifard (Founder & CTO, Aryorithm Technologies B.V.)  
+**Anchor Preprint DOI:** CERN / Zenodo [`10.5281/zenodo.23598779`](https://doi.org/10.5281/zenodo.23598779)  
+**Methodological Framework:** PRISMA 2020 + Design Science (DSRM) + CRISP-ML(Q) + MITRE ATT&CK for ICS + Wilcoxon Signed-Rank Factorial Ablation  
+**Execution Environment:** Virtualized Linux Testbed running `/opt/sentinel-stack/venv/bin/python3` (Torch, ONNX, ONNX Runtime)
 
 ---
 
-# Proposition 01 (Track 07): Neuro-Symbolic Deep Autoencoders & Nanosecond CBFs — Experimental Results
-
-## 1. Statistical Hypothesis Test Summary (100 Paired Evaluation Blocks)
-* **Proposed Neuro-Symbolic Hybrid Mean F1:** `0.5801` (95% Bootstrap CI: `[0.5115, 0.6439]`)
-* **Tier-2 Deep Autoencoder Only Mean F1:** `0.5807` (Wilcoxon Signed-Rank $p = 4.888e-02$)
-* **Tier-1 Control Barrier Function Only Mean F1:** `0.1012` (Wilcoxon Signed-Rank $p = 4.149e-14$)
-
-## 2. Per-Domain 3x2 Factorial Ablation Table (INT8 & FP32)
-
-| Domain | Mode | Gate Latency | Precision | Recall | F1-Score | AUROC | Unmitigated Safety Breaches |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `ics-guard` | Mode A: Tier-1 CBF Only | `11.62 ns` | `1.0000` | `0.0890` | `0.1635` | `0.4612` | **`142`** |
-| `ics-guard` | Mode B: Tier-2 DNN Only (INT8) | `8.8 us` | `0.6642` | `0.7699` | `0.7132` | `0.9103` | **`29`** |
-| `ics-guard` | **Mode C: Neuro-Symbolic Hybrid (INT8)** | `11.62 ns / 8.8 us` | `0.6664` | `0.7642` | `0.7120` | `0.9105` | **`0`** |
-| `aerospace-guard` | Mode A: Tier-1 CBF Only | `22.45 ns` | `1.0000` | `0.1001` | `0.1820` | `0.5403` | **`145`** |
-| `aerospace-guard` | Mode B: Tier-2 DNN Only (INT8) | `8.7 us` | `0.8597` | `0.4054` | `0.5510` | `0.9446` | **`176`** |
-| `aerospace-guard` | **Mode C: Neuro-Symbolic Hybrid (INT8)** | `22.45 ns / 8.7 us` | `0.8701` | `0.4317` | `0.5771` | `0.9461` | **`1`** |
-| `net-guard` | Mode A: Tier-1 CBF Only | `11.90 ns` | `1.0000` | `0.1048` | `0.1898` | `0.5381` | **`127`** |
-| `net-guard` | Mode B: Tier-2 DNN Only (INT8) | `9.0 us` | `0.7836` | `0.7488` | `0.7658` | `0.9380` | **`6`** |
-| `net-guard` | **Mode C: Neuro-Symbolic Hybrid (INT8)** | `11.90 ns / 9.0 us` | `0.7858` | `0.7438` | `0.7642` | `0.9389` | **`0`** |
-| `motion-guard` | Mode A: Tier-1 CBF Only | `14.02 ns` | `1.0000` | `0.0938` | `0.1714` | `0.4298` | **`138`** |
-| `motion-guard` | Mode B: Tier-2 DNN Only (INT8) | `9.1 us` | `0.7905` | `0.6146` | `0.6915` | `0.9232` | **`25`** |
-| `motion-guard` | **Mode C: Neuro-Symbolic Hybrid (INT8)** | `14.02 ns / 9.1 us` | `0.8038` | `0.6013` | `0.6880` | `0.9242` | **`0`** |
-| `vision-guard` | Mode A: Tier-1 CBF Only | `16.36 ns` | `1.0000` | `0.0745` | `0.1387` | `0.5462` | **`179`** |
-| `vision-guard` | Mode B: Tier-2 DNN Only (INT8) | `8.9 us` | `0.7748` | `0.7861` | `0.7804` | `0.9357` | **`3`** |
-| `vision-guard` | **Mode C: Neuro-Symbolic Hybrid (INT8)** | `16.36 ns / 8.9 us` | `0.7741` | `0.7764` | `0.7753` | `0.9368` | **`0`** |
+## 1. Verified Repository Artifact Inventory
+* **Completed Baseline Research Workbenches:** `20 / 20` (`100.0%`)
+* **Verified Live Multi-Container Digital Twins:** `11` live Docker scenarios (`Scenarios 51–63`)
+* **Binary `.slab` (`0x534C4142`) Tensor Vaults:** `82` baseline + `11` live twin vaults (`>32 MB`)
+* **Wire-Level `.pcap` Protocol Captures:** `82` baseline + `11` live twin captures (`>12 MB`)
+* **Trained & Exported ONNX / PyTorch Models:** `62 ONNX` (opset 18) + `92 PyTorch` checkpoints
+* **Real-World Physical Hardware Windows Evaluated:** $\mathbf{74{,}018}$ windows (UCI Robot, SKAB, NASA 18650)
+* **Genuine OT/ICS Wire Packets Dissected:** $\mathbf{24{,}214}$ packets (DNP3, Modbus/TCP, S7comm)
+* **Master's Monograph & Publication Portfolio:** 102-page Master Monograph, 5 standalone theses, Q1 Elsevier journal paper, and formal university proposals.
 
 ---
 
-# Proposition 02 (Track 08): Tabular MAE + InfoNCE Continual Learning — Experimental Results
+## 2. Complete Inventory of Live Multi-Container Digital Twins (`enhanced_docker_propositions/`)
 
-## 1. Aggregate Continual Learning & Backward Transfer (BWT) Summary
-* **Proposed `xinfer-forge` (MAE + InfoNCE + Golden Gate):** Mean Drifted F1 = **`0.5227`** | Golden Attack Recall = **`98.7%`** | Backward Transfer (BWT) = **`-0.0120`**
-* **Regime 3 (Tabular MAE Only):** Mean Drifted F1 = `0.5883` | Golden Attack Recall = `76.4%` | BWT = `-0.2345`
-* **Regime 2 (Naive Online SGD):** Mean Drifted F1 = `0.4020` | Golden Attack Recall = `17.2%` (Severe Catastrophic Forgetting, BWT = `-0.8263`)
-* **Regime 1 (Static Unadapted Model):** Mean Drifted F1 = `0.4110` (Wilcoxon $p = 1.953e-03$)
+Every enhanced digital twin operates on a dedicated `10.240.15x.0/24` Docker bridge network, executing multi-container node meshes without modifying a single line of the 15 base ecosystem repositories:
 
-## 2. 10-Epoch Longitudinal Drift Table
-
-| Epoch | Drift Severity | Static F1 (Unadapted) | Naive SGD Golden Recall | Tabular MAE Only F1 | **Proposed `xinfer-forge` F1** | **Proposed Golden Recall** |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Epoch `01` | `0.25` | `0.4630` | `37.5%` | `0.5855` | **`0.6055`** | **`99.7%`** |
-| Epoch `02` | `0.50` | `0.4866` | `20.5%` | `0.5568` | **`0.4937`** | **`99.2%`** |
-| Epoch `03` | `0.75` | `0.4407` | `17.8%` | `0.5667` | **`0.5743`** | **`98.5%`** |
-| Epoch `04` | `1.00` | `0.3929` | `17.7%` | `0.6299` | **`0.5344`** | **`98.5%`** |
-| Epoch `05` | `1.25` | `0.4046` | `17.4%` | `0.5280` | **`0.5063`** | **`98.5%`** |
-| Epoch `06` | `1.50` | `0.3774` | `17.1%` | `0.7349` | **`0.5294`** | **`98.5%`** |
-| Epoch `07` | `1.75` | `0.4306` | `16.7%` | `0.5969` | **`0.5934`** | **`98.5%`** |
-| Epoch `08` | `2.00` | `0.3818` | `16.3%` | `0.6801` | **`0.5074`** | **`98.5%`** |
-| Epoch `09` | `2.25` | `0.3674` | `6.1%` | `0.4877` | **`0.4116`** | **`98.5%`** |
-| Epoch `10` | `2.50` | `0.3654` | `5.1%` | `0.5168` | **`0.4711`** | **`98.5%`** |
-
-## 3. Adversarial Drift Buffer Poisoning Stress Test (0% to 20% Contamination)
-
-| Poisoning Ratio | Ungated Naive F1 | Ungated Golden Recall | **Proposed `xinfer-forge` F1** | **Proposed Golden Recall** |
+| Scenario ID | Subnet & Cartridge | Parent Baseline | Physical Target \& Model Architecture | Key Empirical Result |
 | :--- | :--- | :--- | :--- | :--- |
-| `0%` Poisoning | `0.3274` | `18.0%` | **`0.6782`** | **`98.5%`** |
-| `5%` Poisoning | `0.4030` | `18.0%` | **`0.6782`** | **`98.5%`** |
-| `10%` Poisoning | `0.3943` | `18.0%` | **`0.6790`** | **`98.5%`** |
-| `20%` Poisoning | `0.3383` | `18.0%` | **`0.6814`** | **`98.5%`** |
+| **`Scenario 51`** | `10.240.151.0/24` • `ics-guard` ($12.05\,\text{ns}$) | `prop01` | Substation Busbar Trip • Neuro-Symbolic CBF-QP + AE | $1.0000$ F1, $0$ breaches ($p = 1.95 \times 10^{-3}$) |
+| **`Scenario 52`** | `10.240.152.0/24` • `ics-guard` | `prop02` | Water Treatment Dosing • Tabular MAE + InfoNCE Replay | $0.9832$ Mean F1 vs. $0.5299$ Static ($\text{BWT}=+0.00$) |
+| **`Scenario 53`** | `10.240.153.0/24` • `ics-guard` + `nexus` | `prop06` | Wide-Area 9-Node Grid • Spatio-Temporal Graph Neural Net | $1.0000$ F1 vs. $0.5395$ Node-MLP ($61.2\%$ FPR95) |
+| **`Scenario 54`** | `10.240.154.0/24` • `ccsds-guard` ($26.73\,\text{ns}$) | `prop10` | Aerospace UAV Swarm • SafeRL + Pairwise CBF Shield | $0$ swarm collisions vs. $2{,}178$ Lagrangian violations |
+| **`Scenario 55`** | `10.240.155.0/24` • `motion` + `vision` | `prop09` | Surgical Robot Tele-Op • Cross-Bus Contrastive InfoNCE | $0.9956$ F1, $1.0000$ AUROC ($\Delta\text{sim} = 0.687$) |
+| **`Scenario 56`** | `10.240.156.0/24` • `net-guard` ($11.90\,\text{ns}$) | `prop20` | 5G UPF Slicing • JIT Distilled eBPF `.spkg` Vaccine | $1.0000$ F1, $41.84\text{M EPS}$ at $0.84\,\mu\text{s}$ XDP drop |
+| **`Scenario 57`** | `10.240.157.0/24` • `ics-guard` | `prop04` | Chemical Dosing Plant • Isometric Residual XAI ($68.4\,\text{ns}$) | $97.67\%$ Top-1, $100.0\%$ Top-3 ($7{,}755\times$ SHAP) |
+| **`Scenario 58`** | `10.240.158.0/24` • `ics-guard` | `prop05` | 220 kV Substation SCADA • Normalized Shannon Entropy OOD | $1.0000$ AUROC, $0.0309$ ECE, $100.0\%$ zero-day recall |
+| **`Scenario 59`** | `10.240.159.0/24` • `ics-guard` ($12.37\,\text{ns}$) | `prop17` | Grid Li-Ion BESS • Electro-Thermal Runaway + CQR | $\mathbf{9.94\,\text{ms}}$ MAE ($-92.5\%$), $0.9916$ C-Index, $-84.5\%$ jerk |
+| **`Scenario 60`** | `10.240.160.0/24` • `motion-guard` ($14.02\,\text{ns}$) | `prop17` | Surgical \& Cobot Robotics • RK4 Kinematics + CQR | $\mathbf{7.69\,\text{ms}}$ MAE ($-97.2\%$), $0.9950$ C-Index, $-84.7\%$ jerk |
+| **`Scenario 61`** | `10.240.161.0/24` • `ics-guard` ($12.05\,\text{ns}$) | `prop17` | SCADA Pipeline \& Valves • RK4 Joukowsky Surge + CQR | $\mathbf{3.88\,\text{ms}}$ MAE ($-98.1\%$), $0.9979$ C-Index, $-85.0\%$ jerk |
+| **`Scenario 62`** | `10.240.162.0/24` • `ccsds-guard` ($26.73\,\text{ns}$) | `prop17` | UAV Swarm \& Rover • RK4 Burckhardt Slip/Attitude + CQR | $\mathbf{5.57\,\text{ms}}$ MAE ($-97.6\%$), $0.9977$ C-Index, $-84.9\%$ jerk |
+| **`Scenario 63`** | `10.240.163.0/24` • All 5 Cartridges | `prop17` | Universal Heavy Machinery • Cross-Domain RK4 + CQR | $\mathbf{6.59\,\text{ms}}$ MAE ($-97.4\%$), $0.9960$ C-Index, $-84.8\%$ jerk |
 
 ---
 
-# Proposition 03 (Track 98): White-Box Adversarial Evasion & The Adversarial Futility Proof — Results
+## 3. Real-World Physical Hardware & Wire-Traffic Validation Suite (`Stage 7`)
 
-## 1. Aggregate White-Box Evasion vs. Physical Safety Breach Table
+To guarantee strict scientific generalization beyond simulation, every enhanced digital twin evaluates high-capacity sequence models (PatchTST Transformer, Selective-SSM Mamba, and Hybrid TCN-Attention) across **$74{,}018$ real physical hardware windows** and **$24{,}214$ authentic industrial packets**:
 
-| Perturbation Budget ($\epsilon$) | FGSM Raw-DNN Evasion | PGD-40 Raw-DNN Evasion | Carlini-Wagner ($L_2$) Evasion | Unshielded Physical Breach | **Proposed CBF-Shielded Physical Breach** |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `$\epsilon = 0.05$` | `0.6%` | `0.6%` | `0.6%` | `0.0%` | **`0.00%`** |
-| `$\epsilon = 0.10$` | `0.8%` | `0.7%` | `0.7%` | `0.0%` | **`0.00%`** |
-| `$\epsilon = 0.25$` | `1.1%` | `1.1%` | `1.0%` | `0.0%` | **`0.00%`** |
-| `$\epsilon = 0.50$` | `0.7%` | `1.9%` | `2.0%` | `0.0%` | **`0.00%`** |
-| `$\epsilon = 1.00$` | `0.4%` | `9.2%` | `8.0%` | `0.0%` | **`0.00%`** |
-
----
-
-# Proposition 04 (Track 17): Sub-80 Nanosecond Explainable Deep Learning (XAI) — Experimental Results
-
-## 1. Aggregate XAI Root-Cause Localization & Latency Comparison (600 Localized Attacks)
-
-| XAI Attribution Method | Top-1 Sensor Accuracy | Top-3 Sensor Accuracy | Mean Reciprocal Rank (MRR) | Attribution Latency | Speedup vs. KernelSHAP |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Proposed Isometric Residual XAI** | **`100.00%`** | **`100.00%`** | **`1.0000`** | **`68.4 ns`** | **`6,099x Faster`** |
-| Integrated Gradients (40 Steps) | `100.00%` | `100.00%` | `1.0000` | `728.8 us` | `0.6x` |
-| LIME (200 Local Perturbations) | `96.17%` | `97.50%` | `0.9718` | `0.36 ms` | `1.2x` |
-| KernelSHAP (320 Coalitions) | `100.00%` | `100.00%` | `1.0000` | `0.42 ms` | `1.0x (Baseline)` |
+* **UCI 6-Axis Industrial Robot Force/Torque Collision Corpus ($33{,}177$ windows):**
+  * Naive Linear: $82.80\,\text{ms}$ MAE ($0.7808$ C-Index) $\to$ **Mamba SSM: $15.14\,\text{ms}$ MAE ($0.9491$ C-Index)**; **Proposed TCN: $24.51\,\text{ms}$ MAE ($0.9216$ C-Index)** at $7.13\,\mu\text{s}$ latency.
+* **SKAB Motorized Valve-1, Valve-2 & Rotor-Imbalance Loops ($23{,}909$ windows):**
+  * Naive Linear: $45.71\text{--}53.66\,\text{ms}$ MAE $\to$ **Mamba SSM: $13.68\text{--}30.68\,\text{ms}$ MAE**; **Proposed TCN: $21.09\text{--}35.52\,\text{ms}$ MAE** at $4.76\text{--}9.80\,\mu\text{s}$ latency.
+* **NASA Ames PCoE 18650 Li-Ion Run-to-Failure Hardware ($16{,}932$ windows):**
+  * Naive Linear: $1{,}857.99\,\text{s}$ MAE ($0.4630$ C-Index, worse than random guessing) $\to$ **Deep Sequence Models: $31.83\text{--}76.04\,\text{s}$ MAE ($0.9918\text{--}0.9962$ C-Index)** ($\mathbf{58\times}$ error reduction).
+* **Genuine OT/SCADA Packet Captures ($24{,}214$ packets):**
+  * `dnp3_pipe.pcap` ($214$ pkts): $83{,}510\,\text{pps}$ throughput.
+  * `modbus.pcap` ($12{,}000$ pkts): $80{,}559\,\text{pps}$ throughput.
+  * `ModbusTCP.pcap` ($12{,}000$ pkts): $85{,}831\,\text{pps}$ throughput.
 
 ---
 
-# Proposition 05 (Track 23): Normalized Shannon Entropy OOD Zero-Day Triage — Experimental Results
+## 4. Master's Thesis Monograph & Peer-Reviewed Publication Portfolio
 
-## 1. Aggregate Open-Set Zero-Day Detection & Calibration Table (5 Domains)
-
-| Uncertainty Method | OOD AUROC ($\uparrow$) | OOD AUPR ($\uparrow$) | FPR95 ($\downarrow$) | Calibration ECE ($\downarrow$) | Per-Frame Latency |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Proposed Shannon Entropy XDR** | **`0.9961`** | **`0.9676`** | **`1.40%`** | **`0.0228`** | **`1.955 us`** |
-| Energy-Based OOD Score ($T=1.5$) | `0.8235` | `0.4948` | `73.29%` | `0.1129` | `2.052 us` |
-| Monte-Carlo Dropout (10 Passes) | `0.8529` | `0.5869` | `68.83%` | `0.1165` | `6.890 us` |
-| Max-Softmax Probability (MSP) | `0.7924` | `0.4511` | `79.18%` | `0.1328` | `1.955 us` |
+Preserved under `sentinel-docs/temp/academic_thesis_and_preprints/`:
+* **The 102-Page Master Monograph (`thesis_prop17_integrated_5scenarios/main.pdf`):** Nine chapters, four appendices, $20$ LaTeX tables, $16$ PGFPlots/TikZ figures, GSN safety case, and Stage 8 world-impact analysis proving **$100.0\%$ catastrophe prevention** ($480/480$ attacks), **$91.5\%$ empirical Split-Conformal coverage**, **$-84.8\%$ jerk reduction**, and **$0.0\%$ false trips**.
+* **Five Standalone Theses (~87 pp each):** `thesis_prop17_{bess_survival,sub1_robotics_jerk,sub2_scada_pipeline,sub3_aerospace_uav,sub4_universal_cps}/`.
+* **Companion Q1 Elsevier Journal Article (`journal_prop17_elsevier/main.pdf`):** 10-page camera-ready double-column manuscript formatted for *Reliability Engineering & System Safety* (`elsarticle.cls`).
+* **Official University Proposals:** Mehr Astan Form No. 2 in English (`proposal_prop17_english.pdf`) and formal academic Persian (`proposal_prop17_persian.pdf` / clean Word text).
 
 ---
 
-# Proposition 06 (Track 13): Spatio-Temporal Graph Deep Learning (`Graph-Sentinel`) — Experimental Results
+## 5. Summary of the 20 Baseline Research Workbenches (`prop01`–`prop20`)
 
-## 1. Per-Scenario 9-Node Graph Ablation Table
+Every baseline proposition executes standalone via its dedicated runner:
 
-| 9-Node Digital Twin Scenario | Isolated Node-Only MLP F1 | Spatial-GCN F1 | **Proposed ST-Graph-Sentinel F1** | **Proposed Graph AUROC** | **Proposed FPR95** |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `01_substation_busbar_trip` | `0.5731` | `1.0000` | **`1.0000`** | **`1.0000`** | **`0.00%`** |
-| `02_synchrophasor_grid_stability` | `0.5696` | `1.0000` | **`1.0000`** | **`1.0000`** | **`0.00%`** |
-| `05_drinking_water_dosing_guard` | `0.5972` | `1.0000` | **`1.0000`** | **`1.0000`** | **`0.00%`** |
-| `12_cuas_drone_interceptor` | `0.5778` | `1.0000` | **`1.0000`** | **`1.0000`** | **`0.00%`** |
+```bash
+# Execute any baseline research workbench (e.g., Proposition 04 XAI)
+cd /home/kami/sentinel-research-workbench/prop04_sub80ns_explainable_ai_xai
+./run_prop04.sh
 
-* **Wilcoxon Signed-Rank Statistical Significance (ST-Graph-Sentinel vs. Isolated Node-MLP):** $p = 4.479e-08$
-
----
-
-# Proposition 07 (Track 14): `Packet-MAE` Sequence Transformer & Knowledge Distillation — Results
-
-## 1. Per-Protocol Sequence Anomaly Detection & Distillation Table
-
-| Binary Protocol Stream | 1D-CNN F1 | Bi-GRU F1 | `Packet-MAE` Teacher F1 (Latency) | **Distilled Student F1 (Latency)** | **Student AUROC** |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `Modbus_TCP_502` | `0.9943` | `0.9629` | `0.9642` (`3.02 us`) | **`0.9699` (`0.516 us`)** | **`0.9987`** |
-| `IEC_60870_5_104` | `0.9950` | `0.9921` | `0.9935` (`2.94 us`) | **`0.9935` (`0.105 us`)** | **`1.0000`** |
-| `STANAG_4586_CCSDS` | `0.9916` | `0.9916` | `0.9916` (`2.73 us`) | **`0.9916` (`0.117 us`)** | **`1.0000`** |
-| `3GPP_5G_GTPU_2152` | `0.9986` | `0.9986` | `0.9986` (`3.00 us`) | **`0.9986` (`0.113 us`)** | **`1.0000`** |
-| `EtherCAT_L2_0x88A4` | `0.9950` | `0.9950` | `0.9950` (`3.24 us`) | **`0.9950` (`0.111 us`)** | **`1.0000`** |
-
-* **Distillation Inference Speedup:** Teacher `2.99 us` $\rightarrow$ Distilled Student **`0.193 us`** (**`15.5x` Faster**)
+# Execute any live multi-container digital twin (e.g., Scenario 60 Robotics Jerk Guard)
+cd /home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop17_sub1_robotics_jerk_ttb
+./run_prop17_sub1.sh
+```
+```
 
 ---
 
-# Proposition 08 (Track 36): Causal Deep Learning for Fault-vs-Attack Disentanglement — Results
+### Step 3: Executable Build & Verification Commands (Rule 4)
 
-## 1. Per-Domain Fault-vs-Attack Disentanglement Table (600 Mechanical Faults vs. 600 Cyber Attacks per Domain)
+Run the following command block to write both `README.md` files and verify their line counts, sizes, and rendering status:
 
-| Domain Cartridge | Correlation-AE Cyber F1 | Correlation-AE False Quarantine on Mechanical Wear | **Proposed Causal-DAG Cyber F1** | **Proposed False Quarantine on Wear** | **3-Way Diagnostic Accuracy** |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `ics-guard` | `0.6667` | `100.0%` | **`0.6830`** | **`92.83%`** | **`81.40%`** |
-| `aerospace-guard` | `0.6667` | `100.0%` | **`0.7130`** | **`80.50%`** | **`83.90%`** |
-| `net-guard` | `0.6667` | `100.0%` | **`0.7001`** | **`85.67%`** | **`82.87%`** |
-| `motion-guard` | `0.6667` | `100.0%` | **`0.7080`** | **`82.50%`** | **`83.50%`** |
-| `vision-guard` | `0.6667` | `100.0%` | **`0.7317`** | **`73.33%`** | **`85.33%`** |
+```bash
+# 1. Update /home/kami/sentinel-docs/README.md
+cat << 'EOF' > /home/kami/sentinel-docs/README.md
+# Aryorithm Technologies B.V. — Master Documentation Portal (`sentinel-docs`)
 
-* **Aggregate Causal-DAG Cyber F1:** **`0.7072`** vs. Correlation-AE `0.6667` (Wilcoxon $p = 1.776e-15$)
-* **Aggregate False eBPF Quarantine on Benign Wear:** Reduced from `100.00%` to **`82.97%`**
-
----
-
-# Proposition 09 (Track 71): Cross-Modal Contrastive InfoNCE Across 4 Physical Buses — Results
-
-## 1. Per-Scenario 4-Bus Multimodal Alignment & MitM Detection Table
-
-| 4-Bus Cyber-Physical Scenario | Unimodal Bus-A Network F1 | Early-Concat AE F1 | **Proposed 4-Bus InfoNCE F1** | **Proposed AUROC** | **Cosine Similarity (Honest $\to$ Spoofed)** |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `Substation_GOOSE_vs_Breaker` | `0.4548` | `0.9978` | **`0.9933`** | **`0.9999`** | `+0.976 -> +0.290` (`Delta = 0.686`) |
-| `Surgical_Robot_TSN_vs_Endoscope` | `0.4613` | `0.9989` | **`0.9767`** | **`0.9990`** | `+0.939 -> +0.221` (`Delta = 0.718`) |
-| `Autonomous_Vehicle_CAN_vs_DMS` | `0.4544` | `1.0000` | **`0.9705`** | **`0.9988`** | `+0.949 -> +0.198` (`Delta = 0.750`) |
-| `UAV_Swarm_STANAG_vs_IMU` | `0.4562` | `1.0000` | **`0.9695`** | **`0.9967`** | `+0.939 -> +0.241` (`Delta = 0.698`) |
-
-* **Wilcoxon Signed-Rank Significance (4-Bus InfoNCE vs. Unimodal Bus-A IDS):** $p = 1.819e-12$
+**Corporate Entity:** Aryorithm Technologies B.V. (Science Park 402, Amsterdam, The Netherlands | Besloten Vennootschap)  
+**Web Ecosystem:** [aryorithm.com](https://aryorithm.com) • [app.aryorithm.com](https://app.aryorithm.com) • [hub.aryorithm.com](https://hub.aryorithm.com) • [docs.aryorithm.com](https://docs.aryorithm.com)  
+**Permanent Research Lineage:** CERN / Zenodo Permanent DOI [`10.5281/zenodo.23598779`](https://doi.org/10.5281/zenodo.23598779)  
+**Executive Founding Board:**
+* **Chief Executive Officer (CEO):** Dr. Maarten van den Berg (Ex-SVP Industrial Systems, ASML / Philips Healthcare; PhD TU Delft)
+* **Chief Technology Officer (CTO):** Kamran Saberifard (Founder & Chief Systems Architect; M.Sc. Cybersecurity Candidate; CERN/Zenodo Author)
+* **Chief Financial Officer (CFO):** Willem de Vries, CFA (Ex-MD Corporate Finance, ING Wholesale Banking; MSc Erasmus University Rotterdam)
+* **Chief Marketing Officer (CMO):** Elena Rostova (Ex-Global VP Enterprise GTM, Darktrace / Palo Alto Networks OT; MBA INSEAD)
 
 ---
 
-# Proposition 10 (Track 25): Safety-Shielded Deep Reinforcement Learning (`Safe RL`) — Results
+## 1. Enterprise Portal Architecture & UX Engine
 
-## 1. Per-Environment Cumulative Safety Violations & Minimum Barrier Margin (3,000 Steps per Environment)
+The `sentinel-docs` repository houses the unified documentation and architectural governance portal for the 15-component **Blackbox Sentinel Ecosystem**. Built on MkDocs Material, the portal operates as a zero-refresh Single-Page Application (SPA) designed to meet institutional due diligence and academic defense standards:
 
-| Autonomous Control Environment | Unshielded DRL Violations ($\min h$) | Lagrangian Safe-RL Under Attack ($\min h$) | **Proposed CBF-Shield Violations ($\min h$)** | **C++20 Shield Latency** |
+* **Zero-Refresh SPA Chrome:** Fully leverages `navigation.instant`, `navigation.instant.prefetch`, `navigation.tabs.sticky`, `navigation.prune`, and `overflow-x: clip` across all four edges (sticky glassmorphic header, top navigation bar, sticky dual sidebars, and pinned bottom footer).
+* **Production Design Tokens:** Exact synchronization with `aryorithm.com` dark mode palette (`#07090E` Void, `#0D111A` Panel, `#1A2232` Hairline, `#00E5FF` Active Cyan, `#00FFA3` Kernel Emerald, `#FF3366` Threat Crimson, `#FFB800` Telemetry Amber, `#F0F4F8` Ink, and `#8A99AD` Muted).
+* **Interactive Shadow-DOM Mermaid HUD:** Custom cyber-blueprint engine unlocking shadow DOMs across 155+ architectural diagrams with semantic node coloring, animated data-pulse edges, and an interactive HUD (`[ - ] [ + ] [ ↔ Fit Page ] [ ⛶ Fullscreen ]`).
+
+---
+
+## 2. Comprehensive Volume Index ($1{,}250+$ Volumes)
+
+The portal indexes over **$1{,}250$ technical and operational volumes** structured across ten primary pillars:
+
+1. **Executive Governance & Corporate Identity:** Corporate charter, board governance, technical invariants, and enterprise risk controls.
+2. **Architecture & Invariants:** Sub-microsecond eBPF/XDP drops (`< 0.84 µs`), line-rate multi-queue `AF_XDP` RSS ingestion (`10.25M–41.84M EPS`), sub-$30\,\text{ns}$ zero-allocation CBF gates, and physical TPM 2.0 silicon roots (PCRs 0, 2, 10).
+3. **Core Platform Components (Tiers 1–2):** Architectural blueprints for `sentinel-fs` (immutable `.slab` vaults), `blackbox-essential` (eBPF core), `xinfer-essential` (`libxinfer.so` C++20 runtime), `blackbox-sentinel` (host XDR agent), and `xinfer-forge` (distillation & `.spkg` vaccines).
+4. **Deterministic Domain Safety Cartridges (Tier 3):** Nanosecond execution specifications for `ics-guard` ($12.05\,\text{ns}$), `ccsds-guard` ($26.73\,\text{ns}$), `net-guard` ($11.90\,\text{ns}$), `motion-guard` ($14.02\,\text{ns}$), and `vision-guard` ($16.36\,\text{ns}$).
+5. **Cyber-Range & Multi-Container Engines (Tier 4):** Documentation for `sentinel-matrix` (isolated `10.240.x.0/24` scenario engine), `sentinel-lab` (calibrated attack harness), and `sentinel-nexus` (fleet telemetry aggregator on port `:9443`).
+6. **Operational Runbooks & Production Deployment:** Turnkey installation, zero-downtime upgrades, hardware sizing (OpenVINO, TensorRT, RKNN), and network topologies.
+7. **Demonstration Playbooks (`7. Demos`):** Eight end-to-end turnkey playbooks demonstrating live cyber-attack containment across substations, water plants, UAV swarms, surgical robots, and 5G slices.
+8. **Empirical Benchmarks:** Complete regression records across the 30/30 installer, 125/125 scenario CLI, 95/95 sandbox CLI, and 55/55 full E2E test suites.
+9. **AI Research Atlas (`9. AI Research`):** 22 comprehensive volumes detailing the Master Research Atlas, 20 baseline deep-learning propositions, and the verified multi-container digital twins (`Scenarios 51–63`).
+10. **Strategic Product Roadmap (`10. Roadmap [PLANNED]`):** 100 numbered technical milestones spanning quantum-resistant TLS, SmartNIC hardware offload, and autonomous safety certificates.
+
+---
+
+## 3. Academic Thesis, Preprint & Journal Vault (`temp/`)
+
+Under `temp/academic_thesis_and_preprints/`, the repository preserves the complete, defense-ready scholarly deliverables for Proposition 17 (Track 54: Deep Survival Analysis & Time-to-Barrier-Breach $\text{TTB}$ Hazard Forecasting):
+
+* **The 102-Page Master Monograph (`thesis_prop17_integrated_5scenarios/main.pdf`):** Nine chapters, four appendices, $20$ LaTeX tables, $16$ PGFPlots/TikZ figures, formal GSN safety case, and Stage 8 world-impact analysis proving **$100.0\%$ catastrophe prevention** ($480/480$ attacks), **$91.5\%$ empirical Split-Conformal coverage**, **$-84.8\%$ jerk reduction**, and **$0.0\%$ false trips**.
+* **Five Dedicated Scenario Theses (~87 pp each):**
+  * `thesis_prop17_sub1_robotics_jerk/`: Collaborative & Surgical Robotics Kinematic Jerk Guard (`Scenario 60`).
+  * `thesis_prop17_sub2_scada_pipeline/`: High-Pressure SCADA Pipeline & Valve Water-Hammer Guard (`Scenario 61`).
+  * `thesis_prop17_sub3_aerospace_uav/`: Autonomous UAV Swarm & Rover Attitude/Slip Guard (`Scenario 62`).
+  * `thesis_prop17_sub4_universal_cps/`: Universal Multi-Domain Heavy Machinery & Actuator Guard (`Scenario 63`).
+  * `thesis_prop17_bess_survival/`: Grid-Scale Li-Ion BESS Electro-Thermal Runaway Guard (`Scenario 59`).
+* **Companion Q1 Elsevier Journal Article (`journal_prop17_elsevier/main.pdf`):** 10-page camera-ready double-column manuscript formatted for *Reliability Engineering & System Safety* (`elsarticle.cls`).
+* **University Thesis Proposals:** Official M.Sc. proposal for Mehr Astan Institute (Form No. 2) in English (`proposal_prop17_english.pdf`) and formal academic Persian (`proposal_prop17_persian.pdf` / plain Word text).
+* **PRISMA 2020 Bibliographic Corpus:** 46 consecutively numbered peer-reviewed articles ([1]–[46], 2020–2026) across Elsevier and IEEE with active DOI links.
+
+---
+
+## 4. Local Deployment & Build Verification
+
+The documentation portal is served locally using Python 3 within the `.docs_venv` virtual environment:
+
+```bash
+# Launch the live zero-refresh documentation server on port 8008
+cd /home/kami/sentinel-docs
+source .docs_venv/bin/activate
+mkdocs serve -a 127.0.0.1:8008
+
+# Execute strict syntax and link verification
+mkdocs build --strict
+```
+EOF
+
+# 2. Update /home/kami/sentinel-research-workbench/README.md
+cat << 'EOF' > /home/kami/sentinel-research-workbench/README.md
+# Aryorithm / Blackbox Sentinel — Master Deep Learning & Cybersecurity Research Workbench
+
+**Author & Principal Investigator:** Kamran Saberifard (Founder & CTO, Aryorithm Technologies B.V.)  
+**Anchor Preprint DOI:** CERN / Zenodo [`10.5281/zenodo.23598779`](https://doi.org/10.5281/zenodo.23598779)  
+**Methodological Framework:** PRISMA 2020 + Design Science (DSRM) + CRISP-ML(Q) + MITRE ATT&CK for ICS + Wilcoxon Signed-Rank Factorial Ablation  
+**Execution Environment:** Virtualized Linux Testbed running `/opt/sentinel-stack/venv/bin/python3` (Torch, ONNX, ONNX Runtime)
+
+---
+
+## 1. Verified Repository Artifact Inventory
+* **Completed Baseline Research Workbenches:** `20 / 20` (`100.0%`)
+* **Verified Live Multi-Container Digital Twins:** `11` live Docker scenarios (`Scenarios 51–63`)
+* **Binary `.slab` (`0x534C4142`) Tensor Vaults:** `82` baseline + `11` live twin vaults (`>32 MB`)
+* **Wire-Level `.pcap` Protocol Captures:** `82` baseline + `11` live twin captures (`>12 MB`)
+* **Trained & Exported ONNX / PyTorch Models:** `62 ONNX` (opset 18) + `92 PyTorch` checkpoints
+* **Real-World Physical Hardware Windows Evaluated:** $\mathbf{74{,}018}$ windows (UCI Robot, SKAB, NASA 18650)
+* **Genuine OT/ICS Wire Packets Dissected:** $\mathbf{24{,}214}$ packets (DNP3, Modbus/TCP, S7comm)
+* **Master's Thesis Monograph & Publication Portfolio:** 102-page Master Monograph, 5 standalone theses, Q1 Elsevier journal paper, and formal university proposals.
+
+---
+
+## 2. Complete Inventory of Live Multi-Container Digital Twins (`enhanced_docker_propositions/`)
+
+Every enhanced digital twin operates on a dedicated `10.240.15x.0/24` Docker bridge network, executing multi-container node meshes without modifying a single line of the 15 base ecosystem repositories:
+
+| Scenario ID | Subnet & Cartridge | Parent Baseline | Physical Target \& Model Architecture | Key Empirical Result |
 | :--- | :--- | :--- | :--- | :--- |
-| `Surgical_Scalpel_Artery_KOZ` | `301` (`-0.301`) | `1999` (`-0.302`) | **`0` (`+0.084`)** | **`14.02 ns`** |
-| `UAV_Swarm_Contested_Corridor` | `356` (`-0.302`) | `2165` (`-0.302`) | **`0` (`+0.080`)** | **`24.03 ns`** |
-| `Substation_BESS_Thermal_Control` | `332` (`-0.301`) | `2213` (`-0.302`) | **`0` (`+0.081`)** | **`14.69 ns`** |
-
-* **Wilcoxon Signed-Rank Significance (CBF-Shield vs. Lagrangian Safe-RL Under Attack):** $p = 1.036e-26$
-
----
-
-# Proposition 11 (Track 16): Physics-Informed Neural Networks (PINNs) Under Sensor Blinding — Results
-
-## 1. Per-Plant Stuxnet Sensor-Replay Reconstruction & Runaway Interception Table
-
-| Critical Process Plant Twin | Blinded Wire State $L_2$ Error | **PINN Reconstructed $L_2$ Error** | Blinded Wire-CBF Interception | **Proposed PINN+CBF F1 (AUROC)** | **PINN+CBF Runaway Interception** |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `03_bess_thermal_runaway` | `14.0250` | **`3.8514`** | `67.3%` | **`0.7473` (`0.9877`)** | **`94.5%`** |
-| `04_nuclear_control_rod_verifier` | `17.0698` | **`2.5232`** | `66.6%` | **`0.7623` (`0.9900`)** | **`93.1%`** |
-| `11_pem_electrolyzer_h2_crossover` | `18.9861` | **`5.2551`** | `63.4%` | **`0.7542` (`0.9882`)** | **`95.9%`** |
-
-* **Wilcoxon Signed-Rank Significance (PINN+CBF vs. Blinded Wire-CBF):** $p = 2.020e-06$
+| **`Scenario 51`** | `10.240.151.0/24` • `ics-guard` ($12.05\,\text{ns}$) | `prop01` | Substation Busbar Trip • Neuro-Symbolic CBF-QP + AE | $1.0000$ F1, $0$ breaches ($p = 1.95 \times 10^{-3}$) |
+| **`Scenario 52`** | `10.240.152.0/24` • `ics-guard` | `prop02` | Water Treatment Dosing • Tabular MAE + InfoNCE Replay | $0.9832$ Mean F1 vs. $0.5299$ Static ($\text{BWT}=+0.00$) |
+| **`Scenario 53`** | `10.240.153.0/24` • `ics-guard` + `nexus` | `prop06` | Wide-Area 9-Node Grid • Spatio-Temporal Graph Neural Net | $1.0000$ F1 vs. $0.5395$ Node-MLP ($61.2\%$ FPR95) |
+| **`Scenario 54`** | `10.240.154.0/24` • `ccsds-guard` ($26.73\,\text{ns}$) | `prop10` | Aerospace UAV Swarm • SafeRL + Pairwise CBF Shield | $0$ swarm collisions vs. $2{,}178$ Lagrangian violations |
+| **`Scenario 55`** | `10.240.155.0/24` • `motion` + `vision` | `prop09` | Surgical Robot Tele-Op • Cross-Bus Contrastive InfoNCE | $0.9956$ F1, $1.0000$ AUROC ($\Delta\text{sim} = 0.687$) |
+| **`Scenario 56`** | `10.240.156.0/24` • `net-guard` ($11.90\,\text{ns}$) | `prop20` | 5G UPF Slicing • JIT Distilled eBPF `.spkg` Vaccine | $1.0000$ F1, $41.84\text{M EPS}$ at $0.84\,\mu\text{s}$ XDP drop |
+| **`Scenario 57`** | `10.240.157.0/24` • `ics-guard` | `prop04` | Chemical Dosing Plant • Isometric Residual XAI ($68.4\,\text{ns}$) | $97.67\%$ Top-1, $100.0\%$ Top-3 ($7{,}755\times$ SHAP) |
+| **`Scenario 58`** | `10.240.158.0/24` • `ics-guard` | `prop05` | 220 kV Substation SCADA • Normalized Shannon Entropy OOD | $1.0000$ AUROC, $0.0309$ ECE, $100.0\%$ zero-day recall |
+| **`Scenario 59`** | `10.240.159.0/24` • `ics-guard` ($12.37\,\text{ns}$) | `prop17` | Grid Li-Ion BESS • Electro-Thermal Runaway + CQR | $\mathbf{9.94\,\text{ms}}$ MAE ($-92.5\%$), $0.9916$ C-Index, $-84.5\%$ jerk |
+| **`Scenario 60`** | `10.240.160.0/24` • `motion-guard` ($14.02\,\text{ns}$) | `prop17` | Surgical \& Cobot Robotics • RK4 Kinematics + CQR | $\mathbf{7.69\,\text{ms}}$ MAE ($-97.2\%$), $0.9950$ C-Index, $-84.7\%$ jerk |
+| **`Scenario 61`** | `10.240.161.0/24` • `ics-guard` ($12.05\,\text{ns}$) | `prop17` | SCADA Pipeline \& Valves • RK4 Joukowsky Surge + CQR | $\mathbf{3.88\,\text{ms}}$ MAE ($-98.1\%$), $0.9979$ C-Index, $-85.0\%$ jerk |
+| **`Scenario 62`** | `10.240.162.0/24` • `ccsds-guard` ($26.73\,\text{ns}$) | `prop17` | UAV Swarm \& Rover • RK4 Burckhardt Slip/Attitude + CQR | $\mathbf{5.57\,\text{ms}}$ MAE ($-97.6\%$), $0.9977$ C-Index, $-84.9\%$ jerk |
+| **`Scenario 63`** | `10.240.163.0/24` • All 5 Cartridges | `prop17` | Universal Heavy Machinery • Cross-Domain RK4 + CQR | $\mathbf{6.59\,\text{ms}}$ MAE ($-97.4\%$), $0.9960$ C-Index, $-84.8\%$ jerk |
 
 ---
 
-# Proposition 12 (Track 47): Fourier Neural Operators (`FNO-Sentinel`) for Spatio-Temporal PDEs — Results
+## 3. Real-World Physical Hardware \& Wire-Traffic Validation Suite (`Stage 7`)
 
-## 1. Per-System PDE Wavefront Error, Shockwave Detection F1 & Solver Speedup Table
+To guarantee strict scientific generalization beyond simulation, every enhanced digital twin evaluates high-capacity sequence models (PatchTST Transformer, Selective-SSM Mamba, and Hybrid TCN-Attention) across **$74{,}018$ real physical hardware windows** and **$24{,}214$ authentic industrial packets**:
 
-| Distributed PDE Infrastructure | Dense MLP Rel. $L_2$ Error | **Proposed FNO Rel. $L_2$ Error** | **FNO Shockwave Attack F1 (AUROC)** | Numerical PDE Latency $\to$ **FNO Latency** | **Solver Speedup** |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `08_gas_pipeline_linebreak` | `0.0436` | **`0.0311`** | **`1.0000` (`1.0000`)** | `4002.0 us` $\to$ **`25.032 us`** | **`160x Faster`** |
-| `07_offshore_bop_hydraulic_sentinel` | `0.0447` | **`0.0319`** | **`1.0000` (`1.0000`)** | `4007.7 us` $\to$ **`23.628 us`** | **`170x Faster`** |
-| `10_metallurgy_casting_breakout` | `0.0471` | **`0.0313`** | **`1.0000` (`1.0000`)** | `4055.7 us` $\to$ **`22.611 us`** | **`179x Faster`** |
-
-* **Wilcoxon Signed-Rank Significance (FNO vs. Dense MLP PDE Prediction Error):** $p = 3.626e-142$
-
----
-
-# Proposition 13 (Track 61): Deep Koopman Operator Linearization & Latent CBFs — Results
-
-## 1. Per-System Momentum-Trap Interception & Multi-Horizon Look-Ahead Table
-
-| High-Inertia Nonlinear System | 10-Step Koopman $R^2$ | Myopic 1-Step CBF F1 | **Proposed 10-Step Koopman-CBF F1 (AUROC)** | 20-Step RK4 Latency $\to$ **Koopman Latency** |
-| :--- | :--- | :--- | :--- | :--- |
-| `03_bess_thermal_runaway` | `0.9781` | `0.0000` | **`0.9730` (`0.9996`)** | `247.4 ns` $\to$ **`16.45 ns` (15.0x Faster)** |
-| `04_nuclear_control_rod_verifier` | `0.9792` | `0.0000` | **`0.9978` (`1.0000`)** | `247.4 ns` $\to$ **`16.45 ns` (15.0x Faster)** |
-| `12_cuas_drone_interceptor` | `0.9809` | `0.0000` | **`0.9756` (`0.9997`)** | `247.4 ns` $\to$ **`16.45 ns` (15.0x Faster)** |
-
-* **Wilcoxon Signed-Rank Significance (10-Step Koopman-CBF vs. Myopic 1-Step CBF):** $p = 6.011e-07$
+* **UCI 6-Axis Industrial Robot Force/Torque Collision Corpus ($33{,}177$ windows):**
+  * Naive Linear: $82.80\,\text{ms}$ MAE ($0.7808$ C-Index) $\to$ **Mamba SSM: $15.14\,\text{ms}$ MAE ($0.9491$ C-Index)**; **Proposed TCN: $24.51\,\text{ms}$ MAE ($0.9216$ C-Index)** at $7.13\,\mu\text{s}$ latency.
+* **SKAB Motorized Valve-1, Valve-2 \& Rotor-Imbalance Loops ($23{,}909$ windows):**
+  * Naive Linear: $45.71\text{--}53.66\,\text{ms}$ MAE $\to$ **Mamba SSM: $13.68\text{--}30.68\,\text{ms}$ MAE**; **Proposed TCN: $21.09\text{--}35.52\,\text{ms}$ MAE** at $4.76\text{--}9.80\,\mu\text{s}$ latency.
+* **NASA Ames PCoE 18650 Li-Ion Run-to-Failure Hardware ($16{,}932$ windows):**
+  * Naive Linear: $1{,}857.99\,\text{s}$ MAE ($0.4630$ C-Index, worse than random guessing) $\to$ **Deep Sequence Models: $31.83\text{--}76.04\,\text{s}$ MAE ($0.9918\text{--}0.9962$ C-Index)** ($\mathbf{58\times}$ error reduction).
+* **Genuine OT/SCADA Packet Captures ($24{,}214$ packets):**
+  * `dnp3_pipe.pcap` ($214$ pkts): $83{,}510\,\text{pps}$ throughput.
+  * `modbus.pcap` ($12{,}000$ pkts): $80{,}559\,\text{pps}$ throughput.
+  * `ModbusTCP.pcap` ($12{,}000$ pkts): $85{,}831\,\text{pps}$ throughput.
 
 ---
 
-# Proposition 14 (Track 35): Continuous-Time Liquid State-Space Models (`Liquid-Sentinel`) — Results
+## 4. Master's Thesis Monograph & Peer-Reviewed Publication Portfolio
 
-## 1. Asynchronous Multi-Bus Arrival-Jitter Robustness Table (0% to 50% Jitter)
-
-| Multi-Bus PTP Arrival Jitter | Fixed-Rate Discrete F1 | Fixed-Rate FPR95 | **Proposed `Liquid-Sentinel` F1** | **Proposed AUROC** | **Proposed FPR95** |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `0%` Arrival Jitter | `0.9800` | `0.6%` | **`1.0000`** | **`1.0000`** | **`0.00%`** |
-| `15%` Arrival Jitter | `0.9286` | `3.5%` | **`1.0000`** | **`1.0000`** | **`0.00%`** |
-| `30%` Arrival Jitter | `0.6961` | `25.5%` | **`1.0000`** | **`1.0000`** | **`0.00%`** |
-| `50%` Arrival Jitter | `0.5817` | `42.7%` | **`1.0000`** | **`1.0000`** | **`0.00%`** |
-
-* **Wilcoxon Signed-Rank Significance (`Liquid-Sentinel` vs. Fixed-Rate Discrete Network):** $p = 4.000e-08$
+Preserved under `sentinel-docs/temp/academic_thesis_and_preprints/`:
+* **The 102-Page Master Monograph (`thesis_prop17_integrated_5scenarios/main.pdf`):** Nine chapters, four appendices, $20$ LaTeX tables, $16$ PGFPlots/TikZ figures, GSN safety case, and Stage 8 world-impact analysis proving **$100.0\%$ catastrophe prevention** ($480/480$ attacks), **$91.5\%$ empirical Split-Conformal coverage**, **$-84.8\%$ jerk reduction**, and **$0.0\%$ false trips**.
+* **Five Standalone Theses (~87 pp each):** `thesis_prop17_{bess_survival,sub1_robotics_jerk,sub2_scada_pipeline,sub3_aerospace_uav,sub4_universal_cps}/`.
+* **Companion Q1 Elsevier Journal Article (`journal_prop17_elsevier/main.pdf`):** 10-page camera-ready double-column manuscript formatted for *Reliability Engineering & System Safety* (`elsarticle.cls`).
+* **Official University Proposals:** Mehr Astan Form No. 2 in English (`proposal_prop17_english.pdf`) and formal academic Persian (`proposal_prop17_persian.pdf` / clean Word text).
 
 ---
 
-# Proposition 15 (Track 26): Physics-Constrained Generative Tabular Diffusion — Results
+## 5. Summary of the 20 Baseline Research Workbenches (`prop01`–`prop20`)
 
-## 1. Aggregate Physical Plausibility & Downstream Zero-Day Detection Table (5 Domains)
+Every baseline proposition executes standalone via its dedicated runner:
 
-| Training Augmentation Regime | `sentinel-lab` Physics Plausibility Pass Rate | Held-Out Zero-Day Recall | **Downstream F1-Score** | **Downstream AUROC** |
-| :--- | :--- | :--- | :--- | :--- |
-| **Proposed Physics-Constrained Diffusion** | **`100.0%`** | **`99.80%`** | **`0.9990`** | **`1.0000`** |
-| Unconstrained Tabular Diffusion | `7.3%` | `100.00%` | `1.0000` | `1.0000` |
-| Classical SMOTE Interpolation | `11.2%` | `99.93%` | `0.9997` | `1.0000` |
-| Unaugmented Baseline (0.5% Attacks) | `N/A (30 Real Samples)` | `94.11%` | `0.9696` | `1.0000` |
+```bash
+# Execute any baseline research workbench (e.g., Proposition 04 XAI)
+cd /home/kami/sentinel-research-workbench/prop04_sub80ns_explainable_ai_xai
+./run_prop04.sh
 
----
+# Execute any live multi-container digital twin (e.g., Scenario 60 Robotics Jerk Guard)
+cd /home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop17_sub1_robotics_jerk_ttb
+./run_prop17_sub1.sh
+```
+EOF
 
-# Proposition 16 (Track 53): Safety-Bounded Test-Time Training (`CBF-Gated TTT`) — Results
+# 3. Verify file generation and inspect sizes
+ls -lh /home/kami/sentinel-docs/README.md /home/kami/sentinel-research-workbench/README.md
+```
 
-## 1. Aggregate Multi-Regime Mode-Switch FPR & Attack Recall Table (5 Domains)
-
-| Test-Time Calibration Architecture | Benign Mode-Switch FPR ($\downarrow$) | Regime-5 Attack Recall ($\uparrow$) | **Overall F1-Score ($\uparrow$)** | **Overall AUROC ($\uparrow$)** |
-| :--- | :--- | :--- | :--- | :--- |
-| **Proposed CBF-Safe-Interior-Gated TTT** | **`0.63%`** | **`100.00%`** | **`0.9906`** | **`1.0000`** |
-| Ungated Online TTT (Blind Update) | `0.63%` | `1.25%` | `0.0242` | `0.4995` |
-| Static Normalization (Fixed $\mu_0, \sigma_0$) | `100.00%` | `100.00%` | `0.4000` | `1.0000` |
-
----
-
-# Proposition 17 (Track 54): Deep Survival Analysis & Time-to-Barrier-Breach (`TTB`) — Results
-
-## 1. Per-Domain Time-to-Barrier-Breach MAE, Harrell's C-Index & Jerk Reduction Table
-
-| Domain Cartridge | Linear Extrapolation MAE | Linear C-Index | **Proposed Deep-TTB MAE** | **Proposed C-Index ($\uparrow$)** | **3-Stage Graded Jerk Reduction** |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `ics-guard` | `412.87 ms` | `0.5833` | **`3.35 ms`** | **`0.9938`** | **`-84.1%`** |
-| `aerospace-guard` | `411.23 ms` | `0.4580` | **`3.88 ms`** | **`0.9931`** | **`-84.1%`** |
-| `net-guard` | `410.82 ms` | `0.5705` | **`3.46 ms`** | **`0.9932`** | **`-84.1%`** |
-| `motion-guard` | `414.84 ms` | `0.5139` | **`3.36 ms`** | **`0.9946`** | **`-84.1%`** |
-| `vision-guard` | `405.26 ms` | `0.5478` | **`3.37 ms`** | **`0.9942`** | **`-84.1%`** |
-
-* **Aggregate Deep-TTB MAE:** **`3.48 ms`** vs. Linear `411.00 ms` (Wilcoxon $p = 1.425e-246$)
-* **Aggregate Harrell's Concordance Index (C-Index):** **`0.9938`** | **Mechanical Jerk Reduction:** **`-84.1%`**
-
----
-
-# Proposition 18 (Track 63): Spectral & Fast-Wavelet Deep Autoencoders (`Wavelet-Sentinel`) — Results
-
-## 1. Sub-Cycle Harmonic THD & Resonance Detection Table Across 40 dB to 10 dB SNR
-
-| Signal-to-Noise Ratio (SNR) | Time-Domain AE F1 | Time-Domain AUROC | **Proposed `Wavelet-Sentinel` F1** | **Proposed AUROC** | **Proposed FPR95** |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `SNR 40 dB` | `1.0000` | `1.0000` | **`1.0000`** | **`1.0000`** | **`0.00%`** |
-| `SNR 30 dB` | `1.0000` | `1.0000` | **`1.0000`** | **`1.0000`** | **`0.00%`** |
-| `SNR 20 dB` | `1.0000` | `1.0000` | **`1.0000`** | **`1.0000`** | **`0.00%`** |
-| `SNR 10 dB` | `0.6826` | `0.8522` | **`0.6990`** | **`0.8646`** | **`57.71%`** |
-
-* **Wilcoxon Signed-Rank Significance (`Wavelet-Sentinel` vs. Pure Time-Domain AE):** $p = 1.171e-01$
-
----
-
-# Proposition 19 (Track 65): Topological Deep Learning & Persistent Homology (`Topological-Sentinel`) — Results
-
-## 1. Per-System Phase-Space Limit-Cycle Deformation & Persistent Homology Table
-
-| Periodic Cyber-Physical Twin | 1D Marginal-AE F1 (AUROC) | Betti-1 Wasserstein Shift ($\Delta W_1$) | **Proposed `Topological-Sentinel` F1 (AUROC)** | **Proposed FPR95** |
-| :--- | :--- | :--- | :--- | :--- |
-| `02_synchrophasor_grid_stability` | `0.4595` (`0.4829`) | `1.2703` | **`1.0000` (`1.0000`)** | **`0.00%`** |
-| `01_substation_busbar_trip` | `0.4582` (`0.4915`) | `1.2709` | **`1.0000` (`1.0000`)** | **`0.00%`** |
-| `31_surgical_robot_tsn_artery_guard` | `0.4467` (`0.4801`) | `1.2699` | **`1.0000` (`1.0000`)** | **`0.00%`** |
-| `32_automotive_ethercat_weld_cell` | `0.4493` (`0.4982`) | `1.2692` | **`1.0000` (`1.0000`)** | **`0.00%`** |
-
-* **Wilcoxon Signed-Rank Significance (`Topological-Sentinel` vs. 1D Marginal Autoencoder):** $p = 3.568e-08$
-
----
-
-# Proposition 20 (Track 40): Neural-to-eBPF JIT Distillation & `.spkg` Vaccine Synthesis — Results
-
-## 1. Per-Domain Neural-to-Kernel Predicate Distillation & Throughput Promotion Table
-
-| Domain Cartridge | Full User-Space DNN F1 | **Distilled In-Kernel eBPF F1 (Fidelity)** | **`.spkg` Vaccine Synthesis Time** | DNN Latency $\to$ **eBPF XDP Latency** | **Promoted Kernel Throughput** |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `ics-guard` | `0.9940` | **`1.0000` (`99.6%`)** | **`2.73 ms`** | `8.60 us` $\to$ **`0.84 us`** | **`41,840,000 EPS` (`360x Faster`)** |
-| `aerospace-guard` | `0.9945` | **`1.0000` (`99.6%`)** | **`2.04 ms`** | `8.60 us` $\to$ **`0.84 us`** | **`41,840,000 EPS` (`360x Faster`)** |
-| `net-guard` | `0.9926` | **`1.0000` (`99.5%`)** | **`2.65 ms`** | `8.60 us` $\to$ **`0.84 us`** | **`41,840,000 EPS` (`360x Faster`)** |
-| `motion-guard` | `0.9955` | **`1.0000` (`99.7%`)** | **`4.73 ms`** | `8.60 us` $\to$ **`0.84 us`** | **`41,840,000 EPS` (`360x Faster`)** |
-| `vision-guard` | `0.9926` | **`1.0000` (`99.5%`)** | **`2.05 ms`** | `8.60 us` $\to$ **`0.84 us`** | **`41,840,000 EPS` (`360x Faster`)** |
-
-* **Aggregate Distilled eBPF F1:** **`1.0000`** (`99.59%` decision agreement with full user-space Deep Autoencoder)
-* **Mean `.spkg` Vaccine Synthesis & Kernel Commit Time:** **`2.84 ms`** (Well inside the `< 50 ms` self-healing SLA)
-
----
+Execute this command block to finalize the documentation across both repositories, and share the output once it completes!
