@@ -2,26 +2,26 @@
 
 **Principal Investigator & Author:** Kamran Saberifard (Founder & Chief Technology Officer, Aryorithm Technologies B.V.)  
 **Corporate Affiliation:** Aryorithm Technologies B.V. (Science Park 402, 1098 XH Amsterdam, The Netherlands)  
-**Academic Lineage:** CERN / Zenodo Permanent DOI `10.5281/zenodo.23598779` • M.Sc. Cybersecurity Thesis Monograph (102 Pages, December 2026)  
+**Academic Lineage:** CERN / Zenodo Permanent DOI `10.5281/zenodo.23598779` • Tri-Pillar Master's Thesis & Q1 Journal Portfolio (December 2026)  
 **Methodological Standard:** PRISMA 2020 + Design Science Research Methodology (DSRM) + CRISP-ML(Q) + MITRE ATT&CK for ICS + Paired Wilcoxon Signed-Rank Testing  
 **Runtime Environment:** Python 3.14 (`/opt/sentinel-stack/venv/bin/python3`) • C++20 (`libxinfer.so`) • Docker Mesh (`10.240.x.0/24`)
 
 ---
 
 ## 1. Executive Summary & Repository Scale
-The `sentinel-research-workbench` serves as the standalone empirical and theoretical engine for the Blackbox Sentinel Ecosystem. It unifies 20 baseline deep learning propositions with 11 live multi-container Docker digital twins, evaluating safety-critical representation learning, survival analysis, out-of-distribution triage, and neural-to-eBPF distillation under hard real-time physical constraints.
+The `sentinel-research-workbench` serves as the standalone empirical and theoretical engine for the Blackbox Sentinel Ecosystem. It unifies 20 baseline deep learning propositions with 13 live multi-container Docker digital twins (`Scenarios 51–63`), evaluating safety-critical representation learning, survival analysis, out-of-distribution triage, and neural-to-eBPF distillation under hard real-time physical constraints.
 
 ### Master Empirical Scale
 * **Completed Baseline Research Workbenches:** `20 / 20` (`100.0%`)
-* **Live Multi-Container Docker Digital Twins:** `11` verified scenarios (`Scenarios 51–63`)
+* **Live Multi-Container Docker Digital Twins:** `13` verified scenarios (`Scenarios 51–63`, including full **Stages 0–8** for `prop04` and `prop05`)
 * **Total Evaluated Simulation Frames:** `120,000` frames across `30` distinct physical and adversarial fault regimes
 * **Real-World Physical Hardware Windows:** `74,018` windows across UCI 6-Axis Robotics, SKAB Industrial Valves/Rotors, and NASA 18650 Li-ion cells
 * **Genuine OT/ICS Wire Dissection:** `24,214` packets across DNP3 and Modbus/TCP captures ($15,545\text{--}85,831\,\text{pps}$)
-* **Binary `.slab` (`0x534C4142`) Tensor Vaults:** `82` baseline + `11` digital-twin vaults ($>25\,\text{MB}$)
-* **Link-Layer `.pcap` Forensic Captures:** `82` baseline + `11` digital-twin captures
+* **Binary `.slab` (`0x534C4142`) Tensor Vaults:** `82` baseline + `13` digital-twin vaults ($>25\,\text{MB}$)
+* **Link-Layer `.pcap` Forensic Captures:** `82` baseline + `13` digital-twin captures (`+896` `pcapng` `TRITON` packets)
 * **Exported ONNX Models (`opset 18`):** `62` production `.onnx` graphs + `100+` PyTorch checkpoints
-* **Master's Thesis Monograph:** 102 pages (`thesis_prop17_integrated_5scenarios/main.pdf`), 20 LaTeX tables, 16 TikZ figures
-* **Companion Q1 Journal Manuscript:** 10 pages, camera-ready double-column format for *Reliability Engineering & System Safety* (`elsarticle.cls`)
+* **Tri-Pillar Master's Thesis Monographs:** Prop #17 (`102 pp`) + Prop #05 (`91 pp`) + Prop #04 (`90+ pp`)
+* **Companion Q1 & MDPI Manuscripts:** Elsevier *RESS* (`10 pp`), Elsevier *Computers & Security*, Elsevier *EAAI*, and MDPI *Sensors* (`prop05` & `prop04`)
 
 ---
 
@@ -63,7 +63,7 @@ Each baseline proposition operates as a self-bootstrapping, standalone Python re
 
 ---
 
-## 4. The 11 Live Docker Digital Twins (`enhanced_docker_propositions/`)
+## 4. The 13 Live Docker Digital Twins (`enhanced_docker_propositions/`)
 Preserving complete immutability of the 15 base ecosystem repositories, all live digital twins clone a production scenario into an isolated Docker bridge network (`10.240.x.0/24`), execute an 8-stage verification pipeline, and interact directly with compiled Tier-3 cartridges:
 
 ```
@@ -74,8 +74,8 @@ enhanced_docker_propositions/
 ├── prop10_saferl_uav_swarm_shield/      # Scenario 54 (10.240.154.0/24, ccsds-guard 26.73 ns)
 ├── prop09_crossbus_surgical_vision/     # Scenario 55 (10.240.155.0/24, motion-guard + vision-guard)
 ├── prop20_ebpf_vaccine_5g_slicing/      # Scenario 56 (10.240.156.0/24, net-guard 11.90 ns)
-├── prop04_xai_570_sensor_water/         # Scenario 57 (10.240.157.0/24, ics-guard, 68.4 ns XAI)
-├── prop05_shannon_ood_honeynet_scada/   # Scenario 58 (10.240.158.0/24, ics-guard, HoneyNet triage)
+├── prop04_xai_570_sensor_water/         # Scenario 57 (10.240.157.0/24, Stages 0–8: 570-Ch 54.48 µs ONNX, 97.33% Surgical Quarantine)
+├── prop05_shannon_ood_honeynet_scada/   # Scenario 58 (10.240.158.0/24, Stages 0–8: 8.79 µs ONNX, 99.97% HoneyNet, 100% TRITON)
 ├── prop17_survival_tbreach_bess/        # Scenario 59 (10.240.159.0/24, ics-guard 12.37 ns, BESS)
 ├── prop17_sub1_robotics_jerk_ttb/       # Scenario 60 (10.240.160.0/24, motion-guard 14.02 ns, Cobot)
 ├── prop17_sub2_scada_valve_waterhammer/ # Scenario 61 (10.240.161.0/24, ics-guard 12.05 ns, Pipeline)
