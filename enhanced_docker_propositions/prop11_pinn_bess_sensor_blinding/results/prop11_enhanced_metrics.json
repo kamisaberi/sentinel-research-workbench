@@ -1,0 +1,13 @@
+{
+  "scenario": "64_dl_pinn_bess_blinding",
+  "subnet": "10.240.164.0/24",
+  "cartridge": "ics-guard (12.05 ns)",
+  "wire_only_blinded_f1": 0.0,
+  "pinn_f1": 0.0,
+  "pinn_auroc": 1.0,
+  "temp_reconstruction_mae_c": 35.564361572265625,
+  "runaway_interception_pct": 0.0,
+  "wilcoxon_p_value": 1.0,
+  "onnx_mean_us": 3.442221,
+  "onnx_p99_us": 4.560389999999999
+}
