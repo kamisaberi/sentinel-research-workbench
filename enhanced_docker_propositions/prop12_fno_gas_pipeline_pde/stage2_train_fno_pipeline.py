@@ -14,7 +14,6 @@ MODEL_DIR = PROP_DIR / "models"
 
 
 class SpectralConv1dONNX(nn.Module):
-    """Exact 1D Fourier Spectral Layer using real/imag DFT matrices for opset-18 ONNX compatibility."""
     def __init__(self, n_nodes: int = 16, modes: int = 6):
         super().__init__()
         k = torch.arange(modes, dtype=torch.float32).unsqueeze(1)
@@ -42,10 +41,8 @@ class SpectralFNO1D(nn.Module):
         self.head_cls = nn.Linear(n_nodes, 1)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        h = torch.gelu(self.spec(x) + self.skip(x))
-        pde_pred = self.head_pde(h)
-        logit = self.head_cls(h)
-        return torch.cat([pde_pred, logit], dim=-1)
+        h = nn.functional.gelu(self.spec(x) + self.skip(x))
+        return torch.cat([self.head_pde(h), self.head_cls(h)], dim=-1)
 
 
 def main():
@@ -66,13 +63,13 @@ def main():
     L_tr = torch.from_numpy(labels[:n_tr].astype(np.float32))
 
     model = SpectralFNO1D(16)
-    opt = torch.optim.Adam(model.parameters(), lr=4e-3)
-    bce = nn.BCEWithLogitsLoss()
+    opt = torch.optim.Adam(model.parameters(), lr=8e-3)
+    bce = nn.BCEWithLogitsLoss(pos_weight=torch.tensor([4.0]))
 
-    for _ in range(180):
+    for _ in range(280):
         opt.zero_grad()
         out = model(X_tr)
-        loss = nn.functional.mse_loss(out[:, :16], Yn_tr) + 2.0 * bce(out[:, 16], L_tr)
+        loss = 0.05 * nn.functional.mse_loss(out[:, :16], Yn_tr) + 4.0 * bce(out[:, 16], L_tr)
         loss.backward()
         opt.step()
 
@@ -97,8 +94,7 @@ def main():
         sess.run(None, {"wavefront": s0})
         lats.append((time.perf_counter_ns() - t0) / 1000.0)
 
-    mean_us = float(np.mean(lats))
-    p99_us = float(np.percentile(lats, 99))
+    mean_us, p99_us = float(np.mean(lats)), float(np.percentile(lats, 99))
     np.savez(MODEL_DIR / "norm_stats.npz", mu=mu, sd=sd)
     (MODEL_DIR / "onnx_bench.json").write_text(json.dumps({"mean_us": mean_us, "p99_us": p99_us}, indent=2))
     print(f"  [PASS] FNO ONNX exported ({onnx_path.stat().st_size / 1024:.1f} KB) | Stream Latency: {mean_us:.2f} us (p99: {p99_us:.2f} us)")
