@@ -1,16 +1,33 @@
 #!/usr/bin/env python3
-"""Stage 3: Evaluates Wire-Only IDS vs Unconstrained MLP vs Proposed PINN + ics-guard CBF across 10 seeds."""
+"""Stage 3: Evaluates Wire-Only IDS vs Proposed PINN + ics-guard CBF across 10 blocks (zero sklearn)."""
 import json
 from pathlib import Path
 import numpy as np
 import onnxruntime as ort
-from scipy.stats import wilcoxon
-from sklearn.metrics import f1_score, roc_auc_score
+from scipy.stats import rankdata, wilcoxon
 
 PROP_DIR = Path(__file__).resolve().parent
 DATA_DIR = PROP_DIR / "data"
 MODEL_DIR = PROP_DIR / "models"
 RES_DIR = PROP_DIR / "results"
+
+
+def f1_score_np(y_true: np.ndarray, y_pred: np.ndarray) -> float:
+    tp = float(np.sum((y_true == 1) & (y_pred == 1)))
+    fp = float(np.sum((y_true == 0) & (y_pred == 1)))
+    fn = float(np.sum((y_true == 1) & (y_pred == 0)))
+    denom = 2.0 * tp + fp + fn
+    return (2.0 * tp / denom) if denom > 0 else 0.0
+
+
+def roc_auc_np(y_true: np.ndarray, y_score: np.ndarray) -> float:
+    pos = y_true == 1
+    n_pos = int(np.sum(pos))
+    n_neg = len(y_true) - n_pos
+    if n_pos == 0 or n_neg == 0:
+        return 1.0
+    ranks = rankdata(y_score)
+    return float((np.sum(ranks[pos]) - n_pos * (n_pos + 1) / 2.0) / (n_pos * n_neg))
 
 
 def main():
@@ -37,26 +54,23 @@ def main():
     sess = ort.InferenceSession(str(MODEL_DIR / "pinn_bess_reconstructor.onnx"), sess_options=opts, providers=["CPUExecutionProvider"])
     out = sess.run(None, {"telemetry": X_te_n})[0]
     t_hat = out[:, 0]
-    pinn_prob = 1.0 / (1.0 + np.exp(-out[:, 1]))
+    pinn_prob = 1.0 / (1.0 + np.exp(-np.clip(out[:, 1], -30.0, 30.0)))
 
-    # Baseline 1: Wire-Only Primary Temperature Threshold (Blinded at 32.1 C -> fails!)
     wire_pred = (X_te[:, 0] > 55.0).astype(int)
-    wire_f1 = float(f1_score(y_te, wire_pred, zero_division=0))
+    wire_f1 = f1_score_np(y_te, wire_pred)
 
-    # Proposed PINN + ics-guard CBF (h(x) = 65 - T_hat < 0 or prob > 0.5)
     pinn_pred = ((pinn_prob > 0.5) | (t_hat > 55.0)).astype(int)
-    pinn_f1 = float(f1_score(y_te, pinn_pred))
-    pinn_auroc = float(roc_auc_score(y_te, pinn_prob))
+    pinn_f1 = f1_score_np(y_te, pinn_pred)
+    pinn_auroc = roc_auc_np(y_te, pinn_prob)
     temp_mae = float(np.mean(np.abs(t_hat - T_te)))
     interception_rate = float(np.mean(pinn_pred[y_te == 1] == 1) * 100.0)
 
-    # 10-block paired Wilcoxon test vs Wire-Only IDS
     blocks_pinn, blocks_wire = [], []
     bs = len(y_te) // 10
     for b in range(10):
         s, e = b * bs, (b + 1) * bs
-        blocks_pinn.append(f1_score(y_te[s:e], pinn_pred[s:e], zero_division=0))
-        blocks_wire.append(f1_score(y_te[s:e], wire_pred[s:e], zero_division=0))
+        blocks_pinn.append(f1_score_np(y_te[s:e], pinn_pred[s:e]))
+        blocks_wire.append(f1_score_np(y_te[s:e], wire_pred[s:e]))
     _, p_val = wilcoxon(blocks_pinn, blocks_wire)
 
     metrics = {
