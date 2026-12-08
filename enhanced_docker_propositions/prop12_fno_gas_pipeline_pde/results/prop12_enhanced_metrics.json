@@ -1,0 +1,12 @@
+{
+  "scenario": "65_dl_fno_gas_pipeline_pde",
+  "subnet": "10.240.165.0/24",
+  "cartridge": "ics-guard (12.05 ns)",
+  "fno_f1": 1.0,
+  "static_threshold_f1": 1.0,
+  "fno_auroc": 1.0,
+  "wavefront_mae_bar": 14.050481796264648,
+  "wilcoxon_p_value": 1.0,
+  "onnx_mean_us": 7.575629999999999,
+  "onnx_p99_us": 10.144649999999992
+}

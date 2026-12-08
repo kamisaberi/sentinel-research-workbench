@@ -1,0 +1,500 @@
+
+pytorch2.14.1+cu130:üΩ
+¯
+	wavefront
+tmatmulnode_matmul"MatMulJc
+	namespaceV: __main__.SpectralFNO1D/spec: __main__.SpectralConv1dONNX/matmul: aten.matmul.defaultJr
+pkg.torch.onnx.class_hierarchyP['__main__.SpectralFNO1D', '__main__.SpectralConv1dONNX', 'aten.matmul.default']JÖ
+pkg.torch.onnx.fx_nodek%matmul : [num_users=2] = call_function[target=torch.ops.aten.matmul.default](args = (%x, %t), kwargs = {})J4
+pkg.torch.onnx.name_scopes['', 'spec', 'matmul']J≥
+pkg.torch.onnx.stack_traceîFile "/home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop12_fno_gas_pipeline_pde/stage2_train_fno_pipeline.py", line 44, in forward
+    h = nn.functional.gelu(self.spec(x) + self.skip(x))
+  File "/home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop12_fno_gas_pipeline_pde/stage2_train_fno_pipeline.py", line 28, in forward
+    re = torch.matmul(u, self.cos_b.t())
+á
+	wavefront
+t_1matmul_1node_matmul_1"MatMulJe
+	namespaceX: __main__.SpectralFNO1D/spec: __main__.SpectralConv1dONNX/matmul_1: aten.matmul.defaultJr
+pkg.torch.onnx.class_hierarchyP['__main__.SpectralFNO1D', '__main__.SpectralConv1dONNX', 'aten.matmul.default']Jâ
+pkg.torch.onnx.fx_nodeo%matmul_1 : [num_users=1] = call_function[target=torch.ops.aten.matmul.default](args = (%x, %t_1), kwargs = {})J6
+pkg.torch.onnx.name_scopes['', 'spec', 'matmul_1']J¥
+pkg.torch.onnx.stack_traceïFile "/home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop12_fno_gas_pipeline_pde/stage2_train_fno_pipeline.py", line 44, in forward
+    h = nn.functional.gelu(self.spec(x) + self.skip(x))
+  File "/home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop12_fno_gas_pipeline_pde/stage2_train_fno_pipeline.py", line 29, in forward
+    im = -torch.matmul(u, self.sin_b.t())
+ﬁ
+matmul_1negnode_neg"NegJ]
+	namespaceP: __main__.SpectralFNO1D/spec: __main__.SpectralConv1dONNX/neg: aten.neg.defaultJo
+pkg.torch.onnx.class_hierarchyM['__main__.SpectralFNO1D', '__main__.SpectralConv1dONNX', 'aten.neg.default']JÉ
+pkg.torch.onnx.fx_nodei%neg : [num_users=2] = call_function[target=torch.ops.aten.neg.default](args = (%matmul_1,), kwargs = {})J1
+pkg.torch.onnx.name_scopes['', 'spec', 'neg']J¥
+pkg.torch.onnx.stack_traceïFile "/home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop12_fno_gas_pipeline_pde/stage2_train_fno_pipeline.py", line 44, in forward
+    h = nn.functional.gelu(self.spec(x) + self.skip(x))
+  File "/home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop12_fno_gas_pipeline_pde/stage2_train_fno_pipeline.py", line 29, in forward
+    im = -torch.matmul(u, self.sin_b.t())
+¯
+matmul
+spec.w_rmul_6
+node_mul_6"MulJ^
+	namespaceQ: __main__.SpectralFNO1D/spec: __main__.SpectralConv1dONNX/mul_6: aten.mul.TensorJn
+pkg.torch.onnx.class_hierarchyL['__main__.SpectralFNO1D', '__main__.SpectralConv1dONNX', 'aten.mul.Tensor']Jé
+pkg.torch.onnx.fx_nodet%mul_6 : [num_users=1] = call_function[target=torch.ops.aten.mul.Tensor](args = (%matmul, %p_spec_w_r), kwargs = {})J3
+pkg.torch.onnx.name_scopes['', 'spec', 'mul_6']Jµ
+pkg.torch.onnx.stack_traceñFile "/home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop12_fno_gas_pipeline_pde/stage2_train_fno_pipeline.py", line 44, in forward
+    h = nn.functional.gelu(self.spec(x) + self.skip(x))
+  File "/home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop12_fno_gas_pipeline_pde/stage2_train_fno_pipeline.py", line 30, in forward
+    out_re = re * self.w_r - im * self.w_i
+Ú
+neg
+spec.w_imul_9
+node_mul_9"MulJ^
+	namespaceQ: __main__.SpectralFNO1D/spec: __main__.SpectralConv1dONNX/mul_9: aten.mul.TensorJn
+pkg.torch.onnx.class_hierarchyL['__main__.SpectralFNO1D', '__main__.SpectralConv1dONNX', 'aten.mul.Tensor']Jã
+pkg.torch.onnx.fx_nodeq%mul_9 : [num_users=1] = call_function[target=torch.ops.aten.mul.Tensor](args = (%neg, %p_spec_w_i), kwargs = {})J3
+pkg.torch.onnx.name_scopes['', 'spec', 'mul_9']Jµ
+pkg.torch.onnx.stack_traceñFile "/home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop12_fno_gas_pipeline_pde/stage2_train_fno_pipeline.py", line 44, in forward
+    h = nn.functional.gelu(self.spec(x) + self.skip(x))
+  File "/home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop12_fno_gas_pipeline_pde/stage2_train_fno_pipeline.py", line 30, in forward
+    out_re = re * self.w_r - im * self.w_i
+Ó
+mul_6
+mul_9sub_5
+node_sub_5"SubJ^
+	namespaceQ: __main__.SpectralFNO1D/spec: __main__.SpectralConv1dONNX/sub_5: aten.sub.TensorJn
+pkg.torch.onnx.class_hierarchyL['__main__.SpectralFNO1D', '__main__.SpectralConv1dONNX', 'aten.sub.Tensor']Jà
+pkg.torch.onnx.fx_noden%sub_5 : [num_users=1] = call_function[target=torch.ops.aten.sub.Tensor](args = (%mul_6, %mul_9), kwargs = {})J3
+pkg.torch.onnx.name_scopes['', 'spec', 'sub_5']Jµ
+pkg.torch.onnx.stack_traceñFile "/home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop12_fno_gas_pipeline_pde/stage2_train_fno_pipeline.py", line 44, in forward
+    h = nn.functional.gelu(self.spec(x) + self.skip(x))
+  File "/home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop12_fno_gas_pipeline_pde/stage2_train_fno_pipeline.py", line 30, in forward
+    out_re = re * self.w_r - im * self.w_i
+˝
+matmul
+spec.w_imul_14node_mul_14"MulJ_
+	namespaceR: __main__.SpectralFNO1D/spec: __main__.SpectralConv1dONNX/mul_14: aten.mul.TensorJn
+pkg.torch.onnx.class_hierarchyL['__main__.SpectralFNO1D', '__main__.SpectralConv1dONNX', 'aten.mul.Tensor']Jè
+pkg.torch.onnx.fx_nodeu%mul_14 : [num_users=1] = call_function[target=torch.ops.aten.mul.Tensor](args = (%matmul, %p_spec_w_i), kwargs = {})J4
+pkg.torch.onnx.name_scopes['', 'spec', 'mul_14']Jµ
+pkg.torch.onnx.stack_traceñFile "/home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop12_fno_gas_pipeline_pde/stage2_train_fno_pipeline.py", line 44, in forward
+    h = nn.functional.gelu(self.spec(x) + self.skip(x))
+  File "/home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop12_fno_gas_pipeline_pde/stage2_train_fno_pipeline.py", line 31, in forward
+    out_im = re * self.w_i + im * self.w_r
+˜
+neg
+spec.w_rmul_17node_mul_17"MulJ_
+	namespaceR: __main__.SpectralFNO1D/spec: __main__.SpectralConv1dONNX/mul_17: aten.mul.TensorJn
+pkg.torch.onnx.class_hierarchyL['__main__.SpectralFNO1D', '__main__.SpectralConv1dONNX', 'aten.mul.Tensor']Jå
+pkg.torch.onnx.fx_noder%mul_17 : [num_users=1] = call_function[target=torch.ops.aten.mul.Tensor](args = (%neg, %p_spec_w_r), kwargs = {})J4
+pkg.torch.onnx.name_scopes['', 'spec', 'mul_17']Jµ
+pkg.torch.onnx.stack_traceñFile "/home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop12_fno_gas_pipeline_pde/stage2_train_fno_pipeline.py", line 44, in forward
+    h = nn.functional.gelu(self.spec(x) + self.skip(x))
+  File "/home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop12_fno_gas_pipeline_pde/stage2_train_fno_pipeline.py", line 31, in forward
+    out_im = re * self.w_i + im * self.w_r
+˜
+mul_14
+mul_17add_24node_add_24"AddJ_
+	namespaceR: __main__.SpectralFNO1D/spec: __main__.SpectralConv1dONNX/add_24: aten.add.TensorJn
+pkg.torch.onnx.class_hierarchyL['__main__.SpectralFNO1D', '__main__.SpectralConv1dONNX', 'aten.add.Tensor']Jã
+pkg.torch.onnx.fx_nodeq%add_24 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%mul_14, %mul_17), kwargs = {})J4
+pkg.torch.onnx.name_scopes['', 'spec', 'add_24']Jµ
+pkg.torch.onnx.stack_traceñFile "/home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop12_fno_gas_pipeline_pde/stage2_train_fno_pipeline.py", line 44, in forward
+    h = nn.functional.gelu(self.spec(x) + self.skip(x))
+  File "/home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop12_fno_gas_pipeline_pde/stage2_train_fno_pipeline.py", line 31, in forward
+    out_im = re * self.w_i + im * self.w_r
+À
+sub_5
+
+spec.cos_bmatmul_2node_matmul_2"MatMulJe
+	namespaceX: __main__.SpectralFNO1D/spec: __main__.SpectralConv1dONNX/matmul_2: aten.matmul.defaultJr
+pkg.torch.onnx.class_hierarchyP['__main__.SpectralFNO1D', '__main__.SpectralConv1dONNX', 'aten.matmul.default']Jñ
+pkg.torch.onnx.fx_node|%matmul_2 : [num_users=1] = call_function[target=torch.ops.aten.matmul.default](args = (%sub_5, %b_spec_cos_b), kwargs = {})J6
+pkg.torch.onnx.name_scopes['', 'spec', 'matmul_2']JË
+pkg.torch.onnx.stack_trace…File "/home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop12_fno_gas_pipeline_pde/stage2_train_fno_pipeline.py", line 44, in forward
+    h = nn.functional.gelu(self.spec(x) + self.skip(x))
+  File "/home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop12_fno_gas_pipeline_pde/stage2_train_fno_pipeline.py", line 32, in forward
+    return (torch.matmul(out_re, self.cos_b) - torch.matmul(out_im, self.sin_b)) / u.shape[1]
+Õ
+add_24
+
+spec.sin_bmatmul_3node_matmul_3"MatMulJe
+	namespaceX: __main__.SpectralFNO1D/spec: __main__.SpectralConv1dONNX/matmul_3: aten.matmul.defaultJr
+pkg.torch.onnx.class_hierarchyP['__main__.SpectralFNO1D', '__main__.SpectralConv1dONNX', 'aten.matmul.default']Jó
+pkg.torch.onnx.fx_node}%matmul_3 : [num_users=1] = call_function[target=torch.ops.aten.matmul.default](args = (%add_24, %b_spec_sin_b), kwargs = {})J6
+pkg.torch.onnx.name_scopes['', 'spec', 'matmul_3']JË
+pkg.torch.onnx.stack_trace…File "/home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop12_fno_gas_pipeline_pde/stage2_train_fno_pipeline.py", line 44, in forward
+    h = nn.functional.gelu(self.spec(x) + self.skip(x))
+  File "/home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop12_fno_gas_pipeline_pde/stage2_train_fno_pipeline.py", line 32, in forward
+    return (torch.matmul(out_re, self.cos_b) - torch.matmul(out_im, self.sin_b)) / u.shape[1]
+≤
+matmul_2
+matmul_3sub_12node_sub_12"SubJ_
+	namespaceR: __main__.SpectralFNO1D/spec: __main__.SpectralConv1dONNX/sub_12: aten.sub.TensorJn
+pkg.torch.onnx.class_hierarchyL['__main__.SpectralFNO1D', '__main__.SpectralConv1dONNX', 'aten.sub.Tensor']Jè
+pkg.torch.onnx.fx_nodeu%sub_12 : [num_users=1] = call_function[target=torch.ops.aten.sub.Tensor](args = (%matmul_2, %matmul_3), kwargs = {})J4
+pkg.torch.onnx.name_scopes['', 'spec', 'sub_12']JË
+pkg.torch.onnx.stack_trace…File "/home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop12_fno_gas_pipeline_pde/stage2_train_fno_pipeline.py", line 44, in forward
+    h = nn.functional.gelu(self.spec(x) + self.skip(x))
+  File "/home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop12_fno_gas_pipeline_pde/stage2_train_fno_pipeline.py", line 32, in forward
+    return (torch.matmul(out_re, self.cos_b) - torch.matmul(out_im, self.sin_b)) / u.shape[1]
+π
+sub_12
+scalar_tensor_defaultdivnode_div"DivJ\
+	namespaceO: __main__.SpectralFNO1D/spec: __main__.SpectralConv1dONNX/div: aten.div.TensorJn
+pkg.torch.onnx.class_hierarchyL['__main__.SpectralFNO1D', '__main__.SpectralConv1dONNX', 'aten.div.Tensor']Jó
+pkg.torch.onnx.fx_node}%div : [num_users=1] = call_function[target=torch.ops.aten.div.Tensor](args = (%sub_12, %scalar_tensor_default), kwargs = {})J1
+pkg.torch.onnx.name_scopes['', 'spec', 'div']JË
+pkg.torch.onnx.stack_trace…File "/home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop12_fno_gas_pipeline_pde/stage2_train_fno_pipeline.py", line 44, in forward
+    h = nn.functional.gelu(self.spec(x) + self.skip(x))
+  File "/home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop12_fno_gas_pipeline_pde/stage2_train_fno_pipeline.py", line 32, in forward
+    return (torch.matmul(out_re, self.cos_b) - torch.matmul(out_im, self.sin_b)) / u.shape[1]
+ 
+	wavefront
+skip.weight
+	skip.biaslinearnode_linear"Gemm*
+beta  Ä?†*
+transB†*
+alpha  Ä?†*
+transA †Jf
+	namespaceY: __main__.SpectralFNO1D/skip: torch.nn.modules.linear.Linear/linear: aten.linear.defaultJu
+pkg.torch.onnx.class_hierarchyS['__main__.SpectralFNO1D', 'torch.nn.modules.linear.Linear', 'aten.linear.default']J†
+pkg.torch.onnx.fx_nodeÖ%linear : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%x, %p_skip_weight, %p_skip_bias), kwargs = {})J4
+pkg.torch.onnx.name_scopes['', 'skip', 'linear']Jí
+pkg.torch.onnx.stack_traceÛFile "/home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop12_fno_gas_pipeline_pde/stage2_train_fno_pipeline.py", line 44, in forward
+    h = nn.functional.gelu(self.spec(x) + self.skip(x))
+  File "/opt/sentinel-stack/venv/lib/python3.14/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+‚
+div
+linearadd_43node_add_43"AddJ=
+	namespace0: __main__.SpectralFNO1D/add_43: aten.add.TensorJO
+pkg.torch.onnx.class_hierarchy-['__main__.SpectralFNO1D', 'aten.add.Tensor']Jà
+pkg.torch.onnx.fx_noden%add_43 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%div, %linear), kwargs = {})J,
+pkg.torch.onnx.name_scopes['', 'add_43']JÔ
+pkg.torch.onnx.stack_trace–File "/home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop12_fno_gas_pipeline_pde/stage2_train_fno_pipeline.py", line 44, in forward
+    h = nn.functional.gelu(self.spec(x) + self.skip(x))
+›
+add_43
+val_1val_2
+node_Div_2"DivJ=
+	namespace0: __main__.SpectralFNO1D/gelu: aten.gelu.defaultJQ
+pkg.torch.onnx.class_hierarchy/['__main__.SpectralFNO1D', 'aten.gelu.default']JÉ
+pkg.torch.onnx.fx_nodei%gelu : [num_users=2] = call_function[target=torch.ops.aten.gelu.default](args = (%add_43,), kwargs = {})J*
+pkg.torch.onnx.name_scopes['', 'gelu']JÔ
+pkg.torch.onnx.stack_trace–File "/home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop12_fno_gas_pipeline_pde/stage2_train_fno_pipeline.py", line 44, in forward
+    h = nn.functional.gelu(self.spec(x) + self.skip(x))
+’
+val_2val_3
+node_Erf_3"ErfJ=
+	namespace0: __main__.SpectralFNO1D/gelu: aten.gelu.defaultJQ
+pkg.torch.onnx.class_hierarchy/['__main__.SpectralFNO1D', 'aten.gelu.default']JÉ
+pkg.torch.onnx.fx_nodei%gelu : [num_users=2] = call_function[target=torch.ops.aten.gelu.default](args = (%add_43,), kwargs = {})J*
+pkg.torch.onnx.name_scopes['', 'gelu']JÔ
+pkg.torch.onnx.stack_trace–File "/home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop12_fno_gas_pipeline_pde/stage2_train_fno_pipeline.py", line 44, in forward
+    h = nn.functional.gelu(self.spec(x) + self.skip(x))
+‹
+val_3
+val_4val_5
+node_Add_5"AddJ=
+	namespace0: __main__.SpectralFNO1D/gelu: aten.gelu.defaultJQ
+pkg.torch.onnx.class_hierarchy/['__main__.SpectralFNO1D', 'aten.gelu.default']JÉ
+pkg.torch.onnx.fx_nodei%gelu : [num_users=2] = call_function[target=torch.ops.aten.gelu.default](args = (%add_43,), kwargs = {})J*
+pkg.torch.onnx.name_scopes['', 'gelu']JÔ
+pkg.torch.onnx.stack_trace–File "/home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop12_fno_gas_pipeline_pde/stage2_train_fno_pipeline.py", line 44, in forward
+    h = nn.functional.gelu(self.spec(x) + self.skip(x))
+‹
+val_6
+val_5val_7
+node_Mul_7"MulJ=
+	namespace0: __main__.SpectralFNO1D/gelu: aten.gelu.defaultJQ
+pkg.torch.onnx.class_hierarchy/['__main__.SpectralFNO1D', 'aten.gelu.default']JÉ
+pkg.torch.onnx.fx_nodei%gelu : [num_users=2] = call_function[target=torch.ops.aten.gelu.default](args = (%add_43,), kwargs = {})J*
+pkg.torch.onnx.name_scopes['', 'gelu']JÔ
+pkg.torch.onnx.stack_trace–File "/home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop12_fno_gas_pipeline_pde/stage2_train_fno_pipeline.py", line 44, in forward
+    h = nn.functional.gelu(self.spec(x) + self.skip(x))
+€
+add_43
+val_7gelu	node_gelu"MulJ=
+	namespace0: __main__.SpectralFNO1D/gelu: aten.gelu.defaultJQ
+pkg.torch.onnx.class_hierarchy/['__main__.SpectralFNO1D', 'aten.gelu.default']JÉ
+pkg.torch.onnx.fx_nodei%gelu : [num_users=2] = call_function[target=torch.ops.aten.gelu.default](args = (%add_43,), kwargs = {})J*
+pkg.torch.onnx.name_scopes['', 'gelu']JÔ
+pkg.torch.onnx.stack_trace–File "/home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop12_fno_gas_pipeline_pde/stage2_train_fno_pipeline.py", line 44, in forward
+    h = nn.functional.gelu(self.spec(x) + self.skip(x))
+ı
+gelu
+head_pde.weight
+head_pde.biaslinear_1node_linear_1"Gemm*
+beta  Ä?†*
+transB†*
+alpha  Ä?†*
+transA †Jl
+	namespace_: __main__.SpectralFNO1D/head_pde: torch.nn.modules.linear.Linear/linear_1: aten.linear.defaultJu
+pkg.torch.onnx.class_hierarchyS['__main__.SpectralFNO1D', 'torch.nn.modules.linear.Linear', 'aten.linear.default']J≠
+pkg.torch.onnx.fx_nodeí%linear_1 : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%gelu, %p_head_pde_weight, %p_head_pde_bias), kwargs = {})J:
+pkg.torch.onnx.name_scopes['', 'head_pde', 'linear_1']Jù
+pkg.torch.onnx.stack_trace˛File "/home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop12_fno_gas_pipeline_pde/stage2_train_fno_pipeline.py", line 45, in forward
+    return torch.cat([self.head_pde(h), self.head_cls(h)], dim=-1)
+  File "/opt/sentinel-stack/venv/lib/python3.14/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+ı
+gelu
+head_cls.weight
+head_cls.biaslinear_2node_linear_2"Gemm*
+beta  Ä?†*
+transB†*
+alpha  Ä?†*
+transA †Jl
+	namespace_: __main__.SpectralFNO1D/head_cls: torch.nn.modules.linear.Linear/linear_2: aten.linear.defaultJu
+pkg.torch.onnx.class_hierarchyS['__main__.SpectralFNO1D', 'torch.nn.modules.linear.Linear', 'aten.linear.default']J≠
+pkg.torch.onnx.fx_nodeí%linear_2 : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%gelu, %p_head_cls_weight, %p_head_cls_bias), kwargs = {})J:
+pkg.torch.onnx.name_scopes['', 'head_cls', 'linear_2']Jù
+pkg.torch.onnx.stack_trace˛File "/home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop12_fno_gas_pipeline_pde/stage2_train_fno_pipeline.py", line 45, in forward
+    return torch.cat([self.head_pde(h), self.head_cls(h)], dim=-1)
+  File "/opt/sentinel-stack/venv/lib/python3.14/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+í
+linear_1
+linear_2fno_outnode_cat"Concat*
+axisˇˇˇˇˇˇˇˇˇ†J;
+	namespace.: __main__.SpectralFNO1D/cat: aten.cat.defaultJP
+pkg.torch.onnx.class_hierarchy.['__main__.SpectralFNO1D', 'aten.cat.default']Jì
+pkg.torch.onnx.fx_nodey%cat : [num_users=1] = call_function[target=torch.ops.aten.cat.default](args = ([%linear_1, %linear_2], -1), kwargs = {})J)
+pkg.torch.onnx.name_scopes['', 'cat']J˙
+pkg.torch.onnx.stack_trace€File "/home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop12_fno_gas_pipeline_pde/stage2_train_fno_pipeline.py", line 45, in forward
+    return torch.cat([self.head_pde(h), self.head_cls(h)], dim=-1)
+main_graph*(Bspec.w_rJjTøöOeø∏ıöæ»ø–éøj.ä?*(Bspec.w_iJ¢:<E,Íæ—*>üÅ$ø @ç£≠?*]Bskip.weightj&
+locationfno_gas_pipeline.onnx.dataj
+offset1536j
+length1024p*QB	skip.biasJ@;Áá?O£Ñ?øâé?È¨â?ìù?–4Ñ?U_?lÛU?t†Ñ?Ò.¢?(î?O?·˘u?”ë?‡Så?IXò?*aBhead_pde.weightj&
+locationfno_gas_pipeline.onnx.dataj
+offset2560j
+length1024p*UBhead_pde.biasJ@‰-Ò>k†J?M€Á>˚†d?◊?HôU?F&?ÿ?Í2Q?„/?∏ô+?ÚﬂA?6?If?⁄ã+?±∂?*YBhead_cls.weightJ@‰¯Õ>∂¿
+øqdBø¬#?&í?˝ã“ætb?åoõæÖi;Ωç`3øº`4ΩíNøÂˆ.>”ék>ñ!æuG…>*Bhead_cls.biasJz¬Ôæ*XB
+spec.cos_bj&
+locationfno_gas_pipeline.onnx.dataj
+offset0j
+length384p*ZB
+spec.sin_bj&
+locationfno_gas_pipeline.onnx.dataj
+offset384j
+length384p*QBtj&
+locationfno_gas_pipeline.onnx.dataj
+offset768j
+length384p*TBt_1j&
+locationfno_gas_pipeline.onnx.dataj
+offset1152j
+length384p*Bscalar_tensor_defaultJ  ÄA*Bval_1JÛµ?*Bval_4J  Ä?*Bval_6J   ?Z∆
+	wavefront
+
+batch
+"=
+/pkg.torch.export.graph_signature.InputSpec.kind
+USER_INPUT"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"&
+!pkg.torch.onnx.original_node_namexbâ
+fno_out
+
+batch
+"?
+0pkg.torch.export.graph_signature.OutputSpec.kindUSER_OUTPUT"(
+!pkg.torch.onnx.original_node_namecatjƒ
+spec.w_r
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"/
+!pkg.torch.onnx.original_node_name
+p_spec_w_rjƒ
+spec.w_i
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"/
+!pkg.torch.onnx.original_node_name
+p_spec_w_ijŒ
+skip.weight
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"2
+!pkg.torch.onnx.original_node_namep_skip_weightj∆
+	skip.bias
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"0
+!pkg.torch.onnx.original_node_namep_skip_biasj÷
+head_pde.weight
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"6
+!pkg.torch.onnx.original_node_namep_head_pde_weightjŒ
+head_pde.bias
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"4
+!pkg.torch.onnx.original_node_namep_head_pde_biasj÷
+head_cls.weight
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"6
+!pkg.torch.onnx.original_node_namep_head_cls_weightjŒ
+head_cls.bias
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"4
+!pkg.torch.onnx.original_node_namep_head_cls_biasj…
+
+spec.cos_b
+
+
+"9
+/pkg.torch.export.graph_signature.InputSpec.kindBUFFER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentTrue"1
+!pkg.torch.onnx.original_node_nameb_spec_cos_bj…
+
+spec.sin_b
+
+
+"9
+/pkg.torch.export.graph_signature.InputSpec.kindBUFFER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentTrue"1
+!pkg.torch.onnx.original_node_nameb_spec_sin_bjK
+t
+
+
+"6
+$pkg.onnxscript.optimizer.folded_from['spec.cos_b']jM
+t_1
+
+
+"6
+$pkg.onnxscript.optimizer.folded_from['spec.sin_b']jR
+scalar_tensor_default
+ "1
+$pkg.onnxscript.optimizer.folded_from	['val_0']j
+val_1
+ j
+val_4
+ j
+val_6
+ j
+matmul
+
+batch
+j
+matmul_1
+
+batch
+j
+neg
+
+batch
+j
+mul_6
+
+batch
+j
+mul_9
+
+batch
+j
+sub_5
+
+batch
+j
+mul_14
+
+batch
+j
+mul_17
+
+batch
+j
+add_24
+
+batch
+j
+matmul_2
+
+batch
+j
+matmul_3
+
+batch
+j
+sub_12
+
+batch
+j
+div
+
+batch
+j
+linear
+
+batch
+j
+add_43
+
+batch
+j
+val_2
+
+batch
+j
+val_3
+
+batch
+j
+val_5
+
+batch
+j
+val_7
+
+batch
+j
+gelu
+
+batch
+j
+linear_1
+
+batch
+j
+linear_2
+
+batch
+Ç”
+0pkg.torch.export.ExportedProgram.graph_signatureû
+# inputs
+p_spec_w_r: PARAMETER target='spec.w_r'
+p_spec_w_i: PARAMETER target='spec.w_i'
+p_skip_weight: PARAMETER target='skip.weight'
+p_skip_bias: PARAMETER target='skip.bias'
+p_head_pde_weight: PARAMETER target='head_pde.weight'
+p_head_pde_bias: PARAMETER target='head_pde.bias'
+p_head_cls_weight: PARAMETER target='head_cls.weight'
+p_head_cls_bias: PARAMETER target='head_cls.bias'
+b_spec_cos_b: BUFFER target='spec.cos_b' persistent=True
+b_spec_sin_b: BUFFER target='spec.sin_b' persistent=True
+x: USER_INPUT
+
+# outputs
+cat: USER_OUTPUT
+ÇJ
+2pkg.torch.export.ExportedProgram.range_constraints{s77: VR[0, int_oo]}B
+ 

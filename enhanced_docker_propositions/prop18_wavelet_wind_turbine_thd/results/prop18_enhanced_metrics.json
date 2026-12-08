@@ -1,0 +1,25 @@
+{
+  "scenario": "66_dl_wavelet_wind_thd",
+  "subnet": "10.240.166.0/24",
+  "cartridge": "ics-guard (12.05 ns)",
+  "snr_regimes": {
+    "40dB": {
+      "wavelet_f1": 1.0,
+      "wavelet_auroc": 1.0,
+      "rms_baseline_f1": 0.057204533189422556
+    },
+    "20dB": {
+      "wavelet_f1": 1.0,
+      "wavelet_auroc": 1.0,
+      "rms_baseline_f1": 0.1963927855711423
+    },
+    "10dB": {
+      "wavelet_f1": 0.9793025233909839,
+      "wavelet_auroc": 1.0,
+      "rms_baseline_f1": 0.6788990825688074
+    }
+  },
+  "wilcoxon_p_10dB": 0.001953125,
+  "onnx_mean_us": 5.559985,
+  "onnx_p99_us": 31.439999999999987
+}
