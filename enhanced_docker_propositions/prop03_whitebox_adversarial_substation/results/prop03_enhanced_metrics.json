@@ -1,0 +1,12 @@
+{
+  "scenario": "67_dl_whitebox_adversarial_substation",
+  "subnet": "10.240.167.0/24",
+  "cartridge": "ics-guard (12.05 ns)",
+  "pgd40_neural_evasion_pct": 42.33825198637911,
+  "neural_only_f1": 0.7314614830813535,
+  "neural_only_breach_pct": 8.0,
+  "hybrid_cbf_f1": 0.8506196999347684,
+  "hybrid_cbf_breach_pct": 0.0,
+  "wilcoxon_p_value": 0.001953125,
+  "onnx_mean_us": 5.111224999999999
+}

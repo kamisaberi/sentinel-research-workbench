@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage 3: Evaluates Teacher Transformer vs Distilled Student + net-guard (11.90 ns)."""
+"""Stage 3: Evaluates Teacher Transformer (per-frame) vs Distilled Student + net-guard (11.90 ns)."""
 import json
 from pathlib import Path
 import numpy as np
@@ -40,7 +40,8 @@ def main():
     t_sess = ort.InferenceSession(str(MODEL_DIR / "packet_teacher.onnx"), sess_options=opts, providers=["CPUExecutionProvider"])
     s_sess = ort.InferenceSession(str(MODEL_DIR / "packet_student.onnx"), sess_options=opts, providers=["CPUExecutionProvider"])
 
-    t_pred = (t_sess.run(None, {"packet_seq": X_te_n})[0] > 0.0).astype(int)
+    t_logs = np.array([float(t_sess.run(None, {"packet_seq": X_te_n[i : i + 1]})[0][0]) for i in range(len(X_te_n))])
+    t_pred = (t_logs > 0.0).astype(int)
     s_log = s_sess.run(None, {"packet_seq": X_te_n})[0]
     s_pred = (s_log > 0.0).astype(int)
     s_prob = 1.0 / (1.0 + np.exp(-np.clip(s_log, -30, 30)))
