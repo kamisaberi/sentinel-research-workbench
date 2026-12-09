@@ -1,0 +1,12 @@
+{
+  "scenario": "69_dl_causal_fault_vs_attack",
+  "subnet": "10.240.169.0/24",
+  "cartridge": "ics-guard (12.05 ns)",
+  "naive_f1": 0.6689000558347292,
+  "causal_f1": 0.9991645781119465,
+  "naive_wear_false_quarantine_pct": 99.32998324958125,
+  "causal_wear_false_quarantine_pct": 0.0,
+  "false_quarantine_reduction_pct": 100.0,
+  "wilcoxon_p_value": 0.001953125,
+  "onnx_mean_us": 5.045288
+}

@@ -1,0 +1,12 @@
+{
+  "scenario": "68_dl_packet_mae_transformer_net",
+  "subnet": "10.240.168.0/24",
+  "cartridge": "net-guard (11.90 ns)",
+  "teacher_f1": 0.9950684931506849,
+  "student_f1": 1.0,
+  "student_auroc": 1.0,
+  "agreement_fidelity_pct": 99.5,
+  "teacher_us": 46.0688,
+  "student_us": 4.132698,
+  "speedup": 11.147390881211257
+}

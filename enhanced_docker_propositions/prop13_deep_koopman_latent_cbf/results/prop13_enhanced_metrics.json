@@ -1,0 +1,11 @@
+{
+  "scenario": "70_dl_deep_koopman_latent_cbf",
+  "subnet": "10.240.170.0/24",
+  "cartridge": "ics-guard (12.05 ns)",
+  "koopman_f1": 1.0,
+  "koopman_auroc": 1.0,
+  "state_pred_mse": 0.0014536521630361676,
+  "rk4_20step_us": 108.0010225,
+  "koopman_onnx_us": 4.805262,
+  "speedup_vs_rk4": 22.47557417264657
+}
