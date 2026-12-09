@@ -1,3 +1,9 @@
+models/*
+results/*
+data/*
+__pycache__
+
+
 prop01_neuro_symbolic_cbf_dl/models/*
 prop01_neuro_symbolic_cbf_dl/results/*
 prop01_neuro_symbolic_cbf_dl/data/*
