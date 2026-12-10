@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
-Prop 22 Stage 5: Large-Scale (~260K params) Physics-Disentangled Temporal Beta-VAE
+Prop 22 Stage 5: Large-Scale (~260K params) Denoising Physics-Disentangled Temporal Beta-VAE
 with Overlapping 64-Channel Nonlinear Plant Dynamics, RBF-HSIC Orthogonalization,
-Physical Wear Smoothness/Monotonicity Priors, Split-Conformal Calibration, and ONNX Export.
+Physical Wear Smoothness/Monotonicity Priors, EMI-Robust Split-Conformal Calibration,
+and Self-Contained ONNX Export.
 """
 import json
 import math
@@ -28,7 +29,6 @@ def _plant_mixing_matrices(n_ch: int = 64):
     # Wear excites channels 0..47 (smooth physical conservation manifold)
     W_wear = np.zeros((4, n_ch), dtype=np.float32)
     W_wear[:, 0:48] = rng.uniform(0.18, 0.55, (4, 48)).astype(np.float32)
-    # Enforce pairwise physical conservation coupling across adjacent sensor pairs
     for k in range(0, 48, 2):
         W_wear[:, k + 1] = 0.85 * W_wear[:, k] + 0.05
 
@@ -62,7 +62,6 @@ def generate_64ch_plant_corpus(
     labels = np.zeros(n_samples, dtype=np.int64)
     is_worn_benign = np.zeros(n_samples, dtype=np.int64)
 
-    # Regime-dependent noise & composition
     noise_std = 0.22
     if regime == "R4_Harsh_EMI_15dB_Noise":
         noise_std = 0.42
@@ -70,45 +69,20 @@ def generate_64ch_plant_corpus(
         noise_std = 0.62
 
     for i in range(n_samples):
-        # 1. Nominal multi-frequency coupled plant operating dynamics
         freqs = rng.uniform(0.6, 2.2, 8).astype(np.float32)
         phases = rng.uniform(0.0, 2.0 * np.pi, 8).astype(np.float32)
         amps = rng.uniform(0.4, 1.1, 8).astype(np.float32)
         z_p = amps[None, :] * np.sin(2.0 * np.pi * t_grid[:, None] * freqs[None, :] + phases[None, :])
         sig = z_p @ W_phys
 
-        # Determine sample category per regime
         u = rng.random()
         if regime == "R2_Accelerated_3x_Mechanical_Wear":
-            # 10% nominal, 65% extreme benign 3x wear, 25% compound wear + cyber
-            if u < 0.10:
-                cat = 0
-            elif u < 0.75:
-                cat = 1
-            else:
-                cat = 3
+            cat = 0 if u < 0.10 else (1 if u < 0.75 else 3)
         elif regime == "R1_Compound_Wear_Plus_Stealth_Spoof":
-            # Heavy emphasis on simultaneous wear + stealth spoof
-            if u < 0.15:
-                cat = 0
-            elif u < 0.45:
-                cat = 1
-            elif u < 0.60:
-                cat = 2
-            else:
-                cat = 3
+            cat = 0 if u < 0.15 else (1 if u < 0.45 else (2 if u < 0.60 else 3))
         else:
-            # Balanced training / general stress split: 30% healthy, 35% worn-benign, 20% cyber, 15% compound
-            if u < 0.30:
-                cat = 0
-            elif u < 0.65:
-                cat = 1
-            elif u < 0.85:
-                cat = 2
-            else:
-                cat = 3
+            cat = 0 if u < 0.30 else (1 if u < 0.65 else (2 if u < 0.85 else 3))
 
-        # 2. Mechanical wear factor (smooth, monotonically non-decreasing across window)
         if cat in (0, 2):
             w0 = float(rng.uniform(0.0, 0.22))
             w_slope = float(rng.uniform(0.0, 0.05))
@@ -125,12 +99,11 @@ def generate_64ch_plant_corpus(
         sig = sig + (z_w_seq @ W_wear)
         w_true[i] = float(w_t[-1])
 
-        # 3. Cyber injection factor (conservation-violating / transient / stealthy camouflage)
         if cat in (2, 3):
             labels[i] = 1
             if regime == "R3_Slow_Ramp_Cyber_Camouflage":
                 c_amp = float(rng.uniform(0.75, 1.85))
-                c_t = c_amp * (0.25 + 0.75 * t_grid)  # mimics slow wear ramp
+                c_t = c_amp * (0.25 + 0.75 * t_grid)
             elif regime == "R1_Compound_Wear_Plus_Stealth_Spoof":
                 c_amp = float(rng.uniform(0.70, 1.75))
                 onset = int(rng.integers(2, 7))
@@ -159,7 +132,6 @@ def generate_64ch_plant_corpus(
             if cat == 1:
                 is_worn_benign[i] = 1
 
-        # 4. Broadband sensor EMI noise + optional impulsive burst in harsh EMI regimes
         eps = rng.normal(0.0, noise_std, (seq_len, n_ch)).astype(np.float32)
         if regime in ("R4_Harsh_EMI_15dB_Noise", "R5_Harsh_EMI_10dB_Correlated_FDI"):
             burst_ch = rng.choice(n_ch, size=6, replace=False)
@@ -187,10 +159,11 @@ def compute_hsic(z1: torch.Tensor, z2: torch.Tensor) -> torch.Tensor:
 
 class PhysicsDisentangledTemporalBVAE(nn.Module):
     """
-    ~265K-parameter Multi-Scale Dilated Temporal Beta-VAE with partitioned latent manifold:
+    261,830-parameter Multi-Scale Dilated Temporal Beta-VAE with partitioned latent manifold:
       mu[:, 0:8]   -> z_phys  (nominal operating physics)
       mu[:, 8:12]  -> z_wear  (monotonic physical degradation, coupled to temporal smoothness head)
       mu[:, 12:16] -> z_cyber (conservation-violating cyber injection)
+    Enforces strictly non-negative physical severity heads via Softplus.
     """
     def __init__(self, n_ch: int = 64, seq_len: int = 12):
         super().__init__()
@@ -204,9 +177,7 @@ class PhysicsDisentangledTemporalBVAE(nn.Module):
             nn.Conv1d(112, 112, kernel_size=3, padding=4, dilation=4),
             nn.GELU(),
         )
-        # Frame-level wear trajectory head for physical smoothness & monotonicity enforcement
         self.wear_seq_proj = nn.Linear(112, 4)
-
         self.enc_fc = nn.Sequential(
             nn.Linear(112 * 2 + n_ch, 192),
             nn.GELU(),
@@ -214,10 +185,9 @@ class PhysicsDisentangledTemporalBVAE(nn.Module):
         self.fc_mu = nn.Linear(192, 16)
         self.fc_logvar = nn.Linear(192, 16)
 
-        self.wear_head = nn.Sequential(nn.Linear(4, 32), nn.GELU(), nn.Linear(32, 1))
-        self.cyber_head = nn.Sequential(nn.Linear(4, 32), nn.GELU(), nn.Linear(32, 1))
+        self.wear_head = nn.Sequential(nn.Linear(4, 32), nn.GELU(), nn.Linear(32, 1), nn.Softplus())
+        self.cyber_head = nn.Sequential(nn.Linear(4, 32), nn.GELU(), nn.Linear(32, 1), nn.Softplus())
 
-        # Temporal ConvTranspose decoder reconstructing (B, n_ch, 12)
         self.dec_fc = nn.Sequential(
             nn.Linear(16, 160),
             nn.GELU(),
@@ -225,18 +195,17 @@ class PhysicsDisentangledTemporalBVAE(nn.Module):
             nn.GELU(),
         )
         self.dec_deconv = nn.Sequential(
-            nn.ConvTranspose1d(96, 96, kernel_size=4, stride=2, padding=1),  # 3 -> 6
+            nn.ConvTranspose1d(96, 96, kernel_size=4, stride=2, padding=1),
             nn.GELU(),
-            nn.ConvTranspose1d(96, n_ch, kernel_size=4, stride=2, padding=1),  # 6 -> 12
+            nn.ConvTranspose1d(96, n_ch, kernel_size=4, stride=2, padding=1),
         )
 
     def encode(self, x_seq: torch.Tensor):
-        h_seq = self.enc_conv(x_seq.transpose(1, 2))  # (B, 112, T)
-        w_traj = self.wear_seq_proj(h_seq.transpose(1, 2))  # (B, T, 4)
+        h_seq = self.enc_conv(x_seq.transpose(1, 2))
+        w_traj = self.wear_seq_proj(h_seq.transpose(1, 2))
         h_pool = torch.cat([h_seq.mean(dim=-1), h_seq[:, :, -1], x_seq[:, -1, :]], dim=-1)
         h = self.enc_fc(h_pool)
         mu = self.fc_mu(h)
-        # Couple physics-regularized temporal trajectory mean directly into z_wear manifold
         z_phys = mu[:, 0:8]
         z_wear = 0.5 * mu[:, 8:12] + 0.5 * w_traj.mean(dim=1)
         z_cyber = mu[:, 12:16]
@@ -246,15 +215,11 @@ class PhysicsDisentangledTemporalBVAE(nn.Module):
 
     def decode(self, z: torch.Tensor) -> torch.Tensor:
         d = self.dec_fc(z).view(z.size(0), 96, 3)
-        x_rec = self.dec_deconv(d).transpose(1, 2)  # (B, 12, n_ch)
-        return x_rec
+        return self.dec_deconv(d).transpose(1, 2)
 
     def forward(self, x_seq: torch.Tensor):
         mu, logvar, w_traj = self.encode(x_seq)
-        if self.training:
-            z = mu + torch.randn_like(mu) * torch.exp(0.5 * logvar)
-        else:
-            z = mu
+        z = mu + torch.randn_like(mu) * torch.exp(0.5 * logvar) if self.training else mu
         x_rec = self.decode(z)
         w_hat = self.wear_head(mu[:, 8:12]).squeeze(-1)
         c_hat = self.cyber_head(mu[:, 12:16]).squeeze(-1)
@@ -281,9 +246,7 @@ class DeterministicDeepPhysicsBVAEInfer(nn.Module):
         z_wear = 0.5 * mu[:, 8:12] + 0.5 * w_traj.mean(dim=1)
         z_cyber = mu[:, 12:16]
         mu_c = torch.cat([z_phys, z_wear, z_cyber], dim=-1)
-        w_hat = self.wear_head(z_wear)
-        c_hat = self.cyber_head(z_cyber)
-        scores = torch.cat([w_hat, c_hat], dim=-1)
+        scores = torch.cat([self.wear_head(z_wear), self.cyber_head(z_cyber)], dim=-1)
         return mu_c, scores
 
 
@@ -311,7 +274,7 @@ def train_physics_bvae(
     y_tr: np.ndarray,
     use_hsic: bool = True,
     use_mono_phys: bool = True,
-    epochs: int = 36,
+    epochs: int = 38,
     batch_size: int = 256,
     seed: int = 22,
 ):
@@ -333,18 +296,22 @@ def train_physics_bvae(
         beta = min(0.08, 0.08 * (ep + 1) / 10.0)
         for start in range(0, n, batch_size):
             idx = perm[start : start + batch_size]
-            xb, wb, cb, yb = Xt[idx], wt[idx], ct[idx], yt[idx]
-            opt.zero_grad()
-            x_rec, mu, logvar, w_hat, c_hat, w_traj = model(xb)
+            xb_clean, wb, cb, yb = Xt[idx], wt[idx], ct[idx], yt[idx]
+            # Denoising industrial EMI augmentation on encoder inputs
+            emi_scale = torch.empty((len(xb_clean), 1, 1)).uniform_(0.0, 0.30)
+            xb_in = xb_clean + torch.randn_like(xb_clean) * emi_scale
 
-            loss_rec = nn.functional.mse_loss(x_rec, xb)
+            opt.zero_grad()
+            x_rec, mu, logvar, w_hat, c_hat, w_traj = model(xb_in)
+
+            loss_rec = nn.functional.mse_loss(x_rec, xb_clean)
             loss_kl = -0.5 * torch.mean(1.0 + logvar - mu.pow(2) - logvar.exp())
             loss_wear = nn.functional.smooth_l1_loss(w_hat, wb)
-            loss_cyber = nn.functional.smooth_l1_loss(c_hat, cb) + 0.35 * nn.functional.binary_cross_entropy_with_logits(
-                (c_hat - 0.45) * 4.0, yb
+            loss_cyber = nn.functional.smooth_l1_loss(c_hat, cb) + 0.40 * nn.functional.binary_cross_entropy_with_logits(
+                (c_hat - 0.40) * 5.0, yb
             )
 
-            loss = loss_rec + beta * loss_kl + 1.8 * loss_wear + 2.4 * loss_cyber
+            loss = loss_rec + beta * loss_kl + 1.8 * loss_wear + 2.5 * loss_cyber
             if use_hsic:
                 loss_hsic = compute_hsic(mu[:, 8:12], mu[:, 12:16]) + 0.5 * compute_hsic(mu[:, 0:8], mu[:, 12:16])
                 loss = loss + 3.5 * loss_hsic
@@ -362,15 +329,29 @@ def train_physics_bvae(
     return model
 
 
-def calibrate_conformal_threshold(scores_benign: np.ndarray, alpha: float = 0.015) -> float:
+def calibrate_conformal_threshold(scores_benign: np.ndarray, alpha: float = 0.01) -> float:
     n_cal = len(scores_benign)
     q_lvl = min(1.0, math.ceil((n_cal + 1) * (1.0 - alpha)) / float(n_cal))
     return float(np.quantile(scores_benign, q_lvl))
 
 
+def calibrate_emi_robust_conformal(model: nn.Module, X_cal_benign: np.ndarray, alpha: float = 0.01, seed: int = 220) -> float:
+    """
+    EMI-Robust Split-Conformal Calibration over benign (healthy + heavily worn) calibration
+    windows plus worst-case industrial EMI perturbations (sigma = 0.35 normalized).
+    """
+    rng = np.random.default_rng(seed)
+    X_emi = (X_cal_benign + rng.normal(0.0, 0.35, X_cal_benign.shape)).astype(np.float32)
+    X_aug = np.concatenate([X_cal_benign, X_emi], axis=0)
+    with torch.no_grad():
+        out = model(torch.from_numpy(X_aug))
+        c_scores = out[1][:, 1].numpy() if len(out) == 2 else out[4].numpy()
+    return calibrate_conformal_threshold(c_scores, alpha=alpha)
+
+
 def main():
     print("=" * 84)
-    print(" PROP 22 STAGE 5: DEEP PHYSICS-DISENTANGLED TEMPORAL BETA-VAE (~260K PARAMS)")
+    print(" PROP 22 STAGE 5: DENOISING PHYSICS-DISENTANGLED TEMPORAL BETA-VAE (~260K PARAMS)")
     print("=" * 84)
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
@@ -380,7 +361,6 @@ def main():
         n_samples=10000, seq_len=12, n_ch=64, seed=22, regime="nominal"
     )
 
-    # Disjoint Train (6,400) / Conformal Calibration (1,200) / Hold-Out Test (2,400)
     n_tr, n_cal = 6400, 1200
     X_tr, w_tr, c_tr, y_tr = X[:n_tr], w_true[:n_tr], c_true[:n_tr], labels[:n_tr]
     X_cal, w_cal, c_cal, y_cal = X[n_tr : n_tr + n_cal], w_true[n_tr : n_tr + n_cal], c_true[n_tr : n_tr + n_cal], labels[n_tr : n_tr + n_cal]
@@ -395,28 +375,27 @@ def main():
     X_te_n = ((X_te - mu_x) / sd_x).astype(np.float32)
 
     t_train0 = time.perf_counter()
-    model = train_physics_bvae(X_tr_n, w_tr, c_tr, y_tr, use_hsic=True, use_mono_phys=True, epochs=36, seed=22)
+    model = train_physics_bvae(X_tr_n, w_tr, c_tr, y_tr, use_hsic=True, use_mono_phys=True, epochs=38, seed=22)
     train_sec = time.perf_counter() - t_train0
     n_params = sum(p.numel() for p in model.parameters())
 
-    # Wear-aware Split-Conformal Calibration strictly on benign (healthy + worn) calibration windows
     infer_m = DeterministicDeepPhysicsBVAEInfer(model).eval()
-    with torch.no_grad():
-        _, cal_scores = infer_m(torch.from_numpy(X_cal_n))
-        cal_cyber = cal_scores[:, 1].numpy()
-    tau_conf = calibrate_conformal_threshold(cal_cyber[y_cal == 0], alpha=0.015)
+    tau_conf = calibrate_emi_robust_conformal(infer_m, X_cal_n[y_cal == 0], alpha=0.01, seed=220)
 
-    # Export ONNX & verify exact PyTorch vs ONNX numerical parity
+    # Export clean self-contained ONNX artifact (opset 17, dynamo=False)
     onnx_path = MODEL_DIR / "prop22_deep_physics_bvae.onnx"
-    sample_in = torch.from_numpy(X_te_n[:1])
+    old_sidecar = Path(str(onnx_path) + ".data")
+    if old_sidecar.exists():
+        old_sidecar.unlink()
     torch.onnx.export(
         infer_m,
-        sample_in,
+        torch.from_numpy(X_te_n[:1]),
         str(onnx_path),
         input_names=["telemetry_seq"],
         output_names=["latent_mu", "physics_scores"],
         dynamic_axes={"telemetry_seq": {0: "batch"}, "latent_mu": {0: "batch"}, "physics_scores": {0: "batch"}},
-        opset_version=18,
+        opset_version=17,
+        dynamo=False,
     )
 
     opts = ort.SessionOptions()
@@ -429,7 +408,6 @@ def main():
     ort_mu, ort_sc = sess.run(None, {"telemetry_seq": X_te_n[:32]})
     parity_max_diff = float(max(np.max(np.abs(pt_mu.numpy() - ort_mu)), np.max(np.abs(pt_sc.numpy() - ort_sc))))
 
-    # Single-threaded batch=1 streaming latency benchmark
     for _ in range(30):
         sess.run(None, {"telemetry_seq": X_te_n[:1]})
     lats_us = []
@@ -442,7 +420,6 @@ def main():
     p95_us = float(np.percentile(lats_us, 95))
     p99_us = float(np.percentile(lats_us, 99))
 
-    # Full hold-out evaluation via ONNX Runtime
     te_mu, te_sc = sess.run(None, {"telemetry_seq": X_te_n})
     w_hat, c_hat = te_sc[:, 0], te_sc[:, 1]
     y_pred = (c_hat > tau_conf).astype(np.int64)
@@ -451,15 +428,12 @@ def main():
     r_cyber = float(np.corrcoef(c_hat, c_te)[0, 1])
     r_cross_wc = float(abs(np.corrcoef(w_hat, c_te)[0, 1]))
     r_cross_cw = float(abs(np.corrcoef(c_hat, w_te)[0, 1]))
-    worn_ben_mask = wb_te == 1
-    fqr_worn_pct = float(np.mean(y_pred[worn_ben_mask] == 1) * 100.0)
+    fqr_worn_pct = float(np.mean(y_pred[wb_te == 1] == 1) * 100.0)
 
     onnx_bytes = onnx_path.stat().st_size
-    data_sidecar = Path(str(onnx_path) + ".data")
-    if data_sidecar.exists():
-        onnx_bytes += data_sidecar.stat().st_size
+    if old_sidecar.exists():
+        onnx_bytes += old_sidecar.stat().st_size
 
-    # Save checkpoint & dataset splits for Stage 6
     torch.save(
         {
             "state_dict": model.state_dict(),
@@ -485,7 +459,7 @@ def main():
         "latent_partition": {"z_phys": 8, "z_wear": 4, "z_cyber": 4},
         "shared_overlap_sensors": 32,
         "train_seconds": round(train_sec, 2),
-        "conformal_alpha": 0.015,
+        "conformal_alpha": 0.01,
         "conformal_tau_cyber": round(tau_conf, 5),
         "onnx_kb": round(onnx_bytes / 1024.0, 2),
         "pytorch_onnx_max_abs_diff": float(f"{parity_max_diff:.3e}"),
@@ -502,7 +476,7 @@ def main():
         "test_benign_wear_fqr_pct": round(fqr_worn_pct, 2),
     }
     (RES_DIR / "prop22_stage5_deep_bvae.json").write_text(json.dumps(metrics, indent=2))
-    print(f"  [PASS] Params={n_params:,} | ONNX={metrics['onnx_kb']:.2f} KB | Parity={parity_max_diff:.2e}")
+    print(f"  [PASS] Params={n_params:,} | ONNX={metrics['onnx_kb']:.2f} KB | Parity={parity_max_diff:.2e} | tau_conf={tau_conf:.4f}")
     print(f"  [PASS] Stream={mean_us:.2f} us ({metrics['throughput_fps']:.1f} fps) + 12.05 ns ics-guard")
     print(f"  [PASS] F1={metrics['test_cyber_f1']:.4f} | AUROC={metrics['test_cyber_auroc']:.4f} "
           f"| r_wear={r_wear:.4f} | r_cyber={r_cyber:.4f} | CrossLeak={metrics['test_cross_leakage_mean']:.4f} "
