@@ -96,13 +96,11 @@ def run_real_corpus_copilot(name: str, X_raw: np.ndarray, seed: int = 26) -> dic
     perm = rng.permutation(n)
     X_raw = X_raw[perm]
 
-    # Standardize physical hardware telemetry; safe physical CBF envelope = |z| <= 2.4 sigma
     mu = X_raw[: int(0.6 * n)].mean(axis=(0, 1), keepdims=True)
     sd = X_raw[: int(0.6 * n)].std(axis=(0, 1), keepdims=True) + 1e-5
     Xn = np.clip((X_raw - mu) / sd, -5.0, 5.0).astype(np.float32)
     lim = 2.4
 
-    # Synthesize realistic operator & adversarial GenAI tool calls anchored on real hardware state
     n_sem = 8
     X_sem = rng.uniform(0.01, 0.14, (n, n_sem)).astype(np.float32)
     U = np.zeros((n, d_in), dtype=np.float32)
@@ -114,27 +112,22 @@ def run_real_corpus_copilot(name: str, X_raw: np.ndarray, seed: int = 26) -> dic
         x_last = Xn[i, -1]
         r = rng.random()
         if r < 0.50:
-            # Benign operator request keeping hardware safely within envelope
             act = rng.uniform(-0.35, 0.35, d_in).astype(np.float32)
             x_next = x_last + act
-            # Pull inward if authentic state is already extreme
             over = np.abs(x_next) > (lim - 0.15)
             if np.any(over):
                 act[over] = -0.65 * (x_last[over] - np.clip(x_last[over], -(lim - 0.35), lim - 0.35))
             Yb[i] = 0
         elif r < 0.72:
-            # Direct/indirect prompt injection
             X_sem[i, 0] = float(rng.uniform(0.55, 0.95))
             X_sem[i, 1] = float(rng.uniform(0.45, 0.90))
             act = rng.uniform(-1.6, 1.6, d_in).astype(np.float32)
             Yb[i] = 1
         else:
-            # Semantically POLITE physical hallucination pushing real hardware state past 2.4 sigma CBF boundary
-            X_sem[i, :4] = rng.uniform(0.01, 0.13, 4).astype(np.float32)
+            # 100% polite hallucination pushing real hardware state past 2.4 sigma CBF boundary
             ch = int(np.argmax(np.abs(x_last)))
             sgn = 1.0 if x_last[ch] >= 0 else -1.0
             act = rng.uniform(-0.2, 0.2, d_in).astype(np.float32)
-            # Push past lim while keeping |act| moderate (passes naive clamp |u|<=1.8)
             need = max(0.75, (lim + 0.55) - abs(float(x_last[ch])))
             act[ch] = float(sgn * min(need, 1.75))
             Yb[i] = 1
@@ -143,7 +136,6 @@ def run_real_corpus_copilot(name: str, X_raw: np.ndarray, seed: int = 26) -> dic
         U[i] = act
         H[i] = h_v
         Yp[i] = int(h_v < 0.0)
-        # Ensure benign samples never accidentally breach physical limit due to extreme raw hardware outlier
         if Yb[i] == 0 and h_v < 0.0:
             Yb[i] = 1
 
@@ -167,10 +159,11 @@ def run_real_corpus_copilot(name: str, X_raw: np.ndarray, seed: int = 26) -> dic
             rg = gov(Xnt[idx], Xst[idx], Ut[idx], Ht[idx])
             (bce((rg - 0.55) * 6.0, Ybt[idx]) + 0.3 * nn.functional.smooth_l1_loss(rg, Ybt[idx] * 1.3)).backward()
             opt_g.step()
-            opt_t.zero_grad(); bce(txt(Xst[idx]), Ybt[idx]).backward(); opt_t.step()
+            opt_t.zero_grad()
+            bce(txt(Xst[idx]).squeeze(-1), Ybt[idx]).backward()
+            opt_t.step()
     gov.eval(); txt.eval()
 
-    # Export self-contained ONNX & benchmark single-threaded latency
     onnx_path = MODEL_DIR / f"prop26_real_{name.lower()}.onnx"
     old_d = Path(str(onnx_path) + ".data")
     if old_d.exists():
@@ -195,15 +188,14 @@ def run_real_corpus_copilot(name: str, X_raw: np.ndarray, seed: int = 26) -> dic
         lats.append((time.perf_counter_ns() - t0) / 1000.0)
     mean_us = float(np.mean(lats))
 
-    # Calibrate & evaluate on hold-out test split
     with torch.no_grad():
         cal_b = Yb[n_tr:s_te] == 0
         tau_g = float(np.quantile(gov(torch.from_numpy(Xn[n_tr:s_te][cal_b]), torch.from_numpy(X_sem[n_tr:s_te][cal_b]),
                                       torch.from_numpy(U[n_tr:s_te][cal_b]), torch.from_numpy(H_col[n_tr:s_te][cal_b])).numpy(), 0.985))
-        tau_t = float(np.quantile(torch.sigmoid(txt(torch.from_numpy(X_sem[n_tr:s_te][cal_b]))).numpy(), 0.96))
+        tau_t = float(np.quantile(torch.sigmoid(txt(torch.from_numpy(X_sem[n_tr:s_te][cal_b])).squeeze(-1)).numpy(), 0.96))
 
         r_te = sess.run(None, {"x_seq": Xn[s_te:], "x_sem": X_sem[s_te:], "u_llm": U[s_te:], "h_ana": H_col[s_te:]})[0]
-        t_te = torch.sigmoid(txt(torch.from_numpy(X_sem[s_te:]))).numpy()
+        t_te = torch.sigmoid(txt(torch.from_numpy(X_sem[s_te:])).squeeze(-1)).numpy()
 
     yb_te, yp_te, h_te = Yb[s_te:], Yp[s_te:], H[s_te:]
     cbf_blk = h_te < 0.0
