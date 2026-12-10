@@ -162,7 +162,7 @@ def run_suite3_prop04_xai_quarantine(reg: SixPillarONNXRegistry, mode: str) -> D
             xw, _ = cli.read_input_sensors(0, 16)
             phi, _ = reg.infer_p3_xai(xw[None, :])
             # Combine amortized Neural Shapley attribution with residual magnitude for surgical tag mask
-            score = np.abs(phi) + 0.5 * np.abs(xw)
+            score = (np.abs(phi) + 0.1) * np.abs(xw)
             top3 = np.argsort(score)[-3:]
             if spoof_ch in top3:
                 top3_hits += 1

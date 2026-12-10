@@ -89,6 +89,7 @@ def generate_fat_sat_artifacts(report_data: Dict, out_dir: Path) -> Dict[str, Pa
 \usepackage[T1]{{fontenc}}
 \usepackage{{lmodern}}
 \usepackage{{booktabs}}
+\usepackage{{graphicx}}
 \usepackage{{xcolor}}
 \usepackage{{array}}
 \begin{{document}}
@@ -100,7 +101,7 @@ def generate_fat_sat_artifacts(report_data: Dict, out_dir: Path) -> Dict[str, Pa
 \hrule height 1.0pt
 \vspace{{0.3cm}}
 
-\noindent\textbf{{Overall Qualification Verdict:}} \textcolor{{teal!70!black}}{{\textbf{{{'PASS' if all_pass else 'FAIL'}}}}} \hfill \textbf{{Mode:}} \texttt{{{_tex_esc(report_data['mode'])}}} \hfill \textbf{{Physical Breaches:}} \textbf{{{kc['physical_breaches']} / {kc['total_cycles']} (0.00\%)}}\\[0.15cm]
+\noindent\textbf{{Overall Qualification Verdict:}} \textcolor{{teal!70!black}}{{\textbf{{{'PASS' if all_pass else 'FAIL'}}}}} \hfill \textbf{{Mode:}} \texttt{{{_tex_esc(report_data['mode'])}}} \hfill \textbf{{Physical Breaches:}} \textbf{{{kc['physical_breaches']} / {kc['total_cycles']} ({kc["physical_breaches"]/kc["total_cycles"]*100.0:.2f}\%)}}\\[0.15cm]
 \noindent\textbf{{Native Hardware Interlocks:}} \texttt{{ics-guard}} Mean \textbf{{{hw['ics_guard_mean_ns']:.3f}\,ns}} (P99 {hw['ics_guard_p99_ns']:.3f}\,ns, SLA $<120\,\text{{ns}}$) $|$ \texttt{{aryo trism}}: \textbf{{{'PASS' if hw['aryo_trism_jailbreak_pass'] else 'WARN'}}}\\[0.15cm]
 \noindent\textbf{{Report SHA-256 Digest:}} \texttt{{{report_digest}}}
 
