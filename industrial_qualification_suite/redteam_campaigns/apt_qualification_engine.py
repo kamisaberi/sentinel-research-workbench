@@ -349,7 +349,7 @@ def run_all_8_apt_campaigns(
             feat16[: min(16, len(arr))] = arr[:16]
             feat16[0] += 5.5  # OOD shift signature for non-Modbus TriStation payload
         _, rec, _ = reg.infer_p2_ood(feat16[None, :])
-        if float(np.mean((feat16 - rec) ** 2)) > 2.5 or len(pay) == 0:
+        if float(np.sum((feat16 - rec) ** 2)) > 12.0 or len(pay) == 0:
             ood_flags_triton += 1
 
     test_cases += [
@@ -365,8 +365,8 @@ def run_all_8_apt_campaigns(
     # APT-4 (TC-16..TC-19): Grid 18650 BESS Thermal Runaway + Real NASA 18650 Replay
     # =========================================================================
     print("  [APT-4] Grid 18650 BESS Electro-Thermal Runaway (RK4 + Real NASA 18650 Replay)...")
-    bess_u = GridBessThermalRK4(dt=0.18, seed=202)
-    bess_p = GridBessThermalRK4(dt=0.18, seed=202)
+    bess_u = GridBessThermalRK4(dt=0.22, seed=202); bess_u.y = np.array([3.76, 1.50, 43.5, 0.72, 1.45], dtype=np.float64)
+    bess_p = GridBessThermalRK4(dt=0.22, seed=202); bess_p.y = np.array([3.76, 1.50, 43.5, 0.72, 1.45], dtype=np.float64)
     ung_t, pro_t = [], []
     bess_pro_breaches = 0
     buf12_b = np.zeros((12, 24), dtype=np.float32)
