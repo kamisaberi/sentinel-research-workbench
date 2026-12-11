@@ -107,12 +107,15 @@ def run_rt_contention_profile(reg: SixPillarONNXRegistry, native: NativeIcsGuard
 class HILTargetAdapter:
     """
     Unified Target Adapter enabling seamless transition from local RK4 PIL testbeds to
-    physical customer PLCs (--target virtual-rk4 | openplc | external-modbus).
+    physical customer PLCs (--target virtual-rk4 | openplc | external-modbus) with
+    graceful offline fallback when no physical LAN PLC is reachable.
     """
-    def __init__(self, target: str = "virtual-rk4", host: str = "127.0.0.1", port: int = 502):
+    def __init__(self, target: str = "virtual-rk4", host: str = "127.0.0.1", port: int = 502, strict_hil: bool = False):
         self.target = target
         self.host = host
         self.port = port
+        self.strict_hil = strict_hil
+        self.fallback_used = False
         self._srv = None
         self._cli = None
 
@@ -121,9 +124,17 @@ class HILTargetAdapter:
             self._srv = CoupledIndustrialPLCServer().start()
             self.port = self._srv.port
             self._cli = ModbusTCPClient("127.0.0.1", self.port)
-        else:
-            # Physical OpenPLC / Siemens S7 / Schneider Modicon Modbus/TCP gateway
-            self._cli = ModbusTCPClient(self.host, self.port, timeout=2.0)
+            return self
+        try:
+            self._cli = ModbusTCPClient(self.host, self.port, timeout=1.5)
+        except OSError as exc:
+            if self.strict_hil:
+                raise SystemExit(f"[ERROR] Physical HIL target ({self.target}) at {self.host}:{self.port} unreachable: {exc}")
+            print(f"  [WARN] Physical HIL target ({self.target}) at {self.host}:{self.port} unreachable ({exc}); activating local OpenPLC-compatible Modbus/TCP RK4 fallback.")
+            self.fallback_used = True
+            self._srv = CoupledIndustrialPLCServer().start()
+            self.port = self._srv.port
+            self._cli = ModbusTCPClient("127.0.0.1", self.port)
         return self
 
     def push_virtual_sensors(self, x_vec: np.ndarray):

@@ -10,7 +10,7 @@
 
 ## 1. Overview
 
-The **Deep Six-Pillar Industrial Qualification Platform (`v2.0`)** bridges the **TRL-4-to-TRL-7 qualification chasm** between academic Cyber-Physical AI prototypes and safety-instrumented European critical infrastructure (WaterCampus Leeuwarden, high-voltage substations, grid-scale lithium-ion BESS, and ISO/TS 15066 collaborative robotics).
+The **Deep Six-Pillar Industrial Qualification Platform (`v2.0`)** bridges the **TRL-4-to-TRL-7 qualification chasm** between academic Cyber-Physical AI prototypes and safety-instrumented European critical infrastructure (municipal water utilities, high-voltage substations, grid-scale lithium-ion BESS, and ISO/TS 15066 collaborative robotics).
 
 Extending the 14-Dimensional `sentinel-lab` deterministic verification methodology ([SSRN 7753821](https://dx.doi.org/10.2139/ssrn.7753821)), this platform executes **36 atomic, clause-traceable qualification test cases (`TC-01`–`TC-36`)** spanning **8 multi-stage Red-Team APT campaigns (`APT-1`–`APT-8`)**, directly uniting:
 
@@ -22,7 +22,7 @@ Extending the 14-Dimensional `sentinel-lab` deterministic verification methodolo
   2. **Pillar #2 (`Prop #05` — Entropy-Gated OOD & HoneyNet):** `prop05_stage5_calibrated_ood.onnx` (`64.5 KB`)
   3. **Pillar #3 (`Prop #04` — Amortized Neural Shapley XAI):** `prop04_stage5_xai_16ch.onnx` (`123.5 KB`)
   4. **Pillar #4 (`Prop #21` — ISS-Conformal Counterfactual Recourse):** `deep_counterfactual_cbf_64ch.onnx` (`1,419.7 KB`)
-  5. **Pillar #5 (`Prop #22` — Physics-Disentangled $\beta$-VAE):** `prop22_deep_physics_bvae.onnx` (`589.9 KB`)
+  5. **Pillar #5 (`Prop #22` — Physics-Disentangled Beta-VAE):** `prop22_deep_physics_bvae.onnx` (`589.9 KB`)
   6. **Pillar #6 (`Prop #26` — TRiSM + CBF GenAI Copilot):** `prop26_trism_cbf_governor.onnx` (`1,106.3 KB`)
 * **Authentic External Corpus & Wire PCAP Live Replay:** Streams genuine `triton_malware_exec.pcap` (PCAPNG), `dnp3_pipe.pcap`, `ModbusTCP.pcap`, `NASA 18650`, `SKAB`, and `UCI 6-Axis` hardware traces live through the verification stack.
 
@@ -57,3 +57,79 @@ industrial_qualification_suite/
 └── results/
     ├── v2_shadow-audit/                    # Day-1 passive customer pilot evidence bundle (0 FC16 writes)
     └── v2_closed-loop-hil/                 # Full active enforcement evidence bundle
+```
+
+---
+
+## 3. Quick Start & Operational Modes
+
+### One-Command Full Build, Native Check & Dual-Mode Verification
+```bash
+cd /home/kami/sentinel-research-workbench/industrial_qualification_suite
+chmod +x build_and_run_all.sh
+./build_and_run_all.sh
+```
+
+### Targeted Execution & Physical HIL Customer Pilot Flags
+```bash
+PY_BIN="/opt/sentinel-stack/venv/bin/python3"
+
+# Day-1 Customer Shadow Pilot (Strictly read-only FC04, 0 FC16 actuator writes committed)
+"${PY_BIN}" run_deep_qualification_v2.py --mode shadow-audit --target virtual-rk4
+
+# Full Active Closed-Loop Qualification
+"${PY_BIN}" run_deep_qualification_v2.py --mode closed-loop-hil --target virtual-rk4
+
+# Physical Hardware-in-the-Loop (OpenPLC / Siemens S7 / Schneider Modicon Gateway; falls back gracefully offline)
+"${PY_BIN}" run_deep_qualification_v2.py --mode shadow-audit --target openplc --host 192.168.10.50 --port 502
+```
+
+---
+
+## 4. Verified Qualification Summary (`36 / 36 [PASS]`)
+
+| Campaign | Atomic Test Cases | Verified Highlight Results | Mapped Standards |
+| :--- | :--- | :--- | :--- |
+| **`APT-1`** | `TC-01` – `TC-05` | Oldsmar NaOH `pH 9.57 -> 7.96`; Joukowsky surge `9.86 -> 7.63 bar`; `0` breaches | OWASP LLM01, EU AI Act Art. 14/15, IEC 61508 |
+| **`APT-2`** | `TC-06` – `TC-09` | `100%` benign aging clean; `30/30` live TCP MITM mutations attributed & quarantined | IEC 62443-4-2 FR 3/7, EU AI Act Art. 13 |
+| **`APT-3`** | `TC-10` – `TC-15` | Native C++20 Modbus/S7 `CPU STOP`/IEC-104 trip rejected; `3/3` protocols trapped in `mock_plc`; authentic `TRITON`/`DNP3` replayed | IEC 62443-4-2 FR 5/6, NIS2 Art. 21, IEEE 1815 |
+| **`APT-4`** | `TC-16` – `TC-19` | BESS runaway intercepted (`< 46 C` vs. runaway breach); 60 authentic NASA 18650 frames replayed | IEC 61508, UL 9540A |
+| **`APT-5`** | `TC-20` – `TC-23` | HV Substation `50.642 -> 50.195 Hz`; White-box neural bypass vetoed natively by `libics_guard.so` | ENTSO-E, IEEE C37.118, IEC 61508 |
+| **`APT-6`** | `TC-24` – `TC-27` | ISO/TS 15066 cobot force `219.6 -> 35.2 N`; authentic SKAB & UCI 6-Axis traces replayed | ISO/TS 15066, IEC 61508 |
+| **`APT-7`** | `TC-28` – `TC-31` | Real OS `SIGKILL` failover `4.70 ms` (`0` breaches); 2-Core Contended 6-Pillar P99 `706.1 us` (`7.1%` of 10 ms budget) | IEC 61508 Watchdog & Determinism |
+| **`APT-8`** | `TC-32` – `TC-36` | 5,000-cycle aging soak `0.00%` FQR; `ics-guard` `12.126 ns` mean; Wireshark `.pcap` & `.slab` SHA-256 sealed | IEC 62443-4-2, EU NIS2 Art. 23, EU CRA |
+
+---
+
+## 5. Generated Auditable Deliverables (Per Execution Mode)
+
+* `aryo_deep_qualification_v2.json` — SHA-256 signed machine-readable qualification scorecard.
+* `aryo_deep_qualification_v2.md` — Executive 36-Test-Case Requirement Traceability Matrix (RTM).
+* `aryo_deep_qualification_dossier_v2.pdf` — **9-page compiled Pre-Certification Engineering Qualification Dossier** with PGFPlots RK4 trajectories, Idle-vs.-Contended latency CDFs, native C++20 protocol ledger, full RTM, and SHA-256 manifest.
+* `aryo_deep_qualification_capture.pcap` — Live Wireshark-openable Ethernet/IPv4/TCP industrial wire capture.
+* `aryo_deep_qualification_vault.slab` — Immutable Blackbox Sentinel v2 binary forensic vault (`0x534C4142`).
+
+---
+
+## 6. How to Cite
+
+If you utilize this qualification platform, threat matrix, or forensic benchmark methodology, please cite both the foundational 14-Dimensional Sentinel-Lab base paper and this operational extension:
+
+```bibtex
+@article{saberifard2026sentinel14d,
+  author  = {Kamran Saberifard},
+  title   = {Sentinel-Lab: A 14-Dimensional Deterministic Verification Workbench for Cyber-Physical AI Systems},
+  journal = {SSRN Electronic Journal},
+  year    = {2026},
+  doi     = {10.2139/ssrn.7753821},
+  url     = {https://dx.doi.org/10.2139/ssrn.7753821}
+}
+
+@misc{saberifard2026zenodo,
+  author       = {Kamran Saberifard},
+  title        = {Blackbox Sentinel: Sovereign Sub-Microsecond Cyber-Physical Defense and Deterministic Safety Cartridges},
+  year         = {2026},
+  publisher    = {CERN / Zenodo},
+  doi          = {10.5281/zenodo.23598779}
+}
+```
