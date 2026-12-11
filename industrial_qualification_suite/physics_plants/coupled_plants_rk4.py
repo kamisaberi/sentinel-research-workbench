@@ -158,13 +158,14 @@ class GridBessThermalRK4:
             dv = (v_eq - v) / 0.20
             # Arrhenius SEI exothermic onset above 48 C + Joule heating - active cooling
             q_joule = (cur ** 2) * r_int * 3.8
-            q_sei = 0.85 * np.exp(0.18 * max(0.0, temp - 46.0)) if temp > 46.0 else 0.0
+            q_sei = 0.85 * np.exp(0.18 * min(22.0, max(0.0, temp - 46.0))) if temp > 46.0 else 0.0
             q_cool = (0.14 + 0.28 * cool) * (temp - 24.0)
             dtemp = (q_joule + q_sei - q_cool)
             dcap = -1e-4 * (1.0 + 0.4 * abs(cur))
             return np.array([dv, dcur, dtemp, dsoc, dcap], dtype=np.float64)
 
         self.y = rk4_step(deriv, self.y, self.dt)
+        self.y[2] = min(140.0, self.y[2])
         self.y[3] = np.clip(self.y[3], 0.02, 0.99)
         self.y[4] = max(1.10, self.y[4])
 
