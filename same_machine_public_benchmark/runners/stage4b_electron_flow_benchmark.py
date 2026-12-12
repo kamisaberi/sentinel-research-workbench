@@ -8,8 +8,8 @@ Track A Stage 4b — ELECTRON IEC-104 77-Feature Behavioral Flow Benchmark:
 """
 import csv
 import json
+import math
 import sys
-import time
 from pathlib import Path
 from typing import Dict, List, Tuple
 import numpy as np
@@ -25,12 +25,25 @@ if str(ROOT) not in sys.path:
 
 from common.hardware_profiler import run_isolated_cpu_probe
 from common.strict_metrics import strict_pointwise_metrics, roc_and_pr_auc
-from models.kitsune_baseline import KitNETEnsemble, KitsuneRunner
+from models.kitsune_baseline import KitsuneRunner
 
 ELEC_DIR = ROOT / "data" / "track_a_pcaps" / "electron_iec104"
 RES_DIR = ROOT / "results"
 CKPT_DIR = RES_DIR / "checkpoints"
-DROP_COLS = {"Flow ID", "Src IP", "Dst IP", "Src Port", "Dst Port", "Timestamp", "Label"}
+DROP_COLS = {"Flow ID", "Src IP", "Dst IP", "Src Port", "Dst Port", "Timestamp", "Label", ""}
+
+
+def _safe_float(v: str | None) -> float:
+    if v is None:
+        return 0.0
+    s = v.strip()
+    if not s:
+        return 0.0
+    try:
+        x = float(s)
+        return x if math.isfinite(x) else 0.0
+    except Exception:
+        return 0.0
 
 
 def load_flow_csv(pattern: str, feature_cols: List[str] | None = None) -> Tuple[List[str], np.ndarray, np.ndarray]:
@@ -39,10 +52,12 @@ def load_flow_csv(pattern: str, feature_cols: List[str] | None = None) -> Tuple[
     with open(path, "r", encoding="utf-8", errors="ignore") as f:
         reader = csv.DictReader(f)
         if feature_cols is None:
-            feature_cols = [c for c in reader.fieldnames if c not in DROP_COLS]
+            feature_cols = [c for c in (reader.fieldnames or []) if c and c.strip() and c.strip() not in DROP_COLS]
         for r in reader:
             lbl = (r.get("Label") or "").strip().upper()
-            rows.append([float(r[c]) for c in feature_cols])
+            if not lbl:
+                continue
+            rows.append([_safe_float(r.get(c)) for c in feature_cols])
             labels.append(0 if lbl == "NORMAL" else 1)
     X = np.array(rows, dtype=np.float32)
     X = np.sign(X) * np.log1p(np.abs(X))
@@ -108,7 +123,7 @@ class FlowMLPNet(nn.Module):
     def __init__(self, d_in: int = 77):
         super().__init__()
         self.net = nn.Sequential(
-            nn.Linear(d_in, 128), nn.BatchNorm1d(128), nn.ReLU(),
+            nn.Linear(d_in, 128), nn.LayerNorm(128), nn.ReLU(),
             nn.Linear(128, 64), nn.ReLU(),
             nn.Linear(64, 1),
         )
@@ -188,7 +203,6 @@ def run_scenario(name: str, qt_pat: str, a1_pat: str, a2_pat: str, a3_pat: str) 
     _, X_a3, y_a3 = load_flow_csv(a3_pat, cols)
     d_in = len(cols)
 
-    # Strict train/cal from qtester + attacker1 + attacker2; test on 100% unseen attacker3
     X_tr_raw = np.vstack([X_qt, X_a1, X_a2[: int(0.6 * len(X_a2))]])
     y_tr_all = np.concatenate([y_qt, y_a1, y_a2[: int(0.6 * len(X_a2))]])
     X_cal_raw = X_a2[int(0.6 * len(X_a2)) :]
@@ -201,9 +215,7 @@ def run_scenario(name: str, qt_pat: str, a1_pat: str, a2_pat: str, a3_pat: str) 
 
     out: Dict = {"n_features": d_in, "test_flows": int(len(X_te_n)), "test_attacks": int(y_a3.sum()), "unsupervised": {}, "supervised": {}}
 
-    # ---------- Regime 1: Unsupervised Zero-Day (NORMAL-only training) ---------- #
     print("  [Regime 1: Unsupervised Zero-Day (NORMAL-only)]")
-    # 1A. Kitsune-Flow (splits adapted dynamically to 77 dims)
     kit = KitsuneRunner(in_dim=d_in, seed=42)
     kit.model.splits = [(0, 19), (19, 38), (38, 57), (57, d_in)]
     kit.model.subs = nn.ModuleList([nn.Sequential(nn.Linear(b - a, 4), nn.Tanh(), nn.Linear(4, b - a)) for a, b in kit.model.splits])
@@ -214,7 +226,6 @@ def run_scenario(name: str, qt_pat: str, a1_pat: str, a2_pat: str, a3_pat: str) 
     yk, sck = kit.predict(X_te_n, verbose=True)
     out["unsupervised"]["Kitsune_Flow"] = {"metrics": eval_flow_metrics(y_a3, yk, sck), "hardware": hw_kit}
 
-    # 1B. USAD-Flow
     usad = USADFlowNet(d_in=d_in)
     opt1 = torch.optim.AdamW(list(usad.enc.parameters()) + list(usad.dec1.parameters()), lr=2e-3)
     opt2 = torch.optim.AdamW(list(usad.enc.parameters()) + list(usad.dec2.parameters()), lr=2e-3)
@@ -239,7 +250,6 @@ def run_scenario(name: str, qt_pat: str, a1_pat: str, a2_pat: str, a3_pat: str) 
         sc_u = usad_wrap(torch.from_numpy(X_te_n)).numpy()
     out["unsupervised"]["USAD_Flow"] = {"metrics": eval_flow_metrics(y_a3, (sc_u > tau_u).astype(np.int64), sc_u), "hardware": hw_usad}
 
-    # 1C. Sentinel Unsupervised Flow ONNX
     s_unsup = SentinelUnsupFlowNet(d_in=d_in)
     opt_su = torch.optim.AdamW(s_unsup.parameters(), lr=2.5e-3, weight_decay=1e-4)
     for ep in range(1, 17):
@@ -271,7 +281,6 @@ def run_scenario(name: str, qt_pat: str, a1_pat: str, a2_pat: str, a3_pat: str) 
         m, h = v["metrics"], v["hardware"]
         print(f"    [UNSUP] {k:20s} | PtF1={m['point_f1']:.4f} | PR={m['pr_auc']:.4f} | ROC={m['roc_auc']:.4f} | FPR={m['benign_fpr_pct']:5.2f}% | {h['mean_us']:6.2f} us | {h['peak_rss_mb']:5.1f} MB")
 
-    # ---------- Regime 2: Cross-Capture Behavioral Flow Classification ---------- #
     print("  [Regime 2: Cross-Capture Supervised Behavioral Flow (Test = Unseen attacker3)]")
     Xt_all = torch.from_numpy(X_tr_n)
     yt_all = torch.from_numpy(y_tr_all.astype(np.float32))
@@ -288,6 +297,8 @@ def run_scenario(name: str, qt_pat: str, a1_pat: str, a2_pat: str, a3_pat: str) 
             perm = torch.randperm(len(Xt_all))
             for s in range(0, len(Xt_all), 256):
                 idx = perm[s : s + 256]
+                if len(idx) < 2:
+                    continue
                 xb, yb = Xt_all[idx], yt_all[idx]
                 opt.zero_grad()
                 if is_onnx:
@@ -306,7 +317,6 @@ def run_scenario(name: str, qt_pat: str, a1_pat: str, a2_pat: str, a3_pat: str) 
             sess_s = export_onnx_1thread(net, X_cal_n, onnx_s)
             hw = run_isolated_cpu_probe("onnx", onnx_s, seq_len=0, n_ch=d_in, core_id="0", n_iter=350)
             cal_p = score_onnx_loop(sess_s, X_cal_n, "cal-s")
-            # Split-Conformal threshold bounding benign FPR <= 1.5% on held-out calibration normal flows
             cal_ben_p = cal_p[y_cal_all == 0]
             tau = float(np.quantile(cal_ben_p, 0.985)) if len(cal_ben_p) >= 20 else 0.5
             tau = max(0.5, min(0.95, tau))
