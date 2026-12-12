@@ -3,179 +3,179 @@ results
 data
 __pycache__
 
-
-prop01_neuro_symbolic_cbf_dl/models/*
-prop01_neuro_symbolic_cbf_dl/results/*
-prop01_neuro_symbolic_cbf_dl/data/*
-prop01_neuro_symbolic_cbf_dl/__pycache__
-
-prop02_continual_tabular_mae_infonce/models/*
-prop02_continual_tabular_mae_infonce/results/*
-prop02_continual_tabular_mae_infonce/data/*
-prop02_continual_tabular_mae_infonce/__pycache__
-
-prop03_whitebox_adversarial_futility/models/*
-prop03_whitebox_adversarial_futility/results/*
-prop03_whitebox_adversarial_futility/data/*
-prop03_whitebox_adversarial_futility/__pycache__
-
-prop04_sub80ns_explainable_ai_xai/models/*
-prop04_sub80ns_explainable_ai_xai/results/*
-prop04_sub80ns_explainable_ai_xai/data/*
-prop04_sub80ns_explainable_ai_xai/__pycache__
-
-prop05_shannon_entropy_ood_triage/models/*
-prop05_shannon_entropy_ood_triage/results/*
-prop05_shannon_entropy_ood_triage/data/*
-prop05_shannon_entropy_ood_triage/__pycache__
-
-prop06_spatiotemporal_graph_gnn/models/*
-prop06_spatiotemporal_graph_gnn/results/*
-prop06_spatiotemporal_graph_gnn/data/*
-prop06_spatiotemporal_graph_gnn/__pycache__
-
-prop07_packet_mae_sequence_transformer/models/*
-prop07_packet_mae_sequence_transformer/results/*
-prop07_packet_mae_sequence_transformer/data/*
-prop07_packet_mae_sequence_transformer/__pycache__
-
-prop08_causal_fault_vs_attack/models/*
-prop08_causal_fault_vs_attack/results/*
-prop08_causal_fault_vs_attack/data/*
-prop08_causal_fault_vs_attack/__pycache__
-
-
-
-prop09_crossbus_multimodal_infonce/models/*
-prop09_crossbus_multimodal_infonce/results/*
-prop09_crossbus_multimodal_infonce/data/*
-prop09_crossbus_multimodal_infonce/__pycache__
-
-prop10_safe_rl_cbf_shield/models/*
-prop10_safe_rl_cbf_shield/results/*
-prop10_safe_rl_cbf_shield/data/*   
-prop10_safe_rl_cbf_shield/__pycache__
-
-prop11_pinn_sensor_blinding_reconstruction/models/*
-prop11_pinn_sensor_blinding_reconstruction/results/*
-prop11_pinn_sensor_blinding_reconstruction/data/*
-prop11_pinn_sensor_blinding_reconstruction/__pycache__
-
-prop12_fourier_neural_operator_pde/models/*
-prop12_fourier_neural_operator_pde/results/*
-prop12_fourier_neural_operator_pde/data/*
-prop12_fourier_neural_operator_pde/__pycache__
-
-prop13_deep_koopman_latent_cbf/models/*
-prop13_deep_koopman_latent_cbf/results/*
-prop13_deep_koopman_latent_cbf/data/*
-prop13_deep_koopman_latent_cbf/__pycache__
-
-prop14_liquid_ssm_irregular_telemetry/models/*
-prop14_liquid_ssm_irregular_telemetry/results/*
-prop14_liquid_ssm_irregular_telemetry/data/*
-prop14_liquid_ssm_irregular_telemetry/__pycache__
-
-
-prop15_physics_constrained_diffusion/models/*
-prop15_physics_constrained_diffusion/results/*
-prop15_physics_constrained_diffusion/data/*
-prop15_physics_constrained_diffusion/__pycache__
-
-
-prop16_cbf_gated_test_time_training/models/*
-prop16_cbf_gated_test_time_training/results/*
-prop16_cbf_gated_test_time_training/data/*
-prop16_cbf_gated_test_time_training/__pycache__
-
-prop17_deep_survival_ttb_hazard/models/*
-prop17_deep_survival_ttb_hazard/results/*
-prop17_deep_survival_ttb_hazard/data/*
-prop17_deep_survival_ttb_hazard/__pycache__
-
-prop18_wavelet_spectral_harmonic_ae/models/*
-prop18_wavelet_spectral_harmonic_ae/results/*
-prop18_wavelet_spectral_harmonic_ae/data/*
-prop18_wavelet_spectral_harmonic_ae/__pycache__
-
-prop19_topological_persistent_homology/models/*
-prop19_topological_persistent_homology/results/*
-prop19_topological_persistent_homology/data/*
-prop19_topological_persistent_homology/__pycache__
-
-prop20_neural_to_ebpf_jit_distillation/models/*
-prop20_neural_to_ebpf_jit_distillation/results/*
-prop20_neural_to_ebpf_jit_distillation/data/*
-prop20_neural_to_ebpf_jit_distillation/__pycache__
-
-enhanced_docker_propositions/prop01_neuro_symbolic_substation/models/*
-enhanced_docker_propositions/prop01_neuro_symbolic_substation/results/*
-enhanced_docker_propositions/prop01_neuro_symbolic_substation/data/*
-enhanced_docker_propositions/prop01_neuro_symbolic_substation/__pycache__
-
-
-enhanced_docker_propositions/prop02_continual_drift_water/models/*
-enhanced_docker_propositions/prop02_continual_drift_water/results/*
-enhanced_docker_propositions/prop02_continual_drift_water/data/*
-enhanced_docker_propositions/prop02_continual_drift_water/__pycache__
-
-enhanced_docker_propositions/prop06_gnn_9node_synchrophasor/models/*
-enhanced_docker_propositions/prop06_gnn_9node_synchrophasor/results/*
-enhanced_docker_propositions/prop06_gnn_9node_synchrophasor/data/*
-enhanced_docker_propositions/prop06_gnn_9node_synchrophasor/__pycache__
-
-enhanced_docker_propositions/prop10_saferl_uav_swarm_shield/models/*
-enhanced_docker_propositions/prop10_saferl_uav_swarm_shield/results/*
-enhanced_docker_propositions/prop10_saferl_uav_swarm_shield/data/
-enhanced_docker_propositions/prop10_saferl_uav_swarm_shield/__pycache__
-
-enhanced_docker_propositions/prop09_crossbus_surgical_vision/models/*
-enhanced_docker_propositions/prop09_crossbus_surgical_vision/results/*
-enhanced_docker_propositions/prop09_crossbus_surgical_vision/data/*
-enhanced_docker_propositions/prop09_crossbus_surgical_vision/__pycache__
-
-enhanced_docker_propositions/prop20_ebpf_vaccine_5g_slicing/models/*
-enhanced_docker_propositions/prop20_ebpf_vaccine_5g_slicing/results/*
-enhanced_docker_propositions/prop20_ebpf_vaccine_5g_slicing/data/*
-enhanced_docker_propositions/prop20_ebpf_vaccine_5g_slicing/__pycache__
-
-enhanced_docker_propositions/prop04_xai_570_sensor_water/models/*
-enhanced_docker_propositions/prop04_xai_570_sensor_water/results/*
-enhanced_docker_propositions/prop04_xai_570_sensor_water/data/*
-enhanced_docker_propositions/prop04_xai_570_sensor_water/__pycache__
-
-enhanced_docker_propositions/prop05_shannon_ood_honeynet_scada/models/*
-enhanced_docker_propositions/prop05_shannon_ood_honeynet_scada/results
-enhanced_docker_propositions/prop05_shannon_ood_honeynet_scada/data/*
-enhanced_docker_propositions/prop05_shannon_ood_honeynet_scada/__pycache__
-
-
-
-enhanced_docker_propositions/prop17_survival_tbreach_bess/models/*
-enhanced_docker_propositions/prop17_survival_tbreach_bess/results/*
-enhanced_docker_propositions/prop17_survival_tbreach_bess/data/*
-enhanced_docker_propositions/prop17_survival_tbreach_bess/__pycache
-
-enhanced_docker_propositions/prop17_sub1_robotics_jerk_ttb/models/*
-enhanced_docker_propositions/prop17_sub1_robotics_jerk_ttb/results/*
-enhanced_docker_propositions/prop17_sub1_robotics_jerk_ttb/data/*
-enhanced_docker_propositions/prop17_sub1_robotics_jerk_ttb/__pycache
-
-enhanced_docker_propositions/prop17_sub2_scada_valve_waterhammer/models/*
-enhanced_docker_propositions/prop17_sub2_scada_valve_waterhammer/results/*
-enhanced_docker_propositions/prop17_sub2_scada_valve_waterhammer/data/*
-enhanced_docker_propositions/prop17_sub2_scada_valve_waterhammer/__pycache
-
-enhanced_docker_propositions/prop17_sub3_aerospace_uav_ttb/models/*
-enhanced_docker_propositions/prop17_sub3_aerospace_uav_ttb/results/*
-enhanced_docker_propositions/prop17_sub3_aerospace_uav_ttb/data/*
-enhanced_docker_propositions/prop17_sub3_aerospace_uav_ttb/__pycache
-
-enhanced_docker_propositions/prop17_sub4_universal_cps_actuators/models/*
-enhanced_docker_propositions/prop17_sub4_universal_cps_actuators/results/*
-enhanced_docker_propositions/prop17_sub4_universal_cps_actuators/data/*
-enhanced_docker_propositions/prop17_sub4_universal_cps_actuators/__pycache
-
-
-
 !same_machine_public_benchmark/models/*
+
+# prop01_neuro_symbolic_cbf_dl/models/*
+# prop01_neuro_symbolic_cbf_dl/results/*
+# prop01_neuro_symbolic_cbf_dl/data/*
+# prop01_neuro_symbolic_cbf_dl/__pycache__
+
+# prop02_continual_tabular_mae_infonce/models/*
+# prop02_continual_tabular_mae_infonce/results/*
+# prop02_continual_tabular_mae_infonce/data/*
+# prop02_continual_tabular_mae_infonce/__pycache__
+
+# prop03_whitebox_adversarial_futility/models/*
+# prop03_whitebox_adversarial_futility/results/*
+# prop03_whitebox_adversarial_futility/data/*
+# prop03_whitebox_adversarial_futility/__pycache__
+
+# prop04_sub80ns_explainable_ai_xai/models/*
+# prop04_sub80ns_explainable_ai_xai/results/*
+# prop04_sub80ns_explainable_ai_xai/data/*
+# prop04_sub80ns_explainable_ai_xai/__pycache__
+
+# prop05_shannon_entropy_ood_triage/models/*
+# prop05_shannon_entropy_ood_triage/results/*
+# prop05_shannon_entropy_ood_triage/data/*
+# prop05_shannon_entropy_ood_triage/__pycache__
+
+# prop06_spatiotemporal_graph_gnn/models/*
+# prop06_spatiotemporal_graph_gnn/results/*
+# prop06_spatiotemporal_graph_gnn/data/*
+# prop06_spatiotemporal_graph_gnn/__pycache__
+
+# prop07_packet_mae_sequence_transformer/models/*
+# prop07_packet_mae_sequence_transformer/results/*
+# prop07_packet_mae_sequence_transformer/data/*
+# prop07_packet_mae_sequence_transformer/__pycache__
+
+# prop08_causal_fault_vs_attack/models/*
+# prop08_causal_fault_vs_attack/results/*
+# prop08_causal_fault_vs_attack/data/*
+# prop08_causal_fault_vs_attack/__pycache__
+
+
+
+# prop09_crossbus_multimodal_infonce/models/*
+# prop09_crossbus_multimodal_infonce/results/*
+# prop09_crossbus_multimodal_infonce/data/*
+# prop09_crossbus_multimodal_infonce/__pycache__
+
+# prop10_safe_rl_cbf_shield/models/*
+# prop10_safe_rl_cbf_shield/results/*
+# prop10_safe_rl_cbf_shield/data/*   
+# prop10_safe_rl_cbf_shield/__pycache__
+
+# prop11_pinn_sensor_blinding_reconstruction/models/*
+# prop11_pinn_sensor_blinding_reconstruction/results/*
+# prop11_pinn_sensor_blinding_reconstruction/data/*
+# prop11_pinn_sensor_blinding_reconstruction/__pycache__
+
+# prop12_fourier_neural_operator_pde/models/*
+# prop12_fourier_neural_operator_pde/results/*
+# prop12_fourier_neural_operator_pde/data/*
+# prop12_fourier_neural_operator_pde/__pycache__
+
+# prop13_deep_koopman_latent_cbf/models/*
+# prop13_deep_koopman_latent_cbf/results/*
+# prop13_deep_koopman_latent_cbf/data/*
+# prop13_deep_koopman_latent_cbf/__pycache__
+
+# prop14_liquid_ssm_irregular_telemetry/models/*
+# prop14_liquid_ssm_irregular_telemetry/results/*
+# prop14_liquid_ssm_irregular_telemetry/data/*
+# prop14_liquid_ssm_irregular_telemetry/__pycache__
+
+
+# prop15_physics_constrained_diffusion/models/*
+# prop15_physics_constrained_diffusion/results/*
+# prop15_physics_constrained_diffusion/data/*
+# prop15_physics_constrained_diffusion/__pycache__
+
+
+# prop16_cbf_gated_test_time_training/models/*
+# prop16_cbf_gated_test_time_training/results/*
+# prop16_cbf_gated_test_time_training/data/*
+# prop16_cbf_gated_test_time_training/__pycache__
+
+# prop17_deep_survival_ttb_hazard/models/*
+# prop17_deep_survival_ttb_hazard/results/*
+# prop17_deep_survival_ttb_hazard/data/*
+# prop17_deep_survival_ttb_hazard/__pycache__
+
+# prop18_wavelet_spectral_harmonic_ae/models/*
+# prop18_wavelet_spectral_harmonic_ae/results/*
+# prop18_wavelet_spectral_harmonic_ae/data/*
+# prop18_wavelet_spectral_harmonic_ae/__pycache__
+
+# prop19_topological_persistent_homology/models/*
+# prop19_topological_persistent_homology/results/*
+# prop19_topological_persistent_homology/data/*
+# prop19_topological_persistent_homology/__pycache__
+
+# prop20_neural_to_ebpf_jit_distillation/models/*
+# prop20_neural_to_ebpf_jit_distillation/results/*
+# prop20_neural_to_ebpf_jit_distillation/data/*
+# prop20_neural_to_ebpf_jit_distillation/__pycache__
+
+# enhanced_docker_propositions/prop01_neuro_symbolic_substation/models/*
+# enhanced_docker_propositions/prop01_neuro_symbolic_substation/results/*
+# enhanced_docker_propositions/prop01_neuro_symbolic_substation/data/*
+# enhanced_docker_propositions/prop01_neuro_symbolic_substation/__pycache__
+
+
+# enhanced_docker_propositions/prop02_continual_drift_water/models/*
+# enhanced_docker_propositions/prop02_continual_drift_water/results/*
+# enhanced_docker_propositions/prop02_continual_drift_water/data/*
+# enhanced_docker_propositions/prop02_continual_drift_water/__pycache__
+
+# enhanced_docker_propositions/prop06_gnn_9node_synchrophasor/models/*
+# enhanced_docker_propositions/prop06_gnn_9node_synchrophasor/results/*
+# enhanced_docker_propositions/prop06_gnn_9node_synchrophasor/data/*
+# enhanced_docker_propositions/prop06_gnn_9node_synchrophasor/__pycache__
+
+# enhanced_docker_propositions/prop10_saferl_uav_swarm_shield/models/*
+# enhanced_docker_propositions/prop10_saferl_uav_swarm_shield/results/*
+# enhanced_docker_propositions/prop10_saferl_uav_swarm_shield/data/
+# enhanced_docker_propositions/prop10_saferl_uav_swarm_shield/__pycache__
+
+# enhanced_docker_propositions/prop09_crossbus_surgical_vision/models/*
+# enhanced_docker_propositions/prop09_crossbus_surgical_vision/results/*
+# enhanced_docker_propositions/prop09_crossbus_surgical_vision/data/*
+# enhanced_docker_propositions/prop09_crossbus_surgical_vision/__pycache__
+
+# enhanced_docker_propositions/prop20_ebpf_vaccine_5g_slicing/models/*
+# enhanced_docker_propositions/prop20_ebpf_vaccine_5g_slicing/results/*
+# enhanced_docker_propositions/prop20_ebpf_vaccine_5g_slicing/data/*
+# enhanced_docker_propositions/prop20_ebpf_vaccine_5g_slicing/__pycache__
+
+# enhanced_docker_propositions/prop04_xai_570_sensor_water/models/*
+# enhanced_docker_propositions/prop04_xai_570_sensor_water/results/*
+# enhanced_docker_propositions/prop04_xai_570_sensor_water/data/*
+# enhanced_docker_propositions/prop04_xai_570_sensor_water/__pycache__
+
+# enhanced_docker_propositions/prop05_shannon_ood_honeynet_scada/models/*
+# enhanced_docker_propositions/prop05_shannon_ood_honeynet_scada/results
+# enhanced_docker_propositions/prop05_shannon_ood_honeynet_scada/data/*
+# enhanced_docker_propositions/prop05_shannon_ood_honeynet_scada/__pycache__
+
+
+
+# enhanced_docker_propositions/prop17_survival_tbreach_bess/models/*
+# enhanced_docker_propositions/prop17_survival_tbreach_bess/results/*
+# enhanced_docker_propositions/prop17_survival_tbreach_bess/data/*
+# enhanced_docker_propositions/prop17_survival_tbreach_bess/__pycache
+
+# enhanced_docker_propositions/prop17_sub1_robotics_jerk_ttb/models/*
+# enhanced_docker_propositions/prop17_sub1_robotics_jerk_ttb/results/*
+# enhanced_docker_propositions/prop17_sub1_robotics_jerk_ttb/data/*
+# enhanced_docker_propositions/prop17_sub1_robotics_jerk_ttb/__pycache
+
+# enhanced_docker_propositions/prop17_sub2_scada_valve_waterhammer/models/*
+# enhanced_docker_propositions/prop17_sub2_scada_valve_waterhammer/results/*
+# enhanced_docker_propositions/prop17_sub2_scada_valve_waterhammer/data/*
+# enhanced_docker_propositions/prop17_sub2_scada_valve_waterhammer/__pycache
+
+# enhanced_docker_propositions/prop17_sub3_aerospace_uav_ttb/models/*
+# enhanced_docker_propositions/prop17_sub3_aerospace_uav_ttb/results/*
+# enhanced_docker_propositions/prop17_sub3_aerospace_uav_ttb/data/*
+# enhanced_docker_propositions/prop17_sub3_aerospace_uav_ttb/__pycache
+
+# enhanced_docker_propositions/prop17_sub4_universal_cps_actuators/models/*
+# enhanced_docker_propositions/prop17_sub4_universal_cps_actuators/results/*
+# enhanced_docker_propositions/prop17_sub4_universal_cps_actuators/data/*
+# enhanced_docker_propositions/prop17_sub4_universal_cps_actuators/__pycache
+
+
+
