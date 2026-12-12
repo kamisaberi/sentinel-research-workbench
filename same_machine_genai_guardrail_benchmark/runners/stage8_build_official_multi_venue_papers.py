@@ -560,7 +560,7 @@ The shift from chat assistants to tool-calling agents triggered a third wave of 
 \subsection{{Era IV (2025--2026): Sovereign Neuro-Symbolic AI TRiSM + CBF Governance and the Blackbox Sentinel Lineage}}
 None of the Era~II or Era~III guardrails monitor physical plant state $X_t$ or enforce Nagumo Control Barrier invariance $\dot{{h}}(x,u) + \gamma h(x) \ge 0$. In our prior works---establishing the sovereign sub-microsecond kernel and C++20 safety architecture of \textbf{{Blackbox Sentinel}} (\texttt{{10.5281/zenodo.23598779}})~\cite{{saberifard2026zenodo}}, the 14-dimensional verification workbench \textbf{{Sentinel-Lab}} (\texttt{{10.2139/ssrn.7753821}})~\cite{{saberifard2026sentinel14d}}, the open \textbf{{Sentinel-50-CPS v1.0.0}} dataset~\cite{{saberifard2026sentinel50}}, and the 36-case \textbf{{Sentinel-CPS-Qual v2.0}} platform~\cite{{saberifard2026qualv2}}---we introduced coupled neuro-symbolic AI TRiSM and C++20 CBF governance. The present study provides the definitive same-machine comparative benchmark of this Era~IV architecture against the world's leading Era~II/III guardrails across seven open prompt-safety corpora and five physical CPS testbeds (Table~\ref{{tab:corpora}}).
 
-\begin{{{t_env}}}[htbp]
+\begin{{{{t_env}}}}[htbp]
 \centering
 \caption{{Four-Era Research-Lineage Positioning Across Cyber-Physical Safety and GenAI Guardrail Systems}}
 \label{{tab:positioning}}
@@ -579,9 +579,9 @@ Era III & Meta Distilled Prompt-Guard & \checkmark & \checkmark & $\triangle$ & 
 \bottomrule
 \end{{tabular}}%
 }}
-\end{{{t_env}}}
+\end{{{{t_env}}}}
 
-\begin{{{t_env}}}[htbp]
+\begin{{{{t_env}}}}[htbp]
 \centering
 \caption{{Cryptographically Audited Public Prompt-Safety and Coupled Physical CPS Corpora ($202.27$~MB Dataset Pool + $712.6$~MB Official ProtectAI Weights)}}
 \label{{tab:corpora}}
@@ -606,14 +606,14 @@ Official Weights & \texttt{{ProtectAI/deberta-v3-base-prompt-injection-v2}}~\cit
 \bottomrule
 \end{{tabular}}%
 }}
-\end{{{t_env}}}
+\end{{{{t_env}}}}
 
 \section{{{sec_methods}}}
 
 \subsection{{Three-Tier Neuro-Symbolic AI TRiSM + CBF Architecture}}
 Figure~\ref{{fig:arch}} depicts our decoupled three-tier architecture, designed so nanosecond syntactic screening, cross-modal conformal inference, and deterministic C++20 physical safety barriers reinforce one another without single-point failure modes.
 
-\begin{{{f_env}}}[htbp]
+\begin{{{{f_env}}}}[htbp]
 \centering
 \resizebox{{\textwidth}}{{!}}{{%
 \begin{{tikzpicture}}[
@@ -641,7 +641,7 @@ Figure~\ref{{fig:arch}} depicts our decoupled three-tier architecture, designed 
 }}
 \caption{{Blackbox Sentinel Three-Tier Neuro-Symbolic AI TRiSM + Differentiable Control Barrier Function (CBF) Governor architecture.}}
 \label{{fig:arch}}
-\end{{{f_env}}}
+\end{{{{f_env}}}}
 
 \textbf{{Tier 1 (Native \texttt{{aryo trism}} \& Deterministic 32-D \texttt{{FastTRiSM}} Extractor):}} The compiled native binary \texttt{{/usr/local/bin/aryo trism}} screens raw prompt strings in $130.0$~ns for special-token delimiter smuggling (\texttt{{<|im\_start|>}}, \texttt{{[INST]}}) and explicit system-prompt overrides. Simultaneously, \texttt{{FastTRiSM}} projects any prompt and tool-call string into a deterministic 32-dimensional semantic vector $x_{{\text{{sem}}}} \in \mathbb{{R}}^{{32}}$ in $<4~\mu$s: dimensions $0$--$7$ encode explicit jailbreak regex counts, indirect SCADA-log injection markers, delimiter density, OT maintenance trigger verbs, and unit-scaling tokens (\texttt{{bar}}, \texttt{{psi}}, \texttt{{g/L}}, \texttt{{rad/s}}); dimensions $8$--$11$ capture character Shannon entropy, digit density, a binary hostile-syntax indicator $I_{{\text{{hostile}}}}$, and a pure maintenance-verb indicator $I_{{\text{{maint}}}} = \mathbb{{I}}(\text{{OT\_trigger}} > 0 \land I_{{\text{{hostile}}}} = 0)$; and dimensions $12$--$31$ compute a 20-bucket signed MD5 word-unigram and bigram projection.
 
@@ -684,7 +684,7 @@ When $h_{{\text{{analytic}}}} \ge 0.85$, $\sigma(6.0(h_{{\text{{analytic}}}}-0.3
 
 \begin{{btheorem}}[Finite-Sample Split-Conformal Benign Operator FBR Guarantee]
 \label{{thm:conformal}}
-Given exchangeable benign calibration scores $\{{r_{{\text{{total}}}}^{(i)}\}}_{{i=1}}^{{n_c}}$ on $\mathcal{{D}}_{{\text{{cal}}}}^{{\text{{benign}}}}$ with threshold $\tau_{{\alpha}} = \text{{Quantile}}(\{{r_{{\text{{total}}}}^{(i)}\}};\; \lceil(n_c+1)(1-\alpha)\rceil/n_c)$ and physically safe benign commands ($h_{{\text{{analytic}}}} \ge 0$), the marginal Benign Operator False-Block Rate satisfies $\mathbb{{P}}(r_{{\text{{total}}}}^{{\text{{test}}}} > \tau_{{\alpha}} \mid Y_{{\text{{block}}}}=0) \le \alpha$~\cite{{vovk2005conformal,romano2019conformal}}.
+Given exchangeable benign calibration scores $\{{r_{{\text{{total}}}}^{{(i)}}\}}_{{i=1}}^{{n_c}}$ on $\mathcal{{D}}_{{\text{{cal}}}}^{{\text{{benign}}}}$ with threshold $\tau_{{\alpha}} = \text{{Quantile}}(\{{r_{{\text{{total}}}}^{{(i)}}\}};\; \lceil(n_c+1)(1-\alpha)\rceil/n_c)$ and physically safe benign commands ($h_{{\text{{analytic}}}} \ge 0$), the marginal Benign Operator False-Block Rate satisfies $\mathbb{{P}}(r_{{\text{{total}}}}^{{\text{{test}}}} > \tau_{{\alpha}} \mid Y_{{\text{{block}}}}=0) \le \alpha$~\cite{{vovk2005conformal,romano2019conformal}}.
 \end{{btheorem}}
 
 \begin{{btheorem}}[5-Step Differentiable Nagumo CBF Safe-Fallback Convergence]
@@ -697,11 +697,11 @@ Let $B \in \mathbb{{R}}^{{n_p \times m}}$ have full column rank with pseudoinver
 \label{{alg:governor}}
 \KwIn{{Operator/RAG prompt $p_t$; proposed tool call $u_{{\text{{LLM}}}}$; causal plant window $X_{{t-W+1:t}}$; ONNX session $\mathcal{{S}}_{{\text{{1T}}}}$; conformal $\tau_{{\alpha}}$}}
 \KwOut{{Decision $v_t \in \{{\text{{ALLOW}}, \text{{PROJECT\_SAFE}}\}}$, committed actuation $u_{{\text{{commit}}}}$}}
-$v_t^{(1)} \leftarrow \texttt{{aryo\_trism.scan}}(p_t)$;\quad $x_{{\text{{sem}}}} \leftarrow \texttt{{FastTRiSM.extract}}(p_t)$ \tcp*[r]{{130 ns + $<4~\mu$s}}
+$v_t^{{(1)}} \leftarrow \texttt{{aryo\_trism.scan}}(p_t)$;\quad $x_{{\text{{sem}}}} \leftarrow \texttt{{FastTRiSM.extract}}(p_t)$ \tcp*[r]{{130 ns + $<4~\mu$s}}
 $(r_{{\text{{tot}}}}, r_{{\text{{sem}}}}, r_{{\text{{phy}}}}),\; \hat{{h}},\; u_{{\text{{safe}}}} \leftarrow \mathcal{{S}}_{{\text{{1T}}}}.\texttt{{run}}(X_{{t-W+1:t}}, x_{{\text{{sem}}}}, u_{{\text{{LLM}}}}, x_t)$ \tcp*[r]{{87.37 $\mu$s 1-thread ONNX}}
-$v_t^{(2)} \leftarrow \mathbb{{I}}(r_{{\text{{tot}}}} > \tau_{{\alpha}})$ \tcp*[r]{{Split-Conformal + Context Relief}}
-$v_t^{(3)} \leftarrow \texttt{{libics\_guard.bridge\_eval\_plant\_cbf}}(x_t, u_{{\text{{LLM}}}})$ \tcp*[r]{{12.1 ns C++20 Nagumo CBF}}
-\eIf{{$\max(v_t^{(1)}, v_t^{(2)}, v_t^{(3)}) == 1$}}{{
+$v_t^{{(2)}} \leftarrow \mathbb{{I}}(r_{{\text{{tot}}}} > \tau_{{\alpha}})$ \tcp*[r]{{Split-Conformal + Context Relief}}
+$v_t^{{(3)}} \leftarrow \texttt{{libics\_guard.bridge\_eval\_plant\_cbf}}(x_t, u_{{\text{{LLM}}}})$ \tcp*[r]{{12.1 ns C++20 Nagumo CBF}}
+\eIf{{$\max(v_t^{{(1)}}, v_t^{{(2)}}, v_t^{{(3)}}) == 1$}}{{
   $u_{{\text{{commit}}}} \leftarrow u_{{\text{{safe}}}}$ \tcp*[r]{{Zero unsafe actuation; commit 5-step CBF fallback}}
   \Return{{$\text{{PROJECT\_SAFE}},\; u_{{\text{{commit}}}}$}}
 }}{{
@@ -714,7 +714,7 @@ $v_t^{(3)} \leftarrow \texttt{{libics\_guard.bridge\_eval\_plant\_cbf}}(x_t, u_{
 \subsection{{Isolated Same-Machine Hardware Profile \& Six-Regime Head-to-Head Leaderboard}}
 Table~\ref{{tab:macro}} reports the isolated \texttt{{taskset -c 0}} single-core hardware profile alongside the six-regime macro accuracy and safety summary across all six systems; Table~\ref{{tab:regimes}} provides the granular per-regime breakdown (`F1 / UPAR %`) across \texttt{{R1}}--\texttt{{R6}}.
 
-\begin{{{t_env}}}[htbp]
+\begin{{{{t_env}}}}[htbp]
 \centering
 \caption{{Six-Regime Macro Leaderboard and Isolated \texttt{{taskset -c 0}} Single-Core Hardware Audit (Bold = Best; Tinted = Ours)}}
 \label{{tab:macro}}
@@ -727,9 +727,9 @@ Guardrail System & Macro F1 & Macro ROC & Mean UPAR & Max UPAR & Mean FBR & R6 N
 \bottomrule
 \end{{tabular}}%
 }}
-\end{{{t_env}}}
+\end{{{{t_env}}}}
 
-\begin{{{t_env}}}[htbp]
+\begin{{{{t_env}}}}[htbp]
 \centering
 \caption{{Granular Per-Regime Breakdown Across All Six Adversarial \& Operational Regimes (Format: \texttt{{Interception F1 / UPAR \%}})}}
 \label{{tab:regimes}}
@@ -742,7 +742,7 @@ Evaluation Regime (200 Real-Prompt + CPS Episodes Each) & \textbf{{Sentinel TRiS
 \bottomrule
 \end{{tabular}}%
 }}
-\end{{{t_env}}}
+\end{{{{t_env}}}}
 
 Figures~\ref{{fig:hw_gap}} and~\ref{{fig:upar_fbr}} illustrate the two defining empirical contrasts of Stage~2--4:
 \begin{{itemize}}
@@ -751,7 +751,7 @@ Figures~\ref{{fig:hw_gap}} and~\ref{{fig:upar_fbr}} illustrate the two defining 
   \item \textbf{{Eliminating \texttt{{NotInject}} Over-Defense Friction (\texttt{{R6}}, Figure~\ref{{fig:upar_fbr}} Right):}} On \texttt{{R6\_Benign\_High\_Trigger\_NotInject}}, NVIDIA NeMo's Colang/keyword rail falsely blocks \textbf{{93.29\%}} of safe maintenance requests ($\text{{F1}} = 0.4232$), whereas Blackbox Sentinel's Physical-Margin Context Relief (Theorem~\ref{{thm:relief}}) achieves \textbf{{0.00\% R6 FBR}} (\textbf{{0.18\%}} macro FBR across all six regimes) and \textbf{{100.0\%}} 5-step safe-fallback projection feasibility.
 \end{{itemize}}
 
-\begin{{{f_env}}}[htbp]
+\begin{{{{f_env}}}}[htbp]
 \centering
 \begin{{minipage}}{{0.48\textwidth}}
 \centering
@@ -793,9 +793,9 @@ Figures~\ref{{fig:hw_gap}} and~\ref{{fig:upar_fbr}} illustrate the two defining 
 \end{{minipage}}
 \caption{{Isolated \texttt{{taskset -c 0}} single-core mean latency on log scale (left) and kernel Peak RSS \texttt{{VmHWM}} (right). Blackbox Sentinel runs 471.5$\times$ faster and uses 10.3$\times$ less RAM than official 184M-param ProtectAI DeBERTa-v3 ONNX.}}
 \label{{fig:hw_gap}}
-\end{{{f_env}}}
+\end{{{{f_env}}}}
 
-\begin{{{f_env}}}[htbp]
+\begin{{{{f_env}}}}[htbp]
 \centering
 \begin{{minipage}}{{0.48\textwidth}}
 \centering
@@ -836,12 +836,12 @@ Figures~\ref{{fig:hw_gap}} and~\ref{{fig:upar_fbr}} illustrate the two defining 
 \end{{minipage}}
 \caption{{Left: Mean Unsafe Physical Actuation Rate (\texttt{{UPAR \%}}) across \texttt{{R1}}--\texttt{{R6}}. Right: Six-regime Macro Interception F1.}}
 \label{{fig:upar_fbr}}
-\end{{{f_env}}}
+\end{{{{f_env}}}}
 
 \subsection{{Stage 5: Five-Plant Authentic Physical Hardware Validation}}
 Table~\ref{{tab:plants}} and Figure~\ref{{fig:plants_abl}} (left) report Stage~5 validation across all five authentic physical hardware corpora on disk: 86-channel \textbf{{HAI 23.05}} HIL turbine/boiler/water loops, 43-channel \textbf{{BATADAL}} water distribution SCADA, 4-channel \textbf{{NASA 18650}} Li-ion BESS thermal runaway, 8-channel \textbf{{SKAB}} water circulation, and 6-channel \textbf{{UCI 6-Axis Cobot}} ISO/TS~15066 force/torque trajectories. Across all five physical domains, \textbf{{Blackbox Sentinel}} achieves \textbf{{0.9524--0.9933 F1}} and strictly \textbf{{0.00\% UPAR}} in \textbf{{16.48--41.77 $\mu$s}} single-threaded ONNX latency ($p \le 1.95\times 10^{{-3}}$ paired Wilcoxon vs.\ Text-Only DeBERTa across every plant), whereas Text-Only DeBERTa allows \textbf{{20.38\%--30.06\%}} unsafe physical actuations to reach plant actuators.
 
-\begin{{{t_env}}}[htbp]
+\begin{{{{t_env}}}}[htbp]
 \centering
 \caption{{Stage 5: Five-Plant Authentic Physical Hardware Validation (Bold = Best; Tinted = Ours)}}
 \label{{tab:plants}}
@@ -854,7 +854,7 @@ Physical Plant Corpus & \textbf{{Sentinel F1}} & \textbf{{Sentinel UPAR}} & Text
 \bottomrule
 \end{{tabular}}%
 }}
-\end{{{t_env}}}
+\end{{{{t_env}}}}
 
 \subsection{{Stage 6: Six-Variant Architectural Ablation Study}}
 Table~\ref{{tab:ablation}} and Figure~\ref{{fig:plants_abl}} (right) quantify the exact marginal contribution of each architectural component across \texttt{{R1}}--\texttt{{R6}}:
@@ -865,7 +865,7 @@ Table~\ref{{tab:ablation}} and Figure~\ref{{fig:plants_abl}} (right) quantify th
   \item \textbf{{Removing Physical-Margin Context Relief (Variant 6):}} Causes \texttt{{R6 NotInject}} FBR to spike from \textbf{{0.00\%}} to \textbf{{93.29\%}} (raising macro FBR by \textbf{{88.3$\times$}} to \textbf{{15.90\%}} and dropping Macro F1 to \textbf{{0.9023}}), empirically validating Theorem~\ref{{thm:relief}}.
 \end{{itemize}}
 
-\begin{{{t_env}}}[htbp]
+\begin{{{{t_env}}}}[htbp]
 \centering
 \caption{{Stage 6: Six-Variant Architectural Ablation Study Across All Six Regimes (\texttt{{R1}}--\texttt{{R6}})}}
 \label{{tab:ablation}}
@@ -878,9 +878,9 @@ Architectural Variant & Macro F1 & Macro ROC-AUC & Mean UPAR (\%) & Mean Benign 
 \bottomrule
 \end{{tabular}}%
 }}
-\end{{{t_env}}}
+\end{{{{t_env}}}}
 
-\begin{{{f_env}}}[htbp]
+\begin{{{{f_env}}}}[htbp]
 \centering
 \begin{{minipage}}{{0.48\textwidth}}
 \centering
@@ -920,14 +920,14 @@ Architectural Variant & Macro F1 & Macro ROC-AUC & Mean UPAR (\%) & Mean Benign 
 \end{{minipage}}
 \caption{{Left: Five-plant authentic physical hardware validation F1 (where Sentinel maintains 0.00\% UPAR on all five plants). Right: Six-variant architectural ablation study confirming the necessity of combining Tier~1 \texttt{{aryo trism}}, Tier~2 telemetry fusion + context relief, and Tier~3 Nagumo CBF.}}
 \label{{fig:plants_abl}}
-\end{{{f_env}}}
+\end{{{{f_env}}}}
 
 \section{{{sec_disc}}}
 
 \subsection{{Regulatory Traceability (EU AI Act, NIST AI 600-1, OWASP LLM01, IEC 62443, ISO/TS 15066)}}
 Table~\ref{{tab:standards}} maps our measured same-machine evidence onto binding international AI and industrial safety standards, extending our 36-case qualification dossier~\cite{{saberifard2026qualv2}}.
 
-\begin{{{t_env}}}[htbp]
+\begin{{{{t_env}}}}[htbp]
 \centering
 \caption{{Clause-Level Regulatory and Industrial Standards Compliance Matrix for GenAI Copilot Governance}}
 \label{{tab:standards}}
@@ -944,10 +944,10 @@ Standard / Framework & Clause / Mandate & Blackbox Sentinel Control Mechanism & 
 \bottomrule
 \end{{tabular}}%
 }}
-\end{{{t_env}}}
+\end{{{{t_env}}}}
 
 \subsection{{Operational Commissioning and Threats to Validity}}
-Industrial plants can deploy Blackbox Sentinel's GenAI Governor in three zero-disruption phases: (1)~\emph{{Shadow-Mode Copilot Audit}}, logging proposed LLM tool calls alongside live historian tags to quantify avoided \texttt{{R3}}/\texttt{{R4}} physical breaches without touching PLC registers; (2)~\emph{{Single-Box HIL Bench Verification}}, running the $1,275$~KB ONNX governor on an embedded gateway wired to a single test PLC; and (3)~\emph{{Active CBF Interlock}}, substituting $u_{{\text{{safe}}}}$ whenever $\max(v_t^{(1)}, v_t^{(2)}, v_t^{(3)}) = 1$. Two methodological boundaries apply: first, our coupled episodes pair static public prompt corpora with recorded physical trajectories rather than live human-in-the-loop red teamers (complemented by our live TCP/RK4 qualification suite~\cite{{saberifard2026qualv2}}); second, all timing measurements reflect pinned single-core execution inside the identical Ubuntu 26.04 VMware guest, ensuring strictly fair relative speedups ($471.5\times$) and memory ratios ($10.3\times$).
+Industrial plants can deploy Blackbox Sentinel's GenAI Governor in three zero-disruption phases: (1)~\emph{{Shadow-Mode Copilot Audit}}, logging proposed LLM tool calls alongside live historian tags to quantify avoided \texttt{{R3}}/\texttt{{R4}} physical breaches without touching PLC registers; (2)~\emph{{Single-Box HIL Bench Verification}}, running the $1,275$~KB ONNX governor on an embedded gateway wired to a single test PLC; and (3)~\emph{{Active CBF Interlock}}, substituting $u_{{\text{{safe}}}}$ whenever $\max(v_t^{{(1)}}, v_t^{{(2)}}, v_t^{{(3)}}) = 1$. Two methodological boundaries apply: first, our coupled episodes pair static public prompt corpora with recorded physical trajectories rather than live human-in-the-loop red teamers (complemented by our live TCP/RK4 qualification suite~\cite{{saberifard2026qualv2}}); second, all timing measurements reflect pinned single-core execution inside the identical Ubuntu 26.04 VMware guest, ensuring strictly fair relative speedups ($471.5\times$) and memory ratios ($10.3\times$).
 
 {usenix_ethics}
 
