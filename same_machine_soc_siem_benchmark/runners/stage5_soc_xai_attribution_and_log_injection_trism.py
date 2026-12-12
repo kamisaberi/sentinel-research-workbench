@@ -31,12 +31,13 @@ if str(IQS_ROOT) not in sys.path:
 
 from common.soc_hardware_profiler import run_isolated_model_probe
 from common.soc_metrics import strict_pointwise_metrics
-from common.sovereign_guards import (
-    DeterministicCBFInterlock,
-    PILLAR_ONNX_MAP,
-    SixPillarONNXRegistry,
-    verify_native_hardware_guards,
-)
+import importlib.util as _ilu
+_spec = _ilu.spec_from_file_location("iqs_sovereign_guards", IQS_ROOT / "common" / "sovereign_guards.py")
+_sg = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_sg)
+DeterministicCBFInterlock = _sg.DeterministicCBFInterlock
+PILLAR_ONNX_MAP = _sg.PILLAR_ONNX_MAP
+SixPillarONNXRegistry = _sg.SixPillarONNXRegistry
+verify_native_hardware_guards = _sg.verify_native_hardware_guards
 
 RES_DIR = ROOT / "results"
 

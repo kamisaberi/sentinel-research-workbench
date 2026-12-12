@@ -461,7 +461,7 @@ def run_corpus_track_s2(name: str, ds: Dict[str, np.ndarray], results_store: Dic
     ben_ood = cal_ood_np[y_cal == 0]
     ood_q = float(np.quantile(ben_ood, 0.992))
     ood_sd = float(max(np.std(ben_ood), 0.25))
-    m_sh.ood_tau.copy_(torch.tensor(ood_q + 0.50 * ood_sd, dtype=torch.float32))
+    m_sh.ood_tau.copy_(torch.tensor(max(ood_q + 2.5 * ood_sd, 3.2), dtype=torch.float32))
     m_sh.ood_scale.copy_(torch.tensor(max(0.35, 0.75 * ood_sd), dtype=torch.float32))
 
     onnx_sh = CKPT_DIR / f"{name}_sentinel_hypernet.onnx"
