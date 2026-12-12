@@ -3,6 +3,7 @@
 True Same-Machine Hardware & Determinism Profiler:
   - Spawns isolated `taskset -c 0` (single-core) child processes to measure uncontaminated
     kernel Peak RSS (`VmHWM` from /proc/self/status) and P50/P95/P99/P99.9 streaming latency.
+  - Supports 3D sequence inputs (seq_len > 0) and 2D packet-feature inputs (seq_len <= 0).
 """
 import json
 import os
@@ -54,7 +55,7 @@ def _summarize_latencies(lat_us: np.ndarray, peak_rss_mb: float, artifact_kb: fl
 def _probe_worker(kind: str, artifact_path: str, seq_len: int, n_ch: int, n_iter: int):
     os.environ["OMP_NUM_THREADS"] = "1"
     os.environ["MKL_NUM_THREADS"] = "1"
-    x_np = np.zeros((1, seq_len, n_ch), dtype=np.float32)
+    x_np = np.zeros((1, n_ch), dtype=np.float32) if seq_len <= 0 else np.zeros((1, seq_len, n_ch), dtype=np.float32)
 
     if kind == "onnx":
         import onnxruntime as ort
