@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-Track A Stage 5 — Compiles `results/track_a_scores.json` into:
+Track A Stage 5 — Compiles `results/track_a_scores.json` (including Stage 4b 77-Feature
+ELECTRON Behavioral Flow Results) into:
   1. Executive Markdown Summary (`results/track_a_summary.md`)
   2. Paper-Ready LaTeX Tables (`results/track_a_paper_tables.tex`)
   3. Compiled Multi-Page Track A Comparative Evaluation Dossier PDF (`results/track_a_comparative_dossier.pdf`)
@@ -43,7 +44,7 @@ def build_markdown(d: Dict) -> str:
         f"| **Kitsune (NDSS '18)** | {sem['Kitsune']['benign_fpr_pct']}% | {sem['Kitsune']['malformed_illegal_fc_catch_pct']}% | {sem['Kitsune']['rfc_compliant_unsafe_physics_catch_pct']}% |",
         f"| **Blackbox Sentinel (C++20 + ONNX)** | {sem['Sentinel_Wire_Physics']['benign_fpr_pct']}% | {sem['Sentinel_Wire_Physics']['malformed_illegal_fc_catch_pct']}% | {sem['Sentinel_Wire_Physics']['rfc_compliant_unsafe_physics_catch_pct']}% |",
         "",
-        "## 3. ELECTRON IEC-104 Substation Captures (Zenodo 7108614)",
+        "## 3. ELECTRON IEC-104 Raw Packet-Header Evaluation",
         "",
         "| Scenario | Engine | Point-F1 | Event-F1 | PR-AUC | ROC-AUC | Benign FPR (%) |",
         "| :--- | :--- | :---: | :---: | :---: | :---: | :---: |",
@@ -52,13 +53,29 @@ def build_markdown(d: Dict) -> str:
         for ek, elbl in (("Suricata_8_0_3", "Suricata 8.0.3"), ("Kitsune", "Kitsune"), ("Sentinel_Wire_Physics", "Sentinel")):
             m = sdata[ek]
             lines.append(f"| {sname} | **{elbl}** | {m['point_f1']:.4f} | {m['event_f1']:.4f} | {m['pr_auc']:.4f} | {m['roc_auc']:.4f} | {m['benign_fpr_pct']:.2f}% |")
+
+    if "ELECTRON_Flow_77Feat" in d["corpora"]:
+        lines.extend([
+            "",
+            "## 4. ELECTRON IEC-104 77-Feature Behavioral Flow Evaluation (Test = Unseen `attacker3`)",
+            "",
+            "| Scenario | Regime | Model | Point-F1 | PR-AUC | ROC-AUC | Benign FPR (%) | Mean (us) | P99 (us) | RSS (MB) |",
+            "| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+        ])
+        for sname, sdata in d["corpora"]["ELECTRON_Flow_77Feat"].items():
+            for reg_key, reg_lbl in (("unsupervised", "Unsup Zero-Day"), ("supervised", "Cross-Capture Sup")):
+                for mname, mdata in sdata[reg_key].items():
+                    m, h = mdata["metrics"], mdata["hardware"]
+                    lines.append(
+                        f"| {sname} | {reg_lbl} | **{mname}** | {m['point_f1']:.4f} | {m['pr_auc']:.4f} | "
+                        f"{m['roc_auc']:.4f} | {m['benign_fpr_pct']:.2f}% | {h['mean_us']:.2f} | {h['p99_us']:.2f} | {h['peak_rss_mb']:.1f} |"
+                    )
     return "\n".join(lines) + "\n"
 
 
 def build_latex_tables(d: Dict) -> str:
     c4 = d["corpora"]["4SICS_Hardware_Rack"]
     sem = d["corpora"]["Semantic_Physics_BlindSpot"]
-    el = d["corpora"]["ELECTRON_IEC104"]
 
     t1 = (
         "\\begin{table}[htbp]\n\\centering\n\\caption{4SICS Hardware Rack Same-Machine Wire Throughput \\& Memory}\n"
@@ -84,20 +101,27 @@ def build_latex_tables(d: Dict) -> str:
         "\\bottomrule\n\\end{tabular}%\n}\n\\end{table}\n"
     )
 
-    rows_el = []
-    for sname, sdata in el.items():
-        s_esc = sname.replace("_", "\\_")
-        for ek, elbl in (("Suricata_8_0_3", "Suricata 8.0.3"), ("Kitsune", "Kitsune"), ("Sentinel_Wire_Physics", "Sentinel")):
-            m = sdata[ek]
-            rows_el.append(f"{s_esc} & {elbl} & {m['point_f1']:.4f} & {m['event_f1']:.4f} & {m['pr_auc']:.4f} & {m['roc_auc']:.4f} & {m['benign_fpr_pct']:.2f}\\% \\\\")
-    t3 = (
-        "\\begin{table}[htbp]\n\\centering\n\\caption{ELECTRON IEC-104 Substation Capture Detection Comparison}\n"
-        "\\resizebox{\\textwidth}{!}{%\n\\begin{tabular}{llccccc}\n\\toprule\n"
-        "Scenario & Engine & Pt-F1 & Ev-F1 & PR-AUC & ROC-AUC & Benign FPR \\\\\n\\midrule\n"
-        + "\n".join(rows_el) +
-        "\n\\bottomrule\n\\end{tabular}%\n}\n\\end{table}\n"
-    )
-    return t1 + "\n" + t2 + "\n" + t3
+    t_flow = ""
+    if "ELECTRON_Flow_77Feat" in d["corpora"]:
+        rows_f = []
+        for sname, sdata in d["corpora"]["ELECTRON_Flow_77Feat"].items():
+            s_esc = sname.replace("_", "\\_")
+            for reg_key, reg_lbl in (("unsupervised", "Unsup"), ("supervised", "Cross-Sup")):
+                for mname, mdata in sdata[reg_key].items():
+                    m, h = mdata["metrics"], mdata["hardware"]
+                    m_esc = mname.replace("_", "\\_")
+                    rows_f.append(
+                        f"{s_esc} & {reg_lbl} & {m_esc} & {m['point_f1']:.4f} & {m['pr_auc']:.4f} & "
+                        f"{m['roc_auc']:.4f} & {m['benign_fpr_pct']:.2f}\\% & {h['mean_us']:.1f} & {h['peak_rss_mb']:.1f} \\\\"
+                    )
+        t_flow = (
+            "\n\\begin{table}[htbp]\n\\centering\n\\caption{ELECTRON IEC-104 77-Feature Behavioral Flow Benchmark (Unseen attacker3)}\n"
+            "\\resizebox{\\textwidth}{!}{%\n\\begin{tabular}{lllcccccc}\n\\toprule\n"
+            "Scenario & Regime & Model & Pt-F1 & PR-AUC & ROC-AUC & FPR & Mean ($\\mu$s) & RSS (MB) \\\\\n\\midrule\n"
+            + "\n".join(rows_f) +
+            "\n\\bottomrule\n\\end{tabular}%\n}\n\\end{table}\n"
+        )
+    return t1 + "\n" + t2 + t_flow
 
 
 def compile_pdf(d: Dict, tables_tex: str, pdf_path: Path):
@@ -126,7 +150,7 @@ def compile_pdf(d: Dict, tables_tex: str, pdf_path: Path):
 \usepackage{{hyperref}}
 \definecolor{{aryoblue}}{{HTML}}{{0F3D6E}}
 
-\title{{\textbf{{Blackbox Sentinel --- Same-Machine OT Wire \& Semantic Benchmark Dossier (Track A)}} \\ \large Head-to-Head Comparison vs. Suricata 8.0.3, Zeek, and Kitsune Across 4SICS, ELECTRON IEC-104, and Stateful ICS Payloads}}
+\title{{\textbf{{Blackbox Sentinel --- Same-Machine OT Wire, Behavioral Flow \& Semantic Benchmark (Track A)}} \\ \large Head-to-Head Comparison vs. Suricata 8.0.3, Zeek, Kitsune, USAD, MLP, and ResNet1D}}
 \author{{Kamran Saberifard \\ \small Aryorithm Technologies B.V. (Science Park 402, Amsterdam)}}
 \date{{December 2026}}
 
@@ -134,7 +158,7 @@ def compile_pdf(d: Dict, tables_tex: str, pdf_path: Path):
 \maketitle
 
 \begin{{abstract}}
-This dossier reports a same-machine wire-level and semantic-physics evaluation comparing \textbf{{Blackbox Sentinel}} (compiled C++20 \texttt{{libics\_guard.so}} + single-threaded ONNX \texttt{{xInfer-Wire}}) against \textbf{{Suricata 8.0.3}} (69,709 ET Open rules), \textbf{{Zeek}} (pinned container), and \textbf{{Kitsune}} (NDSS '18) across the \textbf{{4SICS Geek Lounge}} hardware PLC capture, \textbf{{ELECTRON IEC-104}} substation captures, cached \textbf{{TRITON/DNP3/Modbus}} traces, and stateful-TCP RFC-compliant physics attacks.
+This dossier reports a same-machine evaluation comparing \textbf{{Blackbox Sentinel}} (compiled C++20 \texttt{{libics\_guard.so}} + single-threaded ONNX \texttt{{xInfer}}) against \textbf{{Suricata 8.0.3}}, \textbf{{Zeek}}, \textbf{{Kitsune}}, \textbf{{USAD}}, \textbf{{MLP}}, and \textbf{{ResNet1D}} across the \textbf{{4SICS Geek Lounge}} hardware PLC capture, \textbf{{ELECTRON IEC-104}} 77-feature unseen \texttt{{attacker3}} flows, cached \textbf{{TRITON/DNP3/Modbus}} traces, and stateful-TCP RFC-compliant physics attacks.
 \end{{abstract}}
 
 \section{{Experimental Summary \& Quantitative Leaderboards}}
@@ -147,7 +171,7 @@ This dossier reports a same-machine wire-level and semantic-physics evaluation c
 \centering
 \begin{{tikzpicture}}
 \begin{{axis}}[
-  ybar, width=\textwidth, height=5.3cm, bar width=16pt,
+  ybar, width=\textwidth, height=5.2cm, bar width=16pt,
   ylabel={{RFC-Compliant Unsafe Physics Catch (\%)}},
   symbolic x coords={{Suricata,Zeek,Kitsune,Sentinel}},
   xtick=data, nodes near coords, every node near coord/.append style={{font=\tiny}},
@@ -162,7 +186,7 @@ This dossier reports a same-machine wire-level and semantic-physics evaluation c
 \centering
 \begin{{tikzpicture}}
 \begin{{axis}}[
-  ybar, width=\textwidth, height=5.3cm, bar width=16pt,
+  ybar, width=\textwidth, height=5.2cm, bar width=16pt,
   ylabel={{Single-Core Peak Memory (MB)}},
   symbolic x coords={{Suricata,Zeek,Kitsune,Sentinel}},
   xtick=data, nodes near coords, every node near coord/.append style={{font=\tiny}},
