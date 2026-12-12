@@ -630,10 +630,10 @@ Figure~\ref{{fig:soc_arch}} depicts the integrated four-layer Blackbox Sentinel 
   arr/.style={{-{{Stealth[length=2.4mm]}}, thick, draw=black!75}}
 ]
   \node[box] (src) {{\textbf{{Multi-Domain SOC Feeds}}\\BGL (4.75M) \& HDFS (11.18M)\\Suricata (24k) + OT/HIL}};
-  \node[box, right=0.8cm of src] (vault) {{\textbf{{Layer 1: \texttt{.slab} v2 + Nexus}}\\2.62M EPS Binary Vault\\SHA-256 Chain + \texttt{CasStore}\\100\% Tamper Detection}};
-  \node[p2, above right=0.15cm and 0.9cm of vault] (ai) {{\textbf{{Layer 2: Hybrid ONNX AI}}\\3-Phase \texttt{SentinelSOCHyperNet}\\(Zero-Day OOD + Contrastive)\\+ 10.1 $\mu$s Neural Shapley XAI}};
-  \node[p1, below right=0.15cm and 0.9cm of vault] (corr) {{\textbf{{Layer 3: \texttt{sentinel-matrix}}}}\\4,009.8$\times$ Alert Compression\\Attack-Graph + Entropy OOD\\Zero-Drop Critical Protocols}};
-  \node[outb, right=0.9cm of ai, yshift=-0.8cm] (soar) {{\textbf{{Layer 4: Sync C++20 SOAR}}\\4.39 $\mu$s Inline Veto (0\% Leak)\\Live \texttt{mock\_plc} HoneyNet\\+ 75.5 $\mu$s \texttt{aryo trism} CBF}};
+  \node[box, right=0.8cm of src] (vault) {{\textbf{{Layer 1: \texttt{{.slab}} v2 + Nexus}}\\2.62M EPS Binary Vault\\SHA-256 Chain + \texttt{{CasStore}}\\100\% Tamper Detection}};
+  \node[p2, above right=0.15cm and 0.9cm of vault] (ai) {{\textbf{{Layer 2: Hybrid ONNX AI}}\\3-Phase \texttt{{SentinelSOCHyperNet}}\\(Zero-Day OOD + Contrastive)\\+ 10.1 $\mu$s Neural Shapley XAI}};
+  \node[p1, below right=0.15cm and 0.9cm of vault] (corr) {{\textbf{{Layer 3: \texttt{{sentinel-matrix}}}}\\4,009.8$\times$ Alert Compression\\Attack-Graph + Entropy OOD\\Zero-Drop Critical Protocols}};
+  \node[outb, right=0.9cm of ai, yshift=-0.8cm] (soar) {{\textbf{{Layer 4: Sync C++20 SOAR}}\\4.39 $\mu$s Inline Veto (0\% Leak)\\Live \texttt{{mock\_plc}} HoneyNet\\+ 75.5 $\mu$s \texttt{{aryo trism}} CBF}};
 
   \draw[arr] (src.east) -- (vault.west);
   \draw[arr] (vault.east) -- ++(0.35,0) |- (ai.west);
@@ -672,7 +672,7 @@ Bake $(T^*, \tau_{{\text{{OOD}}}}, s_{{\text{{OOD}}}})$ into ONNX opset-18 graph
 \subsection{{Four Formal Security and Performance Guarantees}}
 \begin{{btheorem}}[Cryptographic Tamper-Evidence of \texttt{{.slab}} v2 Hash Chains]
 \label{{thm:slab}}
-Let each block $B_m$ ($10{,}000$ fixed 32-byte records) in a \texttt{{.slab}} v2 vault satisfy $H_m = \text{{SHA-256}}(H_{{m-1}} \,\|\, B_m)$ with root $H_M$ sealed via \texttt{{sentinel\_fs.CasStore}}. Under collision resistance of SHA-256, modifying any single bit in any historical record $B_j$ alters $H_j, \dots, H_M$ with probability $1 - 2^{{-256}}$, guaranteeing 100\% tamper detection in $O(N)$ linear scan time.
+Let each block $B_m$ ($10{{,}}000$ fixed 32-byte records) in a \texttt{{.slab}} v2 vault satisfy $H_m = \text{{SHA-256}}(H_{{m-1}} \,\|\, B_m)$ with root $H_M$ sealed via \texttt{{sentinel\_fs.CasStore}}. Under collision resistance of SHA-256, modifying any single bit in any historical record $B_j$ alters $H_j, \dots, H_M$ with probability $1 - 2^{{-256}}$, guaranteeing 100\% tamper detection in $O(N)$ linear scan time.
 \end{{btheorem}}
 
 \begin{{btheorem}}[Zero-Drop Kill-Chain Compression]
@@ -692,7 +692,7 @@ Any out-of-band SIEM/SOAR pipeline executing after packet delivery ($t_{{\text{{
 
 \section{{{sec_results}}}
 
-\subsection{{Stage 1: SIEM Ingestion, Disk Footprint, Query Latency & Tamper Detection}}
+\subsection{{Stage 1: SIEM Ingestion, Disk Footprint, Query Latency \& Tamper Detection}}
 Table~\ref{{tab:s1_vault}} and Figure~\ref{{fig:s1_s4}} (left) benchmark six real SIEM storage and ingestion architectures across 500,000 authentic chronological BGL + Suricata events (plus 1,000,000 NetFlow vectors through compiled C++20 \texttt{{sentinel-nexus/build/benchmark\_ingest}}). \textbf{{\texttt{{Sentinel\_SLAB\_v2\_CAS}}}} sustains \textbf{{2,619,679.4 EPS}}---\textbf{{3.8$\times$}} faster than Elastic Raw JSONL, \textbf{{4.8$\times$}} faster than Wazuh Gzip, and \textbf{{5.6$\times$}} faster than Lucene-style SQLite-FTS5---while consuming \textbf{{15.26 MB}} on disk (\textbf{{4.6$\times$}} smaller than JSONL, \textbf{{4.1$\times$}} smaller than FTS5), answering 500k-record alert scans in \textbf{{2.28 ms}} (\textbf{{18.1$\times$--41.6$\times$}} faster than JSONL/Gzip), and catching \textbf{{100\%}} of 1-byte forensic mutations (vs.\ \textbf{{0\%}} for all unsealed SIEM formats).
 
 \begin{{{t_env}}}[htbp]
@@ -862,7 +862,7 @@ NeuralLog (ASE '21) & {mac_nl[0]:.4f} & 0.5122 & {mac_nl[1]:.4f} & \textbf{{0.01
 \end{{{f_env}}}
 
 \subsection{{Stage 5: Real-Time SOC XAI Attribution \& Adversarial Log-Injection Copilot Defense}}
-Table~\ref{{tab:s5_xai_trism}} and Figure~\ref{{fig:s5_s6}} (left) report both Stage~5 benchmarks. In Part~A, our compiled \texttt{{Prop \#04}} Amortized Neural Shapley ONNX explains multi-sensor SOC incidents in \textbf{{{s5a['Sentinel_NeuralShapley_ONNX']['isolated_hw']['mean_us']:.2f} $\mu$s}} mean (\textbf{{{s5a['Sentinel_NeuralShapley_ONNX']['isolated_hw']['p99_us']:.2f} $\mu$s}} P99, \textbf{{57.45 MB}} RSS)---\textbf{{{s5a['speedup_vs_kernelshap']:.1f}$\times$}} faster than 256-coalition KernelSHAP (\textbf{{60.70 $\mu$s}}), \textbf{{{s5a['speedup_vs_lime']:.1f}$\times$}} faster than LIME (\textbf{{70.33 $\mu$s}}), and \textbf{{{s5a['speedup_vs_gradxinput']:.1f}$\times$}} faster than PyTorch Gradient$\times$Input (\textbf{{97.60 $\mu$s}}). In Part~B (250 adversarial and benign SOC Copilot tickets), Regex rails suffer \textbf{{33.33\%}} UPAR (100\% failure on polite unit confusion) and Text-Only guardrails suffer \textbf{{44.67\%}} UPAR at $45{,}000~\mu$s, whereas \textbf{{Blackbox Sentinel}} (\texttt{{aryo trism}} + \texttt{{Prop \#26}} ONNX CBF Governor + \texttt{{libics\_guard.so}}) guarantees \textbf{{1.0000 F1 / 0.00\% UPAR / 0.00\% Polite-UPAR / 0.00\% Benign FBR}} in \textbf{{75.50 $\mu$s}} (\textbf{{596$\times$}} faster than text-only guardrails).
+Table~\ref{{tab:s5_xai_trism}} and Figure~\ref{{fig:s5_s6}} (left) report both Stage~5 benchmarks. In Part~A, our compiled \texttt{{Prop \#04}} Amortized Neural Shapley ONNX explains multi-sensor SOC incidents in \textbf{{{s5a['Sentinel_NeuralShapley_ONNX']['isolated_hw']['mean_us']:.2f} $\mu$s}} mean (\textbf{{{s5a['Sentinel_NeuralShapley_ONNX']['isolated_hw']['p99_us']:.2f} $\mu$s}} P99, \textbf{{57.45 MB}} RSS)---\textbf{{{s5a['speedup_vs_kernelshap']:.1f}$\times$}} faster than 256-coalition KernelSHAP (\textbf{{60.70 $\mu$s}}), \textbf{{{s5a['speedup_vs_lime']:.1f}$\times$}} faster than LIME (\textbf{{70.33 $\mu$s}}), and \textbf{{{s5a['speedup_vs_gradxinput']:.1f}$\times$}} faster than PyTorch Gradient$\times$Input (\textbf{{97.60 $\mu$s}}). In Part~B (250 adversarial and benign SOC Copilot tickets), Regex rails suffer \textbf{{33.33\%}} UPAR (100\% failure on polite unit confusion) and Text-Only guardrails suffer \textbf{{44.67\%}} UPAR at $45{{,}}000~\mu$s, whereas \textbf{{Blackbox Sentinel}} (\texttt{{aryo trism}} + \texttt{{Prop \#26}} ONNX CBF Governor + \texttt{{libics\_guard.so}}) guarantees \textbf{{1.0000 F1 / 0.00\% UPAR / 0.00\% Polite-UPAR / 0.00\% Benign FBR}} in \textbf{{75.50 $\mu$s}} (\textbf{{596$\times$}} faster than text-only guardrails).
 
 \begin{{{t_env}}}[htbp]
 \centering
@@ -977,7 +977,7 @@ Regulation / Standard & Mandated Clause & Blackbox Sentinel SOC Control & Verifi
 \end{{{t_env}}}
 
 \subsection{{Operational Economics, Zero-Egress Sovereignty, and Threats to Validity}}
-Beyond latency and accuracy, moving from cloud-ingested JSON SIEMs (Splunk/Sentinel/Elastic) to a sovereign binary \texttt{{.slab}} v2 + ONNX SOC stack eliminates cloud ingestion egress costs (\$0.00/GB), cuts storage hardware by $4.6\times$, and reduces analyst triage workload by $4{,}009.8\times$ on noisy OT captures. Two explicit threats to validity frame our conclusions: (1) our SQLite-FTS5 and Webhook SOAR baselines represent single-node reference equivalents of distributed OpenSearch/Shuffle clusters (which would incur even higher network and JVM memory overhead in multi-node production, making our single-node comparisons conservative); and (2) while \texttt{{SentinelSOCHyperNet}} achieved $0.9990$ F1 on \texttt{{BGL}} and $0.9607$ ROC on \texttt{{HDFS\_v1}}, operators deploying solely on closed-vocabulary enterprise logs without zero-day templates may toggle off the OOD surprisal branch (`Abl\_no\_OOD\_Surprisal`) to obtain $0.9068$ F1 at $0.00\%$ FPR on \texttt{{HDFS\_v1}}.
+Beyond latency and accuracy, moving from cloud-ingested JSON SIEMs (Splunk/Sentinel/Elastic) to a sovereign binary \texttt{{.slab}} v2 + ONNX SOC stack eliminates cloud ingestion egress costs (\$0.00/GB), cuts storage hardware by $4.6\times$, and reduces analyst triage workload by $4{{,}}009.8\times$ on noisy OT captures. Two explicit threats to validity frame our conclusions: (1) our SQLite-FTS5 and Webhook SOAR baselines represent single-node reference equivalents of distributed OpenSearch/Shuffle clusters (which would incur even higher network and JVM memory overhead in multi-node production, making our single-node comparisons conservative); and (2) while \texttt{{SentinelSOCHyperNet}} achieved $0.9990$ F1 on \texttt{{BGL}} and $0.9607$ ROC on \texttt{{HDFS\_v1}}, operators deploying solely on closed-vocabulary enterprise logs without zero-day templates may toggle off the OOD surprisal branch (`Abl\_no\_OOD\_Surprisal`) to obtain $0.9068$ F1 at $0.00\%$ FPR on \texttt{{HDFS\_v1}}.
 
 {usenix_ethics}
 
