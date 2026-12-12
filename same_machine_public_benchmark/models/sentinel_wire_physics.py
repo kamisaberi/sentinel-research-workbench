@@ -66,7 +66,10 @@ class NativeWireGuard:
             code = int(self.lib_br.bridge_validate_s7comm(l7, len(l7), False, True))
         elif (dp == 2404 or sp == 2404) and len(l7) >= 6 and l7[0] == 0x68:
             code = int(self.lib_br.bridge_validate_iec104(l7, len(l7), False))
-        elif (dp == 20000 or sp == 20000) and len(l7) >= 13 and l7[0] == 0x05 and l7[1] == 0x64:
+        elif (dp == 20000 or sp == 20000) and len(l7) >= 13 and (
+            (l7[0] == 0x64 and l7[1] == 0x05) or (l7[0] == 0x05 and l7[1] == 0x64)
+        ):
+            # IEEE 1815 DNP3 Data-Link 0x0564 (0x64 0x05 wire order) -> Application FC check
             app_fc = l7[12]
             if app_fc in (0x03, 0x04, 0x05, 0x06, 0x0D, 0x0E):
                 code = 9
