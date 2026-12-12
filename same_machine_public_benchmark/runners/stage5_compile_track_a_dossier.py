@@ -75,13 +75,13 @@ def build_latex_tables(d: Dict) -> str:
 
     t2 = (
         "\\begin{table}[htbp]\n\\centering\n\\caption{Stateful-TCP Semantic-Physics Blind-Spot Evaluation}\n"
-        "\\begin{tabular}{lccc}\n\\toprule\n"
+        "\\resizebox{\\textwidth}{!}{%\n\\begin{tabular}{lccc}\n\\toprule\n"
         "Engine & Benign FPR (\\%) & Malformed/Illegal FC (\\%) & RFC-Compliant Unsafe Physics (\\%) \\\\\n\\midrule\n"
         f"Suricata 8.0.3 & {sem['Suricata_8_0_3']['benign_fpr_pct']}\\% & {sem['Suricata_8_0_3']['malformed_illegal_fc_catch_pct']}\\% & {sem['Suricata_8_0_3']['rfc_compliant_unsafe_physics_catch_pct']}\\% \\\\\n"
         f"Zeek (Built-In ICS) & {sem['Zeek_ICS']['benign_fpr_pct']}\\% & {sem['Zeek_ICS']['malformed_illegal_fc_catch_pct']}\\% & {sem['Zeek_ICS']['rfc_compliant_unsafe_physics_catch_pct']}\\% \\\\\n"
         f"Kitsune (NDSS '18) & {sem['Kitsune']['benign_fpr_pct']}\\% & {sem['Kitsune']['malformed_illegal_fc_catch_pct']}\\% & {sem['Kitsune']['rfc_compliant_unsafe_physics_catch_pct']}\\% \\\\\n"
         f"Blackbox Sentinel (C++20 + ONNX) & {sem['Sentinel_Wire_Physics']['benign_fpr_pct']}\\% & {sem['Sentinel_Wire_Physics']['malformed_illegal_fc_catch_pct']}\\% & {sem['Sentinel_Wire_Physics']['rfc_compliant_unsafe_physics_catch_pct']}\\% \\\\\n"
-        "\\bottomrule\n\\end{tabular}\n\\end{table}\n"
+        "\\bottomrule\n\\end{tabular}%\n}\n\\end{table}\n"
     )
 
     rows_el = []
@@ -92,10 +92,10 @@ def build_latex_tables(d: Dict) -> str:
             rows_el.append(f"{s_esc} & {elbl} & {m['point_f1']:.4f} & {m['event_f1']:.4f} & {m['pr_auc']:.4f} & {m['roc_auc']:.4f} & {m['benign_fpr_pct']:.2f}\\% \\\\")
     t3 = (
         "\\begin{table}[htbp]\n\\centering\n\\caption{ELECTRON IEC-104 Substation Capture Detection Comparison}\n"
-        "\\begin{tabular}{llccccc}\n\\toprule\n"
+        "\\resizebox{\\textwidth}{!}{%\n\\begin{tabular}{llccccc}\n\\toprule\n"
         "Scenario & Engine & Pt-F1 & Ev-F1 & PR-AUC & ROC-AUC & Benign FPR \\\\\n\\midrule\n"
         + "\n".join(rows_el) +
-        "\n\\bottomrule\n\\end{tabular}\n\\end{table}\n"
+        "\n\\bottomrule\n\\end{tabular}%\n}\n\\end{table}\n"
     )
     return t1 + "\n" + t2 + "\n" + t3
 
@@ -126,7 +126,7 @@ def compile_pdf(d: Dict, tables_tex: str, pdf_path: Path):
 \usepackage{{hyperref}}
 \definecolor{{aryoblue}}{{HTML}}{{0F3D6E}}
 
-\title{{\textbf{{Blackbox Sentinel --- Same-Machine OT Wire \\& Semantic Benchmark Dossier (Track A)}} \\ \large Head-to-Head Comparison vs. Suricata 8.0.3, Zeek, and Kitsune Across 4SICS, ELECTRON IEC-104, and Stateful ICS Payloads}}
+\title{{\textbf{{Blackbox Sentinel --- Same-Machine OT Wire \& Semantic Benchmark Dossier (Track A)}} \\ \large Head-to-Head Comparison vs. Suricata 8.0.3, Zeek, and Kitsune Across 4SICS, ELECTRON IEC-104, and Stateful ICS Payloads}}
 \author{{Kamran Saberifard \\ \small Aryorithm Technologies B.V. (Science Park 402, Amsterdam)}}
 \date{{December 2026}}
 
@@ -137,10 +137,10 @@ def compile_pdf(d: Dict, tables_tex: str, pdf_path: Path):
 This dossier reports a same-machine wire-level and semantic-physics evaluation comparing \textbf{{Blackbox Sentinel}} (compiled C++20 \texttt{{libics\_guard.so}} + single-threaded ONNX \texttt{{xInfer-Wire}}) against \textbf{{Suricata 8.0.3}} (69,709 ET Open rules), \textbf{{Zeek}} (pinned container), and \textbf{{Kitsune}} (NDSS '18) across the \textbf{{4SICS Geek Lounge}} hardware PLC capture, \textbf{{ELECTRON IEC-104}} substation captures, cached \textbf{{TRITON/DNP3/Modbus}} traces, and stateful-TCP RFC-compliant physics attacks.
 \end{{abstract}}
 
-\section{{Experimental Summary \\& Quantitative Leaderboards}}
+\section{{Experimental Summary \& Quantitative Leaderboards}}
 {tables_tex}
 
-\section{{Semantic-Physics Catch Rate \\& Single-Core Memory Footprint}}
+\section{{Semantic-Physics Catch Rate \& Single-Core Memory Footprint}}
 \begin{{figure}}[htbp]
 \centering
 \begin{{minipage}}{{0.48\textwidth}}
