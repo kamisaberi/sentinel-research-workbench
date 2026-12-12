@@ -3,7 +3,7 @@ results
 data
 __pycache__
 
-!same_machine_public_benchmark/models/*
+!same_machine_public_benchmark/models
 
 # prop01_neuro_symbolic_cbf_dl/models/*
 # prop01_neuro_symbolic_cbf_dl/results/*
