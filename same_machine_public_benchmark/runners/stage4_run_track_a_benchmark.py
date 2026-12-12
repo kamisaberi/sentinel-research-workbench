@@ -1,13 +1,8 @@
 #!/usr/bin/env python3
 """
 Track A Stage 4 — Unified Same-Machine Wire & Semantic-Physics Benchmark:
-  Compares Suricata 8.0.3 (ET Open + ICS rules), Zeek (zeek/zeek Docker pinned),
-  Kitsune (NDSS 2018), and Blackbox Sentinel (C++20 libics_guard.so + ONNX xInfer-Wire)
-  across:
-    1. 4SICS-GeekLounge-151020.pcap (246,137 real PLC packets: throughput, latency, Peak RSS, alert rate)
-    2. ELECTRON IEC-104 (Zenodo 7108614: c_ci_na_1 + mitm_drop flow-aligned packet evaluation)
-    3. Cached Hardware Captures (triton_malware_exec.pcap, dnp3_pipe.pcap, ModbusTCP.pcap)
-    4. Stateful-TCP Semantic-Physics Suite (Malformed/Illegal FC vs. RFC-Compliant Unsafe Physics)
+  Compares Suricata 8.0.3 (ET Open + ICS rules), Zeek (zeek/zeek Docker pinned with UID mapping),
+  Kitsune (NDSS 2018), and Blackbox Sentinel (C++20 libics_guard.so + ONNX xInfer-Wire).
 """
 import csv
 import json
@@ -35,23 +30,12 @@ from models.sentinel_wire_physics import SentinelWirePhysicsRunner
 from protocols.ot_protocol_fabric import load_authentic_pcap_packets
 
 DATA_A = ROOT / "data" / "track_a_pcaps"
-CFG_DIR = ROOT / "config"
 RES_DIR = ROOT / "results"
 CKPT_DIR = RES_DIR / "checkpoints"
 
 
-def ensure_suricata_ics_config() -> Path:
-    CFG_DIR.mkdir(parents=True, exist_ok=True)
-    dst = CFG_DIR / "suricata_track_a.yaml"
-    src_txt = Path("/etc/suricata/suricata.yaml").read_text(encoding="utf-8")
-    patched = src_txt.replace("checksum-validation: yes", "checksum-validation: no")
-    patched = patched.replace("    dnp3:\n      enabled: no", "    dnp3:\n      enabled: yes")
-    patched = patched.replace("    enip:\n      enabled: no", "    enip:\n      enabled: yes")
-    dst.write_text(patched, encoding="utf-8")
-    return dst
-
-
-def run_suricata_on_pcap(pcap_path: Path, cfg_path: Path, cores: str = "0") -> Dict:
+def run_suricata_on_pcap(pcap_path: Path, cores: str = "0") -> Dict:
+    print(f"    [Suricata 8.0.3    ] scanning {pcap_path.name} (cores={cores})...", flush=True)
     log_dir = Path("/tmp/suricata_track_a_logs")
     if log_dir.exists():
         shutil.rmtree(log_dir)
@@ -59,7 +43,9 @@ def run_suricata_on_pcap(pcap_path: Path, cfg_path: Path, cores: str = "0") -> D
 
     cmd = [
         "taskset", "-c", cores,
-        "suricata", "-c", str(cfg_path),
+        "suricata", "-c", "/etc/suricata/suricata.yaml",
+        "--set", "app-layer.protocols.dnp3.enabled=yes",
+        "--set", "app-layer.protocols.enip.enabled=yes",
         "-S", "/var/lib/suricata/rules/suricata.rules",
         "-r", str(pcap_path), "-l", str(log_dir),
         "-k", "none",
@@ -83,6 +69,7 @@ def run_suricata_on_pcap(pcap_path: Path, cfg_path: Path, cores: str = "0") -> D
             except Exception:
                 pass
 
+    print(f"    [Suricata 8.0.3    ] done in {elapsed:.2f}s | RSS={peak_rss_mb:.1f} MB | alerts={len(alerts)}")
     return {
         "exit_code": os.waitstatus_to_exitcode(status),
         "elapsed_sec": round(elapsed, 3),
@@ -95,6 +82,7 @@ def run_suricata_on_pcap(pcap_path: Path, cfg_path: Path, cores: str = "0") -> D
 
 
 def run_zeek_on_pcap(pcap_path: Path, cores: str = "0") -> Dict:
+    print(f"    [Zeek Container    ] analyzing {pcap_path.name} (cpuset={cores})...", flush=True)
     log_dir = Path("/tmp/zeek_track_a_logs")
     if log_dir.exists():
         shutil.rmtree(log_dir)
@@ -103,6 +91,7 @@ def run_zeek_on_pcap(pcap_path: Path, cores: str = "0") -> Dict:
     pcap_dir = pcap_path.resolve().parent
     cmd = [
         "docker", "run", "--rm",
+        "--user", f"{os.getuid()}:{os.getgid()}",
         "--cpuset-cpus", cores,
         "-v", f"{pcap_dir}:/pcaps:ro",
         "-v", f"{log_dir}:/logs:rw",
@@ -126,6 +115,7 @@ def run_zeek_on_pcap(pcap_path: Path, cores: str = "0") -> Dict:
         lines = [x for x in lp.read_text(encoding="utf-8", errors="ignore").splitlines() if x and not x.startswith("#")]
         log_counts[lp.stem] = len(lines)
 
+    print(f"    [Zeek Container    ] done in {elapsed:.2f}s | cgroup_peak={cgroup_peak_mb:.1f} MB | logs={log_counts}")
     return {
         "exit_code": proc.returncode,
         "elapsed_sec": round(elapsed, 3),
@@ -222,7 +212,6 @@ def main():
     print("=" * 92)
     CKPT_DIR.mkdir(parents=True, exist_ok=True)
     RES_DIR.mkdir(parents=True, exist_ok=True)
-    cfg_path = ensure_suricata_ics_config()
     results: Dict = {"corpora": {}}
 
     # ==================== 1. 4SICS Geek Lounge ==================== #
@@ -232,14 +221,14 @@ def main():
     n_4sics = len(pkts_4sics)
     print(f"\n[1/4] 4SICS-GeekLounge-151020.pcap ({mb_4sics:.2f} MB, {n_4sics} pkts)...")
 
-    suri_1c = run_suricata_on_pcap(p_4sics, cfg_path, cores="0")
-    suri_4c = run_suricata_on_pcap(p_4sics, cfg_path, cores="0-3")
+    suri_1c = run_suricata_on_pcap(p_4sics, cores="0")
+    suri_4c = run_suricata_on_pcap(p_4sics, cores="0-3")
     zeek_1c = run_zeek_on_pcap(p_4sics, cores="0")
     suri_1c.pop("alerts_raw", None); suri_4c.pop("alerts_raw", None)
 
     extractor = AfterImageExtractor()
     t_ext = time.perf_counter()
-    X_4sics = extractor.extract_stream(pkts_4sics)
+    X_4sics = extractor.extract_stream(pkts_4sics, verbose=True, label="4SICS")
     ext_sec = time.perf_counter() - t_ext
 
     n_tr = int(0.50 * n_4sics)
@@ -250,11 +239,11 @@ def main():
     kit = KitsuneRunner(in_dim=28).fit(X_tr[:40000], X_cal, epochs=14)
     kit_ckpt = CKPT_DIR / "track_a_kitsune.pt"
     kit.export_cpu_checkpoint(kit_ckpt)
-    hw_kit = run_isolated_cpu_probe("torch", kit_ckpt, seq_len=1, n_ch=28, core_id="0", n_iter=300)
+    hw_kit = run_isolated_cpu_probe("torch", kit_ckpt, seq_len=0, n_ch=28, core_id="0", n_iter=300)
     yk_4sics, _ = kit.predict(X_te)
 
     sent = SentinelWirePhysicsRunner(in_dim=28).fit(X_tr[:40000], X_cal, CKPT_DIR / "track_a_sentinel_wire.onnx", epochs=14)
-    hw_sent = run_isolated_cpu_probe("onnx", CKPT_DIR / "track_a_sentinel_wire.onnx", seq_len=1, n_ch=28, core_id="0", n_iter=400)
+    hw_sent = run_isolated_cpu_probe("onnx", CKPT_DIR / "track_a_sentinel_wire.onnx", seq_len=0, n_ch=28, core_id="0", n_iter=400)
     ys_4sics, _, native_ns_4sics = sent.predict(X_te, pkts_te)
 
     results["corpora"]["4SICS_Hardware_Rack"] = {
@@ -289,10 +278,8 @@ def main():
             "flagged_pct": round(100.0 * float(np.mean(ys_4sics)), 2),
         },
     }
-    print(f"    Suricata 1C: {results['corpora']['4SICS_Hardware_Rack']['Suricata_1Core']['kpps']} kpps | RSS={suri_1c['peak_rss_mb']} MB | alerts={suri_1c['total_alerts']}")
-    print(f"    Suricata 4C: {results['corpora']['4SICS_Hardware_Rack']['Suricata_4Core']['kpps']} kpps | RSS={suri_4c['peak_rss_mb']} MB | alerts={suri_4c['total_alerts']}")
-    print(f"    Zeek     1C: {results['corpora']['4SICS_Hardware_Rack']['Zeek_Docker_1Core']['kpps']} kpps | cgroup={zeek_1c['cgroup_peak_mb']} MB | logs={zeek_1c['log_counts']}")
-    print(f"    Kitsune  1C: mean={hw_kit['mean_us']} us ({hw_kit['peak_rss_mb']} MB) | Sentinel ONNX: {hw_sent['mean_us']} us ({hw_sent['peak_rss_mb']} MB) + C++20 {native_ns_4sics:.1f} ns")
+    print(f"    -> Suricata 1C: {results['corpora']['4SICS_Hardware_Rack']['Suricata_1Core']['kpps']} kpps | 4C: {results['corpora']['4SICS_Hardware_Rack']['Suricata_4Core']['kpps']} kpps")
+    print(f"    -> Kitsune  1C: mean={hw_kit['mean_us']} us ({hw_kit['peak_rss_mb']} MB) | Sentinel ONNX: {hw_sent['mean_us']} us ({hw_sent['peak_rss_mb']} MB) + C++20 {native_ns_4sics:.1f} ns")
 
     # ==================== 2. ELECTRON IEC-104 ==================== #
     print("\n[2/4] ELECTRON IEC-104 (c_ci_na_1 + mitm_drop flow-aligned evaluation)...")
@@ -310,8 +297,10 @@ def main():
     print(f"    [ELECTRON MAP] qtester={len(pkts_cl)} (att={int(y_cl.sum())}) | c_ci_na_1={len(pkts_a1)} (att={int(y_a1.sum())}) | mitm_drop={len(pkts_m1)} (att={int(y_m1.sum())})")
 
     pkts_elec_ben = [p for p, lbl in zip(pkts_cl, y_cl) if lbl == 0]
+    if len(pkts_elec_ben) < 50:
+        pkts_elec_ben = [p for p, lbl in zip(pkts_a1, y_a1) if lbl == 0]
     ext_e = AfterImageExtractor()
-    X_e_ben = ext_e.extract_stream(pkts_elec_ben)
+    X_e_ben = ext_e.extract_stream(pkts_elec_ben, verbose=True, label="ELEC-N")
     cut_e = int(0.75 * len(X_e_ben))
     X_e_tr, X_e_cal = X_e_ben[:cut_e], X_e_ben[cut_e:]
 
@@ -323,8 +312,8 @@ def main():
         ("ELECTRON_c_ci_na_1", atk1_pcap, pkts_a1, y_a1),
         ("ELECTRON_mitm_drop", mitm_pcap, pkts_m1, y_m1),
     ):
-        X_e_te = ext_e.extract_stream(p_pkts)
-        s_res = run_suricata_on_pcap(p_file, cfg_path, cores="0")
+        X_e_te = ext_e.extract_stream(p_pkts, verbose=True, label=ename[:6])
+        s_res = run_suricata_on_pcap(p_file, cores="0")
         y_suri = _match_suricata_alerts_to_packets(p_pkts, s_res["alerts_raw"])
         z_res = run_zeek_on_pcap(p_file, cores="0")
         yk, sck = kit_e.predict(X_e_te)
@@ -351,9 +340,9 @@ def main():
         if not cp.exists():
             continue
         pkts_c = load_authentic_pcap_packets(cp, max_packets=50000)
-        sr = run_suricata_on_pcap(cp, cfg_path, cores="0")
+        sr = run_suricata_on_pcap(cp, cores="0")
         zr = run_zeek_on_pcap(cp, cores="0")
-        y_cpp_c, cpp_ns_c = sent.native_guard.evaluate_stream(pkts_c)
+        y_cpp_c, cpp_ns_c = sent.native_guard.evaluate_stream(pkts_c, verbose=True)
         cached_res[fn] = {
             "packets": len(pkts_c),
             "suricata_alerts": sr["total_alerts"],
@@ -374,20 +363,20 @@ def main():
     y_sem = np.array([x["label"] for x in sem_lbls], dtype=np.int64)
     cats = np.array([x["category"] for x in sem_lbls])
 
-    suri_sem = run_suricata_on_pcap(sem_pcap, cfg_path, cores="0")
+    suri_sem = run_suricata_on_pcap(sem_pcap, cores="0")
     y_suri_sem = _match_suricata_alerts_to_packets(pkts_sem, suri_sem["alerts_raw"])
     zeek_sem = run_zeek_on_pcap(sem_pcap, cores="0")
 
     ext_sem = AfterImageExtractor()
-    X_sem = ext_sem.extract_stream(pkts_sem)
+    X_sem = ext_sem.extract_stream(pkts_sem, verbose=True, label="SEMANT")
     ben_mask = y_sem == 0
     X_sem_ben = X_sem[ben_mask]
     cut_s = int(0.75 * len(X_sem_ben))
     kit_sem = KitsuneRunner(in_dim=28).fit(X_sem_ben[:cut_s], X_sem_ben[cut_s:], epochs=25, cal_q=0.95)
     sent_sem = SentinelWirePhysicsRunner(in_dim=28, alpha_conformal=0.05).fit(X_sem_ben[:cut_s], X_sem_ben[cut_s:], CKPT_DIR / "track_a_sem_sentinel.onnx", epochs=25)
 
-    yk_sem, sck_sem = kit_sem.predict(X_sem)
-    ys_sem, scs_sem, ns_sem = sent_sem.predict(X_sem, pkts_sem)
+    yk_sem, _ = kit_sem.predict(X_sem)
+    ys_sem, _, ns_sem = sent_sem.predict(X_sem, pkts_sem)
 
     mal_mask = cats == "malformed_or_illegal_fc"
     phys_mask = cats == "rfc_compliant_unsafe_physics"
