@@ -4,6 +4,7 @@ data
 __pycache__
 
 !same_machine_public_benchmark/models
+!same_machine_public_benchmark/data
 
 # prop01_neuro_symbolic_cbf_dl/models/*
 # prop01_neuro_symbolic_cbf_dl/results/*
@@ -179,3 +180,10 @@ __pycache__
 
 
 
+
+# Same-Machine Public Benchmark large corpora, checkpoints & LaTeX logs
+same_machine_public_benchmark/data/
+same_machine_public_benchmark/results/checkpoints/
+same_machine_public_benchmark/results/*.aux
+same_machine_public_benchmark/results/*.log
+same_machine_public_benchmark/results/*.out

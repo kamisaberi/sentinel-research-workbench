@@ -1,0 +1,412 @@
+{
+  "hai_23_05": [
+    {
+      "file": "hai-train1.csv",
+      "bytes": 162418984,
+      "mb": 154.89,
+      "sha256": "53007b0ba604fbf338e7ac2e08cd81d874b5d1388f3aecb213ddcba5bf2bec4a",
+      "rows": 280800,
+      "n_cols": 87,
+      "head_cols": [
+        "timestamp",
+        "P1_FCV01D",
+        "P1_FCV01Z",
+        "P1_FCV02D",
+        "P1_FCV02Z",
+        "P1_FCV03D"
+      ],
+      "tail_cols": [
+        "x1002_08_SETPOINT_OUT",
+        "x1003_10_SETPOINT_OUT",
+        "x1003_18_SETPOINT_OUT",
+        "x1003_24_SUM_OUT"
+      ],
+      "sample_row_prefix": [
+        "2022-08-04 18:00:01",
+        "72.15386",
+        "72.59521",
+        "15"
+      ]
+    },
+    {
+      "file": "hai-test1.csv",
+      "bytes": 31255559,
+      "mb": 29.81,
+      "sha256": "78c7f1d4de1f2ab9ccc2f8c719f80f831033543adb0c81d0d78f84f40838d4be",
+      "rows": 54000,
+      "n_cols": 87,
+      "head_cols": [
+        "timestamp",
+        "P1_FCV01D",
+        "P1_FCV01Z",
+        "P1_FCV02D",
+        "P1_FCV02Z",
+        "P1_FCV03D"
+      ],
+      "tail_cols": [
+        "x1002_08_SETPOINT_OUT",
+        "x1003_10_SETPOINT_OUT",
+        "x1003_18_SETPOINT_OUT",
+        "x1003_24_SUM_OUT"
+      ],
+      "sample_row_prefix": [
+        "2022-08-12 16:00:01",
+        "60.99316",
+        "60.495",
+        "15"
+      ]
+    },
+    {
+      "file": "hai-test2.csv",
+      "bytes": 132946575,
+      "mb": 126.79,
+      "sha256": "b2b8dd295aefd87e39260fe43cb4c73ee86d6264b0ac4b0761e7efb0c2b545c3",
+      "rows": 230400,
+      "n_cols": 87,
+      "head_cols": [
+        "timestamp",
+        "P1_FCV01D",
+        "P1_FCV01Z",
+        "P1_FCV02D",
+        "P1_FCV02Z",
+        "P1_FCV03D"
+      ],
+      "tail_cols": [
+        "x1002_08_SETPOINT_OUT",
+        "x1003_10_SETPOINT_OUT",
+        "x1003_18_SETPOINT_OUT",
+        "x1003_24_SUM_OUT"
+      ],
+      "sample_row_prefix": [
+        "2022-08-17 00:00:01",
+        "17.19011",
+        "16.27502",
+        "15"
+      ]
+    },
+    {
+      "file": "label-test1.csv",
+      "bytes": 1242017,
+      "mb": 1.18,
+      "sha256": "eaf69edb9c5834bc393afd7bf658b5e408d34fd7bfc3261f80516765fb818fbc",
+      "rows": 54000,
+      "n_cols": 2,
+      "head_cols": [
+        "timestamp",
+        "label"
+      ],
+      "tail_cols": [
+        "timestamp",
+        "label"
+      ],
+      "sample_row_prefix": [
+        "2022-08-12 16:00:01",
+        "0"
+      ]
+    },
+    {
+      "file": "label-test2.csv",
+      "bytes": 4500018,
+      "mb": 4.29,
+      "sha256": "8090c44981176e39b0f01a7126a80248ac0b93355c00f9db4d4e2f2106452b92",
+      "rows": 230400,
+      "n_cols": 2,
+      "head_cols": [
+        "timestamp",
+        "label"
+      ],
+      "tail_cols": [
+        "timestamp",
+        "label"
+      ],
+      "sample_row_prefix": [
+        "2022-08-17 0:00",
+        "0"
+      ]
+    }
+  ],
+  "batadal": [
+    {
+      "file": "BATADAL_dataset03.csv",
+      "bytes": 2940389,
+      "mb": 2.8,
+      "sha256": "8ca6cb851242254d2605b5a53ba3ba5009e2213a545d65396615f1ce0b426e1b",
+      "rows": 8761,
+      "n_cols": 45,
+      "head_cols": [
+        "DATETIME",
+        "L_T1",
+        "L_T2",
+        "L_T3",
+        "L_T4",
+        "L_T5"
+      ],
+      "tail_cols": [
+        "P_J317",
+        "P_J14",
+        "P_J422",
+        "ATT_FLAG"
+      ],
+      "sample_row_prefix": [
+        "06/01/14 00",
+        "0.509729922",
+        "2.049002886",
+        "3.191145182"
+      ]
+    },
+    {
+      "file": "BATADAL_dataset04.csv",
+      "bytes": 1225392,
+      "mb": 1.17,
+      "sha256": "4746beab2cfcdb5e68c7fa197a7522aecb70189d61dcc3eb1f870d2ce387068b",
+      "rows": 4177,
+      "n_cols": 45,
+      "head_cols": [
+        "DATETIME",
+        "L_T1",
+        "L_T2",
+        "L_T3",
+        "L_T4",
+        "L_T5"
+      ],
+      "tail_cols": [
+        "P_J317",
+        "P_J14",
+        "P_J422",
+        "ATT_FLAG"
+      ],
+      "sample_row_prefix": [
+        "04/07/16 00",
+        "2.44",
+        "5.24",
+        "3.19"
+      ]
+    }
+  ],
+  "skab": [
+    {
+      "file": "skab_actuator_drift1.csv",
+      "bytes": 110346,
+      "mb": 0.11,
+      "sha256": "16af3f71313a23dd33d9b7b8065d836d05c3f9257588881cc7fbe07c076d9dc8",
+      "rows": 1147,
+      "n_cols": 11,
+      "head_cols": [
+        "datetime",
+        "Accelerometer1RMS",
+        "Accelerometer2RMS",
+        "Current",
+        "Pressure",
+        "Temperature"
+      ],
+      "tail_cols": [
+        "Voltage",
+        "Volume Flow RateRMS",
+        "anomaly",
+        "changepoint"
+      ],
+      "sample_row_prefix": [
+        "2020-03-09 10:14:33",
+        "0.0265878",
+        "0.0401113",
+        "1.3302"
+      ]
+    },
+    {
+      "file": "skab_actuator_drift2.csv",
+      "bytes": 110330,
+      "mb": 0.11,
+      "sha256": "fe4493bf805baef4e6dfb864094275d8cc2ea80a16b3735e2752b18b6aefd812",
+      "rows": 1145,
+      "n_cols": 11,
+      "head_cols": [
+        "datetime",
+        "Accelerometer1RMS",
+        "Accelerometer2RMS",
+        "Current",
+        "Pressure",
+        "Temperature"
+      ],
+      "tail_cols": [
+        "Voltage",
+        "Volume Flow RateRMS",
+        "anomaly",
+        "changepoint"
+      ],
+      "sample_row_prefix": [
+        "2020-03-09 10:34:33",
+        "0.0270797",
+        "0.039615",
+        "0.871339"
+      ]
+    },
+    {
+      "file": "skab_rotor_imbalance1.csv",
+      "bytes": 70326,
+      "mb": 0.07,
+      "sha256": "3beaf861bdfe9b4f4eff8e7567c1dd3f506fbd0ce667fc9399d04bd2dc70623d",
+      "rows": 745,
+      "n_cols": 11,
+      "head_cols": [
+        "datetime",
+        "Accelerometer1RMS",
+        "Accelerometer2RMS",
+        "Current",
+        "Pressure",
+        "Temperature"
+      ],
+      "tail_cols": [
+        "Voltage",
+        "Volume Flow RateRMS",
+        "anomaly",
+        "changepoint"
+      ],
+      "sample_row_prefix": [
+        "2020-03-01 15:44:06",
+        "0.0820647",
+        "0.133521",
+        "1.27794"
+      ]
+    },
+    {
+      "file": "skab_rotor_imbalance2.csv",
+      "bytes": 73661,
+      "mb": 0.07,
+      "sha256": "951c326bf36366fa7615b8f28d22f80b3878036069a690f42b3e223737a6a8d1",
+      "rows": 780,
+      "n_cols": 11,
+      "head_cols": [
+        "datetime",
+        "Accelerometer1RMS",
+        "Accelerometer2RMS",
+        "Current",
+        "Pressure",
+        "Temperature"
+      ],
+      "tail_cols": [
+        "Voltage",
+        "Volume Flow RateRMS",
+        "anomaly",
+        "changepoint"
+      ],
+      "sample_row_prefix": [
+        "2020-03-01 16:28:16",
+        "0.0809684",
+        "0.132892",
+        "2.07854"
+      ]
+    },
+    {
+      "file": "skab_valve1_0.csv",
+      "bytes": 110346,
+      "mb": 0.11,
+      "sha256": "16af3f71313a23dd33d9b7b8065d836d05c3f9257588881cc7fbe07c076d9dc8",
+      "rows": 1147,
+      "n_cols": 11,
+      "head_cols": [
+        "datetime",
+        "Accelerometer1RMS",
+        "Accelerometer2RMS",
+        "Current",
+        "Pressure",
+        "Temperature"
+      ],
+      "tail_cols": [
+        "Voltage",
+        "Volume Flow RateRMS",
+        "anomaly",
+        "changepoint"
+      ],
+      "sample_row_prefix": [
+        "2020-03-09 10:14:33",
+        "0.0265878",
+        "0.0401113",
+        "1.3302"
+      ]
+    },
+    {
+      "file": "skab_valve1_1.csv",
+      "bytes": 110330,
+      "mb": 0.11,
+      "sha256": "fe4493bf805baef4e6dfb864094275d8cc2ea80a16b3735e2752b18b6aefd812",
+      "rows": 1145,
+      "n_cols": 11,
+      "head_cols": [
+        "datetime",
+        "Accelerometer1RMS",
+        "Accelerometer2RMS",
+        "Current",
+        "Pressure",
+        "Temperature"
+      ],
+      "tail_cols": [
+        "Voltage",
+        "Volume Flow RateRMS",
+        "anomaly",
+        "changepoint"
+      ],
+      "sample_row_prefix": [
+        "2020-03-09 10:34:33",
+        "0.0270797",
+        "0.039615",
+        "0.871339"
+      ]
+    },
+    {
+      "file": "skab_valve2_0.csv",
+      "bytes": 109156,
+      "mb": 0.1,
+      "sha256": "a6670e7a68c7c6ba62c649bd9d350633e80db624578e9529f2b736ced5e32bde",
+      "rows": 1125,
+      "n_cols": 11,
+      "head_cols": [
+        "datetime",
+        "Accelerometer1RMS",
+        "Accelerometer2RMS",
+        "Current",
+        "Pressure",
+        "Temperature"
+      ],
+      "tail_cols": [
+        "Voltage",
+        "Volume Flow RateRMS",
+        "anomaly",
+        "changepoint"
+      ],
+      "sample_row_prefix": [
+        "2020-03-09 15:56:30",
+        "0.0276077",
+        "0.0392033",
+        "1.29048"
+      ]
+    },
+    {
+      "file": "skab_valve2_1.csv",
+      "bytes": 102680,
+      "mb": 0.1,
+      "sha256": "b35d27f664eb0851ab73e5eb06633404c7eeaf532edff7e40c68eb9379f2012b",
+      "rows": 1063,
+      "n_cols": 11,
+      "head_cols": [
+        "datetime",
+        "Accelerometer1RMS",
+        "Accelerometer2RMS",
+        "Current",
+        "Pressure",
+        "Temperature"
+      ],
+      "tail_cols": [
+        "Voltage",
+        "Volume Flow RateRMS",
+        "anomaly",
+        "changepoint"
+      ],
+      "sample_row_prefix": [
+        "2020-03-09 16:16:30",
+        "0.0275454",
+        "0.0411269",
+        "0.673506"
+      ]
+    }
+  ]
+}
