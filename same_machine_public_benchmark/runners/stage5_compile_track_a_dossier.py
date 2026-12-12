@@ -151,7 +151,7 @@ def compile_pdf(d: Dict, tables_tex: str, pdf_path: Path):
 \definecolor{{aryoblue}}{{HTML}}{{0F3D6E}}
 
 \title{{\textbf{{Blackbox Sentinel --- Same-Machine OT Wire, Behavioral Flow \& Semantic Benchmark (Track A)}} \\ \large Head-to-Head Comparison vs. Suricata 8.0.3, Zeek, Kitsune, USAD, MLP, and ResNet1D}}
-\author{{Kamran Saberifard \\ \small Aryorithm Technologies B.V. (Science Park 402, Amsterdam)}}
+\author{{Kamran Saberifard \\ \small Mehr Astan University (kamran.saberifard@stu.mehrastan.ac.ir)}}
 \date{{December 2026}}
 
 \begin{{document}}
