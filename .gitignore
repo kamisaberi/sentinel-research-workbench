@@ -175,3 +175,7 @@ enhanced_docker_propositions/prop17_sub4_universal_cps_actuators/models/*
 enhanced_docker_propositions/prop17_sub4_universal_cps_actuators/results/*
 enhanced_docker_propositions/prop17_sub4_universal_cps_actuators/data/*
 enhanced_docker_propositions/prop17_sub4_universal_cps_actuators/__pycache
+
+
+
+!same_machine_public_benchmark/models/*
