@@ -7,6 +7,7 @@ __pycache__
 
 !same_machine_genai_guardrail_benchmark/models
 !project5_aerospace_robotics_benchmark/models
+!same_machine_soc_siem_benchmark/models
 # !same_machine_public_benchmark/data
 
 # prop01_neuro_symbolic_cbf_dl/models/*
