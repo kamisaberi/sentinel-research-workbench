@@ -1,12 +1,8 @@
 #!/usr/bin/env python3
 """
-Blackbox Sentinel Track A Wire + Semantic-Physics Engine:
-  - Plane 1 (Nanosecond Native C++20 `libics_guard.so` Protocol & Semantic Guard):
-      Direct `ctypes` dispatch into `bridge_validate_modbus`, `bridge_validate_s7comm`,
-      `bridge_validate_iec104`, plus IEEE 1815 DNP3 application function-code gate.
-  - Plane 2 (Single-Threaded CPU ONNX Streaming Wire Detector `xInfer-Wire`):
-      Residual MLP + Split-Conformal calibration over the identical 28 AfterImage packet
-      features used by Kitsune, exported to self-contained ONNX (`intra_op_num_threads=1`).
+Blackbox Sentinel Track A Wire + Semantic-Physics Engine with Live Progress Counters:
+  - Plane 1 (Nanosecond Native C++20 `libics_guard.so` Protocol & Semantic Guard)
+  - Plane 2 (Single-Threaded CPU ONNX Streaming Wire Detector `xInfer-Wire`)
 """
 import ctypes
 import struct
@@ -18,14 +14,12 @@ import onnx
 import onnxruntime as ort
 import torch
 import torch.nn as nn
-import torch.nn.functional as F
 
 LIB_ICS_GUARD = Path("/home/kami/ics-guard/build/libics_guard.so")
 LIB_BRIDGE = Path("/home/kami/sentinel-research-workbench/industrial_qualification_suite/native_bindings/libics_guard_c_bridge.so")
 
 
 class NativeWireGuard:
-    """Zero-allocation compiled C++20 wire & semantic protocol validator."""
     def __init__(self):
         self.lib_core = ctypes.CDLL(str(LIB_ICS_GUARD))
         self.lib_br = ctypes.CDLL(str(LIB_BRIDGE))
@@ -61,36 +55,38 @@ class NativeWireGuard:
         return 0, 0, 0, b""
 
     def inspect_packet(self, raw_pkt: bytes) -> Tuple[int, float]:
-        """Returns (is_rejected_0_or_1, native_latency_ns)."""
         proto, sp, dp, l7 = self._extract_l4(raw_pkt)
         if not l7:
             return 0, 0.0
         t0 = time.perf_counter_ns()
         code = 0
         if dp == 502 or sp == 502:
-            # Modbus policy: allow reads, reject illegal FCs and unauthorized writes to protected coil/register ranges
             code = int(self.lib_br.bridge_validate_modbus(l7, len(l7), False, 40000, 40100))
         elif (dp == 102 or sp == 102) and len(l7) >= 7 and l7[0] == 0x03:
             code = int(self.lib_br.bridge_validate_s7comm(l7, len(l7), False, True))
         elif (dp == 2404 or sp == 2404) and len(l7) >= 6 and l7[0] == 0x68:
-            # Reject unauthorized IEC-104 control activation commands (Type IDs 45/46/48/50 etc.)
             code = int(self.lib_br.bridge_validate_iec104(l7, len(l7), False))
         elif (dp == 20000 or sp == 20000) and len(l7) >= 13 and l7[0] == 0x05 and l7[1] == 0x64:
-            # IEEE 1815 DNP3 Application Function Code check (0x05=DirectOperate, 0x0D=ColdRestart)
             app_fc = l7[12]
             if app_fc in (0x03, 0x04, 0x05, 0x06, 0x0D, 0x0E):
                 code = 9
         dt_ns = float(time.perf_counter_ns() - t0)
         return (1 if code != 0 else 0), dt_ns
 
-    def evaluate_stream(self, pkts: List[Tuple[int, bytes]]) -> Tuple[np.ndarray, float]:
-        flags = np.zeros(len(pkts), dtype=np.int64)
+    def evaluate_stream(self, pkts: List[Tuple[int, bytes]], verbose: bool = True) -> Tuple[np.ndarray, float]:
+        total = len(pkts)
+        flags = np.zeros(total, dtype=np.int64)
         lat_ns = []
+        step_print = max(1, total // 20)
         for i, (_, raw) in enumerate(pkts):
             f, dt = self.inspect_packet(raw)
             flags[i] = f
             if dt > 0:
                 lat_ns.append(dt)
+            if verbose and ((i + 1) % step_print == 0 or i + 1 == total):
+                print(f"\r    [Native_CPP_Guard  ] inspect {i + 1:6d}/{total} ({100.0 * (i + 1) / total:5.1f}%)", end="", flush=True)
+        if verbose and total > 0:
+            print()
         return flags, (float(np.mean(lat_ns)) if lat_ns else 0.0)
 
 
@@ -120,7 +116,7 @@ class SentinelWirePhysicsRunner:
         self.sess: ort.InferenceSession | None = None
         self.onnx_path: Path | None = None
 
-    def fit(self, X_tr: np.ndarray, X_cal: np.ndarray, onnx_export_path: Path, epochs: int = 20, batch_size: int = 256):
+    def fit(self, X_tr: np.ndarray, X_cal: np.ndarray, onnx_export_path: Path, epochs: int = 20, batch_size: int = 256, verbose: bool = True):
         mu = np.mean(X_tr, axis=0, keepdims=True).astype(np.float32)
         sd = np.maximum(np.std(X_tr, axis=0, keepdims=True), 1e-3).astype(np.float32)
         self.net.mu.copy_(torch.from_numpy(mu))
@@ -129,15 +125,25 @@ class SentinelWirePhysicsRunner:
         Xt = torch.from_numpy(X_tr.astype(np.float32))
         opt = torch.optim.AdamW(self.net.parameters(), lr=3e-3, weight_decay=1e-4)
         bs = min(batch_size, max(16, len(Xt) // 4))
-        for _ in range(epochs):
+        t0 = time.perf_counter()
+        for ep in range(1, epochs + 1):
             self.net.train()
             perm = torch.randperm(len(Xt))
+            ep_loss, nb = 0.0, 0
             for s in range(0, len(Xt), bs):
                 xb = Xt[perm[s : s + bs]]
                 opt.zero_grad()
                 loss = self.net(xb).mean()
                 loss.backward()
                 opt.step()
+                ep_loss += float(loss.item())
+                nb += 1
+            if verbose:
+                elap = time.perf_counter() - t0
+                eta = (elap / ep) * (epochs - ep)
+                print(f"\r    [Sentinel_Wire     ] train epoch {ep:2d}/{epochs} | loss={ep_loss / max(nb, 1):.4f} | elap={elap:4.1f}s | ETA={eta:4.1f}s", end="", flush=True)
+        if verbose:
+            print()
 
         onnx_export_path.parent.mkdir(parents=True, exist_ok=True)
         self.net.eval()
@@ -161,20 +167,29 @@ class SentinelWirePhysicsRunner:
         opts.inter_op_num_threads = 1
         self.sess = ort.InferenceSession(str(onnx_export_path), sess_options=opts, providers=["CPUExecutionProvider"])
 
-        cal_sc = self._score_onnx(X_cal)
+        cal_sc = self._score_onnx(X_cal, verbose=verbose, label="cal ")
         n_c = len(cal_sc)
         q_level = min(1.0, float(np.ceil((n_c + 1) * (1.0 - self.alpha))) / n_c)
         self.tau_conformal = float(np.quantile(cal_sc, q_level)) * 1.15
         return self
 
-    def _score_onnx(self, X: np.ndarray) -> np.ndarray:
+    def _score_onnx(self, X: np.ndarray, verbose: bool = False, label: str = "test") -> np.ndarray:
         Xf = X.astype(np.float32)
-        return np.array([self.sess.run(None, {"wire_feats": Xf[i : i + 1]})[0][0] for i in range(len(Xf))], dtype=np.float32)
+        total = len(Xf)
+        out = np.empty(total, dtype=np.float32)
+        step_print = max(1, total // 25)
+        for i in range(total):
+            out[i] = self.sess.run(None, {"wire_feats": Xf[i : i + 1]})[0][0]
+            if verbose and ((i + 1) % step_print == 0 or i + 1 == total):
+                print(f"\r    [Sentinel_ONNX_Wire] score ({label}) {i + 1:6d}/{total} ({100.0 * (i + 1) / total:5.1f}%)", end="", flush=True)
+        if verbose and total > 0:
+            print()
+        return out
 
-    def predict(self, X: np.ndarray, pkts: List[Tuple[int, bytes]]) -> Tuple[np.ndarray, np.ndarray, float]:
-        ai_sc = self._score_onnx(X)
+    def predict(self, X: np.ndarray, pkts: List[Tuple[int, bytes]], verbose: bool = True) -> Tuple[np.ndarray, np.ndarray, float]:
+        ai_sc = self._score_onnx(X, verbose=verbose, label="test")
         y_ai = (ai_sc > self.tau_conformal).astype(np.int64)
-        y_cpp, native_ns = self.native_guard.evaluate_stream(pkts)
+        y_cpp, native_ns = self.native_guard.evaluate_stream(pkts, verbose=verbose)
         y_tot = np.maximum(y_ai, y_cpp)
         sc_tot = np.where(y_cpp == 1, np.maximum(ai_sc, self.tau_conformal * 3.0), ai_sc)
         return y_tot, sc_tot, native_ns
