@@ -412,7 +412,7 @@ def build_references_bib() -> str:
   author  = {Saberifard, Kamran},
   title   = {{Sentinel-CPS-Qual v2.0}: A Deep Six-Layer Industrial Qualification Platform Bridging {TRL-4} to {TRL-7} for Sovereign Cyber-Physical {AI} Systems},
   journal = {SSRN Preprint Technical Report (23 pp.)},
-  note    = {Aryorithm Technologies B.V., Amsterdam},
+  note    = {SSRN Preprint},
   year    = {2026}
 }
 """
@@ -1211,9 +1211,9 @@ def main():
 \begin{{frontmatter}}
 \title{{{PAPER_TITLE}}}
 \author[1]{{Kamran Saberifard\corref{{cor1}}}}
-\ead{{kamran.saberifard@aryorithm.com}}
-\cortext[cor1]{{Corresponding author. Alternative email: kamisaberi@gmail.com}}
-\address[1]{{Aryorithm Technologies B.V., Science Park 402, 1098 XH Amsterdam, The Netherlands}}
+\ead{{kamran.saberifard@stu.mehrastan.ac.ir}}
+\cortext[cor1]{{Corresponding author. Alternative emails: kamran.saberifard@aryorithm.com; kamisaberi@gmail.com}}
+\address[1]{{Mehr Astan University}}
 \begin{{abstract}}
 {ABSTRACT_TXT}
 \end{{abstract}}
@@ -1268,14 +1268,14 @@ All public benchmark datasets (HAI 23.05, BATADAL, SKAB, 4SICS, ELECTRON IEC-104
 \Author{{Kamran Saberifard $^{{1,*}}$}}
 \AuthorNames{{Kamran Saberifard}}
 \AuthorCitation{{Saberifard, K.}}
-\address{{$^{{1}}$\quad Aryorithm Technologies B.V., Science Park 402, 1098 XH Amsterdam, The Netherlands}}
-\corres{{Correspondence: kamran.saberifard@aryorithm.com; kamisaberi@gmail.com}}
+\address{{$^{{1}}$\quad Mehr Astan University}}
+\corres{{Correspondence: kamran.saberifard@stu.mehrastan.ac.ir; kamran.saberifard@aryorithm.com; kamisaberi@gmail.com}}
 \abstract{{{ABSTRACT_TXT}}}
 \keyword{{cyber-physical security; operational technology; control barrier functions; ONNX edge inference; same-machine benchmarking; HAI 23.05; BATADAL; IEC-104}}
 \begin{{document}}
 {body_mdpi}
 \authorcontributions{{Conceptualization, methodology, software, validation, formal analysis, and writing---original draft preparation and editing, K.S. The author has read and agreed to the published version of the manuscript.}}
-\funding{{This research received no external public funding and was conducted at Aryorithm Technologies B.V.}}
+\funding{{This research received no external funding.}}
 \dataavailability{{Public datasets (HAI 23.05, BATADAL, SKAB, 4SICS, ELECTRON IEC-104) are openly available from their respective archives; ecosystem artifacts are archived via CERN/Zenodo (\url{{https://doi.org/10.5281/zenodo.23598779}})~\cite{{saberifard2026zenodo}}, SSRN (\url{{https://dx.doi.org/10.2139/ssrn.7753821}})~\cite{{saberifard2026sentinel14d}}, and \texttt{{Sentinel-50-CPS v1.0.0}}~\cite{{saberifard2026sentinel50}}.}}
 \conflictsofinterest{{The author is Founder and Chief Systems Architect of Aryorithm Technologies B.V., developer of Blackbox Sentinel.}}
 \begin{{adjustwidth}}{{-\extralength}}{{0cm}}
@@ -1305,7 +1305,7 @@ All public benchmark datasets (HAI 23.05, BATADAL, SKAB, 4SICS, ELECTRON IEC-104
 \begin{{document}}
 \title{{{PAPER_TITLE}}}
 \author{{Kamran~Saberifard,~\IEEEmembership{{Member,~IEEE}}%
-\thanks{{K.~Saberifard is with Aryorithm Technologies B.V., Science Park 402, 1098 XH Amsterdam, The Netherlands (e-mail: kamran.saberifard@aryorithm.com; kamisaberi@gmail.com).}}}}
+\thanks{{K.~Saberifard is with Mehr Astan University (e-mail: kamran.saberifard@stu.mehrastan.ac.ir; kamran.saberifard@aryorithm.com; kamisaberi@gmail.com).}}}}
 \markboth{{IEEE Transactions on Information Forensics and Security}}{{Saberifard: {SHORT_TITLE}}}
 \maketitle
 \begin{{abstract}}
@@ -1318,7 +1318,7 @@ Cyber-physical security, ICS intrusion detection, control barrier functions, ONN
 \bibliographystyle{{IEEEtran}}
 \bibliography{{references}}
 \begin{{IEEEbiographynophoto}}{{Kamran Saberifard}}
-is the Founder and Chief Systems Architect of Aryorithm Technologies B.V., Amsterdam, The Netherlands, and an M.Sc.\ Cybersecurity candidate. He is the author of CERN/Zenodo \texttt{{10.5281/zenodo.23598779}}, SSRN \texttt{{10.2139/ssrn.7753821}}, \texttt{{Sentinel-50-CPS v1.0.0}}, and \texttt{{Sentinel-CPS-Qual v2.0}}. His research focuses on sub-microsecond kernel-level intrusion mitigation, Control Barrier Functions, and trustworthy edge AI for critical infrastructure.
+is an M.Sc.\ Cybersecurity candidate at Mehr Astan University and Chief Systems Architect of the Blackbox Sentinel research ecosystem. He is the author of CERN/Zenodo \texttt{{10.5281/zenodo.23598779}}, SSRN \texttt{{10.2139/ssrn.7753821}}, \texttt{{Sentinel-50-CPS v1.0.0}}, and \texttt{{Sentinel-CPS-Qual v2.0}}. His research focuses on sub-microsecond kernel-level intrusion mitigation, Control Barrier Functions, and trustworthy edge AI for critical infrastructure.
 \end{{IEEEbiographynophoto}}
 \end{{document}}
 """
@@ -1343,12 +1343,12 @@ is the Founder and Chief Systems Architect of Aryorithm Technologies B.V., Amste
 \begin{{document}}
 \title[{SHORT_TITLE}]{{{PAPER_TITLE}}}
 \author{{Kamran Saberifard}}
-\email{{kamran.saberifard@aryorithm.com}}
+\email{{kamran.saberifard@stu.mehrastan.ac.ir}}
+\authornote{{Alternative emails: kamran.saberifard@aryorithm.com; kamisaberi@gmail.com}}
 \affiliation{{%
-  \institution{{Aryorithm Technologies B.V.}}
-  \streetaddress{{Science Park 402}}
-  \city{{Amsterdam}}
-  \country{{The Netherlands}}
+  \institution{{Mehr Astan University}}
+  \city{{Astaneh-ye Ashrafiyeh}}
+  \country{{Iran}}
 }}
 \begin{{abstract}}
 {ABSTRACT_TXT}
@@ -1392,7 +1392,7 @@ is the Founder and Chief Systems Architect of Aryorithm Technologies B.V., Amste
 {COMMON_COLORS}
 \begin{{document}}
 \title{{\Large\bf {PAPER_TITLE}}}
-\author{{{{\rm Kamran Saberifard}}\\ Aryorithm Technologies B.V., Amsterdam \\ \texttt{{kamran.saberifard@aryorithm.com}}}}
+\author{{{{\rm Kamran Saberifard}}\\ Mehr Astan University \\ \texttt{{kamran.saberifard@stu.mehrastan.ac.ir}} \\ \small \texttt{{kamran.saberifard@aryorithm.com}} \;|\; \texttt{{kamisaberi@gmail.com}}}}
 \date{{}}
 \maketitle
 \begin{{abstract}}
@@ -1421,7 +1421,7 @@ is the Founder and Chief Systems Architect of Aryorithm Technologies B.V., Amste
 \titlerunning{{{SHORT_TITLE}}}
 \author{{Kamran Saberifard}}
 \authorrunning{{K. Saberifard}}
-\institute{{Aryorithm Technologies B.V., Science Park 402, 1098 XH Amsterdam, The Netherlands \\ \email{{kamran.saberifard@aryorithm.com}}}}
+\institute{{Mehr Astan University \\ \email{{kamran.saberifard@stu.mehrastan.ac.ir}} \\ \email{{kamran.saberifard@aryorithm.com}} \\ \email{{kamisaberi@gmail.com}}}}
 \maketitle
 \begin{{abstract}}
 {ABSTRACT_TXT}
@@ -1451,7 +1451,7 @@ is the Founder and Chief Systems Architect of Aryorithm Technologies B.V., Amste
 \newtheorem{{btheorem}}{{Theorem}}
 {COMMON_COLORS}
 \title{{\color{{aryoblue}}\LARGE\bfseries Blackbox Sentinel --- Unified Same-Machine Industrial Benchmark \& Risk Qualification Dossier \\ \large Track A (OT Wire/Flow/ASDU) + Track B (HIL Physical CPS) vs. Nine Commercial \& Peer-Reviewed Systems}}
-\author{{\textbf{{Kamran Saberifard}} --- Chief Systems Architect, Aryorithm Technologies B.V. \\ \small Science Park 402, 1098 XH Amsterdam, The Netherlands \quad|\quad \texttt{{kamran.saberifard@aryorithm.com}}}}
+\author{{\textbf{{Kamran Saberifard}} --- Mehr Astan University \\ \small \texttt{{kamran.saberifard@stu.mehrastan.ac.ir}} \quad|\quad \texttt{{kamran.saberifard@aryorithm.com}} \quad|\quad \texttt{{kamisaberi@gmail.com}}}}
 \date{{December 13, 2026}}
 \begin{{document}}
 \maketitle

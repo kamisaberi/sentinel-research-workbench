@@ -85,7 +85,7 @@ def main():
         if old not in txt:
             missing.append(old[:80])
         else:
-            txt = txt.replace(old, new)
+            txt = txt.replace(old, new, 1)
 
     if missing:
         raise RuntimeError(f"Some expected blocks did not match:\n" + "\n".join(missing))
