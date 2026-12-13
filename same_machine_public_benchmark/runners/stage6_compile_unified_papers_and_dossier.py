@@ -37,7 +37,6 @@ def build_shared_sections(ta: Dict, tb: Dict, two_col: bool, is_dossier: bool = 
     t_env = "table*" if two_col else "table"
     f_env = "figure*" if two_col else "figure"
 
-    # Extract verbatim verified metrics
     b_hai1 = tb["corpora"]["HAI_23.05_test1"]["models"]
     b_hai2 = tb["corpora"]["HAI_23.05_test2"]["models"]
     b_bat = tb["corpora"]["BATADAL"]["models"]
@@ -48,7 +47,6 @@ def build_shared_sections(ta: Dict, tb: Dict, two_col: bool, is_dossier: bool = 
     a_flow = ta["corpora"]["ELECTRON_Flow_77Feat"]
     a_asdu = ta["corpora"]["ELECTRON_ASDU_107Feat"]
 
-    # Highlight helper for Track B rows
     def _tb_rows(corpus_dict: Dict) -> str:
         order = [
             ("USAD", "USAD (KDD '20)", False),
@@ -80,13 +78,11 @@ def build_shared_sections(ta: Dict, tb: Dict, two_col: bool, is_dossier: bool = 
             )
         return "\n".join(lines)
 
-    # Multi-corpus summary rows for Table 2
     tb_hai1_rows = _tb_rows(b_hai1)
     tb_hai2_rows = _tb_rows(b_hai2)
     tb_bat_rows = _tb_rows(b_bat)
     tb_skab_rows = _tb_rows(b_skab)
 
-    # PGFPlots coordinates (Track B latency & RSS on HAI_23.05_test1)
     b_lat_other = (
         f"(USAD,{b_hai1['USAD']['hardware']['p99_us']:.1f}) "
         f"(GDN,{b_hai1['GDN']['hardware']['p99_us']:.1f}) "
@@ -103,13 +99,11 @@ def build_shared_sections(ta: Dict, tb: Dict, two_col: bool, is_dossier: bool = 
     )
     b_rss_ours = f"(Sentinel,{b_hai1['Sentinel_Unified']['hardware']['peak_rss_mb']:.1f})"
 
-    # PGFPlots coordinates (Strict Point-F1 across BATADAL, HAI-T1, HAI-T2)
     f1_usad = f"(BATADAL,{b_bat['USAD']['metrics']['point_f1']:.3f}) (HAI-T1,{b_hai1['USAD']['metrics']['point_f1']:.3f}) (HAI-T2,{b_hai2['USAD']['metrics']['point_f1']:.3f})"
     f1_gdn = f"(BATADAL,{b_bat['GDN']['metrics']['point_f1']:.3f}) (HAI-T1,{b_hai1['GDN']['metrics']['point_f1']:.3f}) (HAI-T2,{b_hai2['GDN']['metrics']['point_f1']:.3f})"
     f1_tran = f"(BATADAL,{b_bat['TranAD']['metrics']['point_f1']:.3f}) (HAI-T1,{b_hai1['TranAD']['metrics']['point_f1']:.3f}) (HAI-T2,{b_hai2['TranAD']['metrics']['point_f1']:.3f})"
     f1_sent = f"(BATADAL,{b_bat['Sentinel_Unified']['metrics']['point_f1']:.3f}) (HAI-T1,{b_hai1['Sentinel_Unified']['metrics']['point_f1']:.3f}) (HAI-T2,{b_hai2['Sentinel_Unified']['metrics']['point_f1']:.3f})"
 
-    # PGFPlots Track A Semantic Catch & ASDU Latency
     sem_other = (
         f"(Suricata,{a_sem['Suricata_8_0_3']['rfc_compliant_unsafe_physics_catch_pct']:.1f}) "
         f"(Zeek,{a_sem['Zeek_ICS']['rfc_compliant_unsafe_physics_catch_pct']:.1f}) "
@@ -125,7 +119,6 @@ def build_shared_sections(ta: Dict, tb: Dict, two_col: bool, is_dossier: bool = 
     )
     asdu_lat_ours = f"(Sentinel,{a_asdu['supervised']['Sentinel_ASDU_ONNX']['hardware']['mean_us']:.1f})"
 
-    # Executive opening block for Industrial Dossier variant
     exec_block = ""
     if is_dossier:
         exec_block = r"""
@@ -139,7 +132,6 @@ def build_shared_sections(ta: Dict, tb: Dict, two_col: bool, is_dossier: bool = 
 
     s_asdu_u = a_asdu["unsupervised"]
     s_asdu_s = a_asdu["supervised"]
-    s_fl_c = a_flow["ELECTRON_c_ci_na_1_Flow"]
     s_fl_m = a_flow["ELECTRON_mitm_drop_Flow"]
 
     body = rf"""
@@ -183,7 +175,7 @@ Contemporary safety-critical CPS research unites formal Control Barrier Function
 Era & Representative System & Protocol DPI & RFC-Valid Physics Guard & Shift-Equivariant Dynamics & Conformal FPR Bound & Single-Core $<100\mu$s & Edge RAM $<60$ MB & Non-Inflated Audit \\
 \midrule
 Era I & Suricata 8.0.3 / Zeek & \checkmark & $\times$ & $\times$ & $\times$ & $\triangle$ & $\times$ & $\triangle$ \\
-Era II & Kitsune (NDSS '18) & $\times$ & $\times$ & $\times$ & $\times$ & $\checkmark$ & $\times$ & $\triangle$ \\
+Era II & Kitsune (NDSS '18) & $\times$ & $\times$ & $\times$ & $\times$ & \checkmark & $\times$ & $\triangle$ \\
 Era II & USAD (KDD '20) / GDN (AAAI '21) & $\times$ & $\times$ & $\triangle$ & $\times$ & $\times$ & $\times$ & $\times$ \\
 Era III & TranAD ('22) / AnomTrans ('22) & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ \\
 \rowcolor{{aryotint}} \textbf{{Era IV}} & \textbf{{Blackbox Sentinel (Ours)}} & \textbf{{\checkmark}} & \textbf{{\checkmark}} & \textbf{{\checkmark}} & \textbf{{\checkmark}} & \textbf{{\checkmark}} & \textbf{{\checkmark}} & \textbf{{\checkmark}} \\
@@ -220,7 +212,7 @@ Model & Pt-F1 & Ev-F1 & Rng-F1 & PR-AUC & ROC-AUC & FA/Day & Mean ($\mu$s) & P99
 \multicolumn{{11}}{{l}}{{\textbf{{(a) HAI 23.05 Test 1 (86 HIL channels, 53,985 windows, 2,981 attack windows)}}}} \\
 {tb_hai1_rows}
 \midrule
-\multicolumn{{11}}{{l}}{{\textbf{{(b) HAI 23.05 Test 2 — Unseen Regime Shift (86 HIL channels, 230,385 windows, 8,403 attack windows)}}}} \\
+\multicolumn{{11}}{{l}}{{\textbf{{(b) HAI 23.05 Test 2 --- Unseen Regime Shift (86 HIL channels, 230,385 windows, 8,403 attack windows)}}}} \\
 {tb_hai2_rows}
 \midrule
 \multicolumn{{11}}{{l}}{{\textbf{{(c) BATADAL Water Distribution SCADA (43 channels, 4,162 hourly windows, 219 attack windows)}}}} \\
@@ -304,7 +296,7 @@ Table~\ref{{tab:tracka_4sics}} reports same-machine wire throughput and memory c
 
 Table~\ref{{tab:semantic}} and Figure~\ref{{fig:tracka_vis}} (left) quantify the decisive OT semantic blind spot on stateful-TCP Modbus/S7/IEC-104/DNP3 streams: while Suricata 8.0.3 flags only \textbf{{{a_sem['Suricata_8_0_3']['rfc_compliant_unsafe_physics_catch_pct']:.2f}\%}} of RFC-compliant unsafe commands (at \textbf{{{a_sem['Suricata_8_0_3']['benign_fpr_pct']:.2f}\%}} benign FPR) and Zeek/Kitsune catch \textbf{{0.0\%}}, \textbf{{Blackbox Sentinel}} intercepts \textbf{{100.0\%}} of both malformed and protocol-valid unsafe commands at \textbf{{{a_sem['Sentinel_Wire_Physics']['benign_fpr_pct']:.2f}\%}} benign FPR.
 
-Finally, Table~\ref{{tab:electron}} and Figure~\ref{{fig:tracka_vis}} (right) illuminate the \textbf{{Three-Layer Visibility Principle}} on \textbf{{ELECTRON IEC-104}} (evaluated strictly on unseen \texttt{{attacker3}} and held-out RTUs \texttt{{iecserver6--7}} with zero IP/port features): raw single-packet headers cannot separate counter-interrogations (`c\_ci\_na\_1`, ROC 0.48--0.55); 77-feature TCP flows raise `mitm\_drop` to \textbf{{0.7964}} ROC-AUC / \textbf{{0.8899}} PR-AUC in \textbf{{8.27 $\mu$s}}; and adding 111-feature IEC-104 APCI/ASDU semantics lifts \textbf{{Sentinel\_ASDU\_ONNX}} to \textbf{{1.0000}} Point-F1, \textbf{{1.0000}} PR-AUC, \textbf{{1.0000}} ROC-AUC, and \textbf{{0.00\%}} FPR in \textbf{{{s_asdu_s['Sentinel_ASDU_ONNX']['hardware']['mean_us']:.2f} $\mu$s}} (\textbf{{57.3 MB}} RSS)---\textbf{{2.1$\times$--9.1$\times$}} faster and \textbf{{9.1$\times$}} smaller than all PyTorch baselines.
+Finally, Table~\ref{{tab:electron}} and Figure~\ref{{fig:tracka_vis}} (right) illuminate the \textbf{{Three-Layer Visibility Principle}} on \textbf{{ELECTRON IEC-104}} (evaluated strictly on unseen \texttt{{attacker3}} and held-out RTUs \texttt{{iecserver6--7}} with zero IP/port features): raw single-packet headers cannot separate counter-interrogations (\texttt{{c\_ci\_na\_1}}, ROC 0.48--0.55); 77-feature TCP flows raise \texttt{{mitm\_drop}} to \textbf{{0.7964}} ROC-AUC / \textbf{{0.8899}} PR-AUC in \textbf{{8.27 $\mu$s}}; and adding 111-feature IEC-104 APCI/ASDU semantics lifts \textbf{{Sentinel\_ASDU\_ONNX}} to \textbf{{1.0000}} Point-F1, \textbf{{1.0000}} PR-AUC, \textbf{{1.0000}} ROC-AUC, and \textbf{{0.00\%}} FPR in \textbf{{{s_asdu_s['Sentinel_ASDU_ONNX']['hardware']['mean_us']:.2f} $\mu$s}} (\textbf{{57.3 MB}} RSS)---\textbf{{2.1$\times$--9.1$\times$}} faster and \textbf{{9.1$\times$}} smaller than all PyTorch baselines.
 
 \begin{{{t_env}}}[htbp]
 \centering
@@ -424,7 +416,7 @@ ASDU-111 / \texttt{{c\_ci\_na\_1}} & Cross-Sup & ResNet1D\_ASDU & {s_asdu_s['Res
 
 def build_references() -> str:
     return r"""
-\begin{thebibliography}{15}
+\begin{thebibliography}{17}
 \bibitem{paxson1999bro} V.~Paxson, ``Bro: A system for detecting network intruders in real-time,'' \emph{Computer Networks}, vol.~31, no.~23--24, pp.~2435--2463, 1999.
 \bibitem{mirsky2018kitsune} Y.~Mirsky, T.~Doitshman, Y.~Elovici, and A.~Shabtai, ``Kitsune: An ensemble of autoencoders for online network intrusion detection,'' in \emph{Proc. NDSS}, 2018.
 \bibitem{taormina2018batadal} R.~Taormina et al., ``Battle of the attack detection algorithms: Disclosing cyber attacks on water distribution networks,'' \emph{J. Water Resour. Plann. Manage.}, vol.~144, no.~8, 2018.
@@ -454,7 +446,7 @@ ABSTRACT_TXT = (
     "predictors (xInfer) and Split-Conformal calibration---against nine industrial and peer-reviewed baselines (Suricata 8.0.3, Zeek, "
     "Kitsune, USAD, GDN, TranAD, Anomaly Transformer, MLP, and ResNet1D) across seven public corpora (HAI 23.05, BATADAL, SKAB, 4SICS, "
     "ELECTRON IEC-104, cached TRITON/DNP3/Modbus, and stateful-TCP Semantic-Physics payloads). Under isolated taskset -c 0 profiling, "
-    "Blackbox Sentinel ranks #1 in strict non-inflated Point-F1 across BATADAL (0.4868), HAI\\_23.05\\_test1 (0.2050, ROC 0.8379), and "
+    "Blackbox Sentinel ranks \\#1 in strict non-inflated Point-F1 across BATADAL (0.4868), HAI\\_23.05\\_test1 (0.2050, ROC 0.8379), and "
     "unseen-regime HAI\\_23.05\\_test2 (0.3036, ROC 0.6775) while reducing edge RAM by 9.0x--12.0x (57.1--58.3 MB vs. 518--711 MB) and "
     "cutting latency by 5.2x--10.9x. At the OT wire layer, Sentinel intercepts 100.0\\% of RFC-compliant unsafe physical commands (vs. "
     "0.0\\%--16.7\\% for Suricata/Zeek/Kitsune) in 547.5 ns and attains 1.0000 F1/ROC/PR (0.00\\% FPR) in 8.52 us on unseen IEC-104 ASDU substation RTUs."
@@ -494,7 +486,7 @@ def build_all_venues(ta: Dict, tb: Dict) -> List[Dict]:
     body_1c = build_shared_sections(ta, tb, two_col=False, is_dossier=False)
     body_dos = build_shared_sections(ta, tb, two_col=False, is_dossier=True)
 
-    # 1. ELSEVIER (Authentic local elsarticle.cls)
+    # 1. ELSEVIER
     d_els = PUB_DIR / "elsevier"
     d_els.mkdir(parents=True, exist_ok=True)
     for fn in ("elsarticle.cls", "elsarticle-num.bst"):
@@ -527,7 +519,7 @@ Cyber-Physical Security \sep OT Intrusion Detection \sep Control Barrier Functio
     pdf = compile_latex(d_els, tex_els)
     summary.append({"venue": "Elsevier (elsarticle 5p twocolumn)", "pdf": str(pdf), "kb": round(pdf.stat().st_size / 1024, 1)})
 
-    # 2. MDPI (Authentic local Definitions/mdpi.cls)
+    # 2. MDPI
     d_mdpi = PUB_DIR / "mdpi"
     d_mdpi.mkdir(parents=True, exist_ok=True)
     if (LOCAL_MDPI_DIR / "Definitions").exists() and not (d_mdpi / "Definitions").exists():
@@ -572,7 +564,7 @@ Cyber-Physical Security \sep OT Intrusion Detection \sep Control Barrier Functio
     pdf = compile_latex(d_mdpi, tex_mdpi)
     summary.append({"venue": "MDPI Sensors (Definitions/mdpi.cls)", "pdf": str(pdf), "kb": round(pdf.stat().st_size / 1024, 1)})
 
-    # 3. IEEE Transactions (2-col 10pt Times; drop-in IEEEtran header comment)
+    # 3. IEEE Transactions
     d_ieee = PUB_DIR / "ieee"
     tex_ieee = rf"""% Official Overleaf/IEEE submission toggle: \documentclass[journal]{{IEEEtran}}
 \documentclass[10pt,twocolumn,letterpaper]{{article}}
@@ -594,7 +586,7 @@ Cyber-Physical Security \sep OT Intrusion Detection \sep Control Barrier Functio
     pdf = compile_latex(d_ieee, tex_ieee)
     summary.append({"venue": "IEEE Transactions (2-col 10pt Times)", "pdf": str(pdf), "kb": round(pdf.stat().st_size / 1024, 1)})
 
-    # 4. USENIX Security (2-col 7x9in Times)
+    # 4. USENIX Security
     d_usenix = PUB_DIR / "usenix"
     tex_usenix = rf"""% Official USENIX submission toggle: \usepackage{{usenix-2020-09}}
 \documentclass[10pt,twocolumn,letterpaper]{{article}}
@@ -617,7 +609,7 @@ Cyber-Physical Security \sep OT Intrusion Detection \sep Control Barrier Functio
     pdf = compile_latex(d_usenix, tex_usenix)
     summary.append({"venue": "USENIX Security (7x9in 2-col Times)", "pdf": str(pdf), "kb": round(pdf.stat().st_size / 1024, 1)})
 
-    # 5. ACM CCS / SIGCONF (2-col 9pt)
+    # 5. ACM CCS / SIGCONF
     d_acm = PUB_DIR / "acm"
     tex_acm = rf"""% Official ACM submission toggle: \documentclass[sigconf]{{acmart}}
 \documentclass[9pt,twocolumn,letterpaper]{{article}}
@@ -641,7 +633,7 @@ Cyber-Physical Security \sep OT Intrusion Detection \sep Control Barrier Functio
     pdf = compile_latex(d_acm, tex_acm)
     summary.append({"venue": "ACM SIGCONF/CCS (2-col 9pt)", "pdf": str(pdf), "kb": round(pdf.stat().st_size / 1024, 1)})
 
-    # 6. Springer LNCS (1-col 12.2x19.3 cm)
+    # 6. Springer LNCS
     d_spr = PUB_DIR / "springer"
     tex_spr = rf"""% Official Springer submission toggle: \documentclass[runningheads]{{llncs}}
 \documentclass[10pt,a4paper]{{article}}
