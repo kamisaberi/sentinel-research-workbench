@@ -620,7 +620,7 @@ Let $\hat{{L}}(S) = (\langle S, \phi(x)\rangle - (f(x_S) - f(x_0)))^2$ be the re
 
 \begin{{btheorem}}[10~ms PLC Scan Schedulability]
 \label{{thm:sched}}
-Let $T_{{\text{{PLC}}}} = 10{,}000~\mu$s denote the hard industrial scan cycle. Any iterative explainer with $T_{{\text{{P99}}}} > T_{{\text{{PLC}}}}$ (such as \texttt{{KernelSHAP}} at $42.3$--$69.8$~ms) induces deterministic scan-deadline misses ($0\%$ continuous uptime), whereas amortized ONNX attribution at $T_{{\text{{P99}}}} \le 108.4~\mu$s ($1.08\%$ of $T_{{\text{{PLC}}}}$) guarantees schedulability with $>98.9\%$ timing slack.
+Let $T_{{\text{{PLC}}}} = 10{{,}}000~\mu$s denote the hard industrial scan cycle. Any iterative explainer with $T_{{\text{{P99}}}} > T_{{\text{{PLC}}}}$ (such as \texttt{{KernelSHAP}} at $42.3$--$69.8$~ms) induces deterministic scan-deadline misses ($0\%$ continuous uptime), whereas amortized ONNX attribution at $T_{{\text{{P99}}}} \le 108.4~\mu$s ($1.08\%$ of $T_{{\text{{PLC}}}}$) guarantees schedulability with $>98.9\%$ timing slack.
 \end{{btheorem}}
 
 \begin{{btheorem}}[Nagumo Safe-Box Counterfactual Invariance]
@@ -633,7 +633,7 @@ Let $\mathcal{{C}}_{{\text{{safe}}}} = [l_{{\text{{safe}}}}, u_{{\text{{safe}}}}
 \subsection{{Track X1: Real-Time Feature Attribution vs.\ Official Captum 0.9.0 and LIME 0.2.0.1}}
 Table~\ref{{tab:x1_all}} reports the complete Track~X1 leaderboard across all four $\ge 100$~MB corpora ($D \in \{{86, 111, 128, 570\}}$) on identical single-core CPU pinning (\texttt{{taskset -c 0}}), while Figures~\ref{{fig:x1_hw}} and~\ref{{fig:x1_marg}} highlight latency, memory, and faithfulness gains.
 
-\textbf{{Blackbox Sentinel}} dominates both attribution quality and runtime efficiency simultaneously: on \texttt{{HAI\_23.05\_86ch}}, \texttt{{Sentinel\_NeuralShapley\_ONNX}} attains \textbf{{0.9163}} Faithfulness Margin (Deletion $0.0667$, Insertion $0.9830$) vs.\ $-0.0223$ for \texttt{{Captum KernelShap}}, $0.5507$ for \texttt{{LIME}}, and $0.4718$ for \texttt{{IntegratedGradients}} ($p \le 1.95\times 10^{{-3}}$ Wilcoxon), while running \textbf{{2,215.4$\times$}} faster than \texttt{{KernelShap}} (\textbf{{20.6 $\mu$s}} vs.\ $45{,}680.8~\mu$s) and \textbf{{12.1$\times$}} smaller in memory (\textbf{{60.0 MB}} vs.\ $727.4$~MB). At \textbf{{570 sensors}}, Sentinel achieves \textbf{{0.7822}} Margin (more than $2.6\times$ higher than the strongest competitor \texttt{{GradientShap}} at $0.3011$) in \textbf{{50.9 $\mu$s}} (\textbf{{108.4 $\mu$s}} P99, \textbf{{62.2 MB}} RSS vs.\ $893.5$~MB).
+\textbf{{Blackbox Sentinel}} dominates both attribution quality and runtime efficiency simultaneously: on \texttt{{HAI\_23.05\_86ch}}, \texttt{{Sentinel\_NeuralShapley\_ONNX}} attains \textbf{{0.9163}} Faithfulness Margin (Deletion $0.0667$, Insertion $0.9830$) vs.\ $-0.0223$ for \texttt{{Captum KernelShap}}, $0.5507$ for \texttt{{LIME}}, and $0.4718$ for \texttt{{IntegratedGradients}} ($p \le 1.95\times 10^{{-3}}$ Wilcoxon), while running \textbf{{2,215.4$\times$}} faster than \texttt{{KernelShap}} (\textbf{{20.6 $\mu$s}} vs.\ $45{{,}}680.8~\mu$s) and \textbf{{12.1$\times$}} smaller in memory (\textbf{{60.0 MB}} vs.\ $727.4$~MB). At \textbf{{570 sensors}}, Sentinel achieves \textbf{{0.7822}} Margin (more than $2.6\times$ higher than the strongest competitor \texttt{{GradientShap}} at $0.3011$) in \textbf{{50.9 $\mu$s}} (\textbf{{108.4 $\mu$s}} P99, \textbf{{62.2 MB}} RSS vs.\ $893.5$~MB).
 
 \begin{{{t_env}}}[htbp]
 \centering
@@ -677,8 +677,8 @@ Explainer & Del$\downarrow$ & Ins$\uparrow$ & Margin$\uparrow$ & EffErr & Cosine
 \addplot[fill=slatebar!75,draw=slatebar] coordinates {{ {lat_other_hai} }};
 \addplot[fill=aryoblue!90,draw=aryoblue] coordinates {{ {lat_ours_hai} }};
 \legend{{Captum / LIME,Sentinel ONNX (0.021 ms)}}
-\end{axis}}
-\end{tikzpicture}}
+\end{{axis}}
+\end{{tikzpicture}}
 \end{{minipage}}
 \hfill
 \begin{{minipage}}{{0.48\textwidth}}
@@ -696,8 +696,8 @@ Explainer & Del$\downarrow$ & Ins$\uparrow$ & Margin$\uparrow$ & EffErr & Cosine
 \addplot[fill=slatebar!75,draw=slatebar] coordinates {{ {rss_other_570} }};
 \addplot[fill=aryocrimson!85,draw=aryocrimson] coordinates {{ {rss_ours_570} }};
 \legend{{PyTorch/Captum/LIME,Sentinel ONNX (14.4$\times$ Lower)}}
-\end{axis}}
-\end{tikzpicture}}
+\end{{axis}}
+\end{{tikzpicture}}
 \end{{minipage}}
 \caption{{Left: Single-core attribution latency on 86-channel HAI~23.05 (2,215.4$\times$ speedup vs.\ Captum KernelShap). Right: Kernel Peak RSS on 570-sensor telemetry showing 14.4$\times$ memory reduction.}}
 \label{{fig:x1_hw}}
@@ -721,8 +721,8 @@ Explainer & Del$\downarrow$ & Ins$\uparrow$ & Margin$\uparrow$ & EffErr & Cosine
 \addplot[fill=teal!55,draw=teal!85] coordinates {{ {marg_ig} }};
 \addplot[fill=aryoblue!90,draw=aryoblue] coordinates {{ {marg_sent} }};
 \legend{{KernelShap,LIME,IntegratedGrad,\textbf{{Sentinel (Ours)}}}}
-\end{axis}}
-\end{tikzpicture}}
+\end{{axis}}
+\end{{tikzpicture}}
 \end{{minipage}}
 \hfill
 \begin{{minipage}}{{0.48\textwidth}}
@@ -740,8 +740,8 @@ Explainer & Del$\downarrow$ & Ins$\uparrow$ & Margin$\uparrow$ & EffErr & Cosine
 \addplot[fill=slatebar!75,draw=slatebar] coordinates {{ {up_hai_other} }};
 \addplot[fill=aryogreen!85,draw=aryogreen] coordinates {{ {up_hai_ours} }};
 \legend{{Existing Tools,Sentinel (94.2\% Uptime + 100\% RiskDrop)}}
-\end{axis}}
-\end{tikzpicture}}
+\end{{axis}}
+\end{{tikzpicture}}
 \end{{minipage}}
 \caption{{Left: Insertion--Deletion Faithfulness Margin across HAI-86, ELECTRON-111, and 570-sensor telemetry. Right: Closed-loop HAI~23.05 surgical sensor quarantine uptime under a 10~ms PLC scan deadline.}}
 \label{{fig:x1_marg}}
