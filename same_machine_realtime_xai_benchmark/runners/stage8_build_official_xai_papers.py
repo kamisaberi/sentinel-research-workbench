@@ -368,7 +368,7 @@ ABSTRACT_TXT = (
     "we benchmark Amortized Neural Shapley ONNX (with an in-graph Exact Efficiency-Axiom Projection Layer) and Amortized Nagumo "
     "Control-Barrier Counterfactual ONNX against official Captum 0.9.0, LIME 0.2.0.1, Wachter, DiCE, and CEM on identical pinned "
     "single-core hardware (taskset -c 0) across four >=100 MB high-dimensional corpora (HAI 23.05 86ch, ELECTRON ASDU 111ch, "
-    "Loghub BGL 128ch, and 570-sensor coupled telemetry). Sentinel Neural Shapley achieves #1 Faithfulness Margin across every "
+    "Loghub BGL 128ch, and 570-sensor coupled telemetry). Sentinel Neural Shapley achieves \#1 Faithfulness Margin across every "
     "corpus (0.9163 on HAI, 0.5378 on ELECTRON, 0.9000 on BGL, 0.7822 on 570ch) with exact 0.00e+00 Efficiency-Axiom error in "
     "20.6--50.9 us (649x--2,215x faster than KernelSHAP; 140x--238x faster than LIME) and 60.0--62.2 MB RSS (12.1x--14.4x less "
     "memory), sustaining 94.2\\%--98.3\\% surgical quarantine uptime under 10 ms PLC deadlines. In Counterfactual Recourse, "
@@ -586,7 +586,7 @@ Figure~\ref{{fig:xai_arch}} depicts our coupled real-time transparency and recov
 \label{{fig:xai_arch}}
 \end{{{f_env}}}
 
-\textbf{{3-Phase Antithetic Shapley Distillation & Faithfulness Fine-Tuning (Track~X1):}} Given clean median baseline $x_0$ and raw neural attribution $\tilde{{\phi}}_{{\theta}}(x) \in \mathbb{{R}}^D$, \texttt{{SentinelXAIShapleyNet}} enforces exact Shapley Efficiency inside the exported ONNX graph:
+\textbf{{3-Phase Antithetic Shapley Distillation \& Faithfulness Fine-Tuning (Track~X1):}} Given clean median baseline $x_0$ and raw neural attribution $\tilde{{\phi}}_{{\theta}}(x) \in \mathbb{{R}}^D$, \texttt{{SentinelXAIShapleyNet}} enforces exact Shapley Efficiency inside the exported ONNX graph:
 \begin{{equation}}
 \label{{eq:eff_proj}}
 \phi(x) = \tilde{{\phi}}_{{\theta}}(x) + \frac{{(f_{{\text{{frozen}}}}(x) - f_{{\text{{frozen}}}}(x_0)) - \sum_{{j=1}}^D \tilde{{\phi}}_{{\theta,j}}(x)}}{{D}}.
