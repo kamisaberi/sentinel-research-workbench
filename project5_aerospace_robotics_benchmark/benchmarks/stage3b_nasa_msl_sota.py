@@ -115,9 +115,9 @@ def main():
         spec = _ilu.spec_from_file_location(name, str(fpath))
         mod = _ilu.module_from_spec(spec); spec.loader.exec_module(mod); return mod
     _sm = _load_mod("wb_strict_metrics", WORKBENCH_B / "common/strict_metrics.py")
-    _sb = _load_mod("wb_sota_baselines", WORKBENCH_B / "models/sota_baselines.py")
+    sys.path.insert(0, str(WORKBENCH_B))
     evaluate_all_metrics, paired_block_wilcoxon = _sm.evaluate_all_metrics, _sm.paired_block_wilcoxon
-    SOTABaselineRunner = _sb.SOTABaselineRunner
+    from models.sota_baselines import SOTABaselineRunner
 
     RES_DIR.mkdir(parents=True, exist_ok=True)
     ckpt_dir = RES_DIR / "checkpoints_msl"
