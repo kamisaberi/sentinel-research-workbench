@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""
+r"""
 Stage 8 — Full-Length Official-Template Multi-Venue Publication Builder.
 Compiles 6 authentic official publisher manuscripts + 1 Unified Executive Industrial Dossier
 using genuine `.cls`/`.sty`/`.bst` templates and full `pdflatex -> bibtex -> pdflatex -> pdflatex`
@@ -187,15 +187,15 @@ def build_references_bib() -> str:
   year         = {2015}
 }
 
-@standard{iec62443,
+@techreport{iec62443,
   title        = {{IEC} 62443-4-2: Security for Industrial Automation and Control Systems --- Technical Security Requirements for {IACS} Components},
-  organization = {International Electrotechnical Commission},
+  institution  = {International Electrotechnical Commission},
   year         = {2019}
 }
 
-@standard{iec61508,
+@techreport{iec61508,
   title        = {{IEC} 61508: Functional Safety of Electrical/Electronic/Programmable Electronic Safety-Related Systems},
-  organization = {International Electrotechnical Commission},
+  institution  = {International Electrotechnical Commission},
   year         = {2010}
 }
 
@@ -788,7 +788,7 @@ def compile_with_bibtex(work_dir: Path, tex_content: str, bib_content: str) -> P
         ["pdflatex", "-interaction=nonstopmode", "main.tex"],
     ]
     for cmd in steps:
-        proc = subprocess.run(cmd, cwd=str(work_dir), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=120)
+        proc = subprocess.run(cmd, cwd=str(work_dir), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding="utf-8", errors="replace", timeout=120)
         if proc.returncode != 0:
             errs = [ln for ln in proc.stdout.splitlines() if ln.startswith("!") or "Error" in ln]
             raise RuntimeError(f"{' '.join(cmd)} failed in {work_dir.name}:\n" + "\n".join(errs[:12]))
