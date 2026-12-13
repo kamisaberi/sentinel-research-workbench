@@ -202,6 +202,12 @@ def _load_msl_matrix(csv_path: Path) -> np.ndarray:
     return arr
 
 
+def _parse_bool_or_float(s: str) -> float:
+    st = s.strip().lower()
+    if st == "true": return 1.0
+    if st == "false": return 0.0
+    return float(st)
+
 def _load_msl_labels(csv_path: Path) -> np.ndarray:
     vals = []
     with open(csv_path, "r", encoding="utf-8", errors="ignore") as f:
@@ -209,12 +215,12 @@ def _load_msl_labels(csv_path: Path) -> np.ndarray:
         first = next(reader, None)
         if first:
             try:
-                vals.append(int(float(first[-1]) > 0.5))
+                vals.append(int(_parse_bool_or_float(first[-1]) > 0.5))
             except ValueError:
                 pass
         for r in reader:
             if r:
-                vals.append(int(float(r[-1]) > 0.5))
+                vals.append(int(_parse_bool_or_float(r[-1]) > 0.5))
     return np.array(vals, dtype=np.int64)
 
 
