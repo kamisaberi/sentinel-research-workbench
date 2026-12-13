@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Project 5 Track 5A-2: Industrial Motion Bus & Surgical TSN Benchmark (48B Padded TSN + Native C++20):
+Project 5 Track 5A-2: Industrial Motion Bus & Surgical TSN Benchmark (Clean Reset Isolation):
   1. Non-IP L2 EtherCAT (0x88A4): Pure-Python struct parser vs. C++20 `libmotion_guard.so`
   2. SocketCAN / CAN-FD: Official `python-can 4.6.1` (`can.Message`) vs. C++20 `libmotion_guard.so`
   3. Surgical Robotics TSN (IEEE 802.1Qbv + 3D Artery KOZ): Pure-Python vs. C++20 `libmotion_guard.so`
@@ -59,7 +59,8 @@ def build_motion_corpora(n_per_bus: int = 3000) -> Dict:
             can_cats.append("valid_syntax_unsafe")
         can_frames.append(bytes(f))
 
-    # Exact 48-byte C++ struct SurgicalTsnFrame layout (<IIQ7f4x)
+    # 48-byte SurgicalTsnFrame (<IIQ7f4x):
+    # r=0..5 benign (1 ms), r=6 TSN jitter (+3 ms), r=7 malformed magic, r=8..9 3D KOZ breach
     tsn_frames, tsn_rx_ns, tsn_cats = [], [], []
     cur_ns = 10_000_000
     for i in range(n_per_bus):
@@ -68,12 +69,15 @@ def build_motion_corpora(n_per_bus: int = 3000) -> Dict:
         if r < 6:
             buf = struct.pack("<IIQ7f4x", 0x53555247, i + 1, 1_000_000, 10.0, 10.0, 5.0, 2.5, 0.0, 0.0, 0.0)
             tsn_cats.append("benign")
-        elif r < 8:
-            cur_ns += 3_000_000  # +3 ms TSN jitter breach (> 500 us)
+        elif r == 6:
+            cur_ns += 3_000_000
             buf = struct.pack("<IIQ7f4x", 0x53555247, i + 1, 1_000_000, 10.0, 10.0, 5.0, 2.5, 0.0, 0.0, 0.0)
             tsn_cats.append("malformed")
+        elif r == 7:
+            buf = struct.pack("<IIQ7f4x", 0xDEADBEEF, i + 1, 1_000_000, 10.0, 10.0, 5.0, 2.5, 0.0, 0.0, 0.0)
+            tsn_cats.append("malformed")
         else:
-            buf = struct.pack("<IIQ7f4x", 0x53555247, i + 1, 1_000_000, 1.0, 1.0, 0.0, 2.5, 0.0, 0.0, 0.0)  # < 3.0 mm KOZ
+            buf = struct.pack("<IIQ7f4x", 0x53555247, i + 1, 1_000_000, 1.0, 1.0, 0.0, 2.5, 0.0, 0.0, 0.0)
             tsn_cats.append("valid_syntax_unsafe")
         tsn_frames.append(buf)
         tsn_rx_ns.append(cur_ns)
@@ -186,7 +190,6 @@ def main():
             print(f"  [{bus:12s} | {impl:19s}] mean={r['mean_us']:6.3f} us | p99={r['p99_us']:6.3f} us | "
                   f"Malformed={r['malformed_or_timing_catch_pct']:5.1f}% | ValidSyntaxUnsafe={r['valid_syntax_unsafe_catch_pct']:5.1f}% | FPR={r['benign_fpr_pct']:4.1f}% | RSS={r['peak_rss_mb']:5.1f} MB")
 
-    # Capture native C++20 pure binary EtherCAT latency (no Python ctypes overhead)
     p_nat = subprocess.run(["taskset", "-c", "0", "/home/kami/motion-guard/build/bench_latency"], stdout=subprocess.PIPE, text=True)
     m_mean = re.search(r"Mean Latency\s*:\s*([0-9.]+)\s*ns", p_nat.stdout)
     m_p99 = re.search(r"P99 Latency\s*:\s*([0-9.]+)\s*ns", p_nat.stdout)
