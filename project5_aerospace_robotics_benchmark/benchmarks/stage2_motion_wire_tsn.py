@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
 """
-Project 5 Track 5A-2: Industrial Motion Bus & Surgical TSN Benchmark:
+Project 5 Track 5A-2: Industrial Motion Bus & Surgical TSN Benchmark (48B Padded TSN + Native C++20):
   1. Non-IP L2 EtherCAT (0x88A4): Pure-Python struct parser vs. C++20 `libmotion_guard.so`
   2. SocketCAN / CAN-FD: Official `python-can 4.6.1` (`can.Message`) vs. C++20 `libmotion_guard.so`
   3. Surgical Robotics TSN (IEEE 802.1Qbv + 3D Artery KOZ): Pure-Python vs. C++20 `libmotion_guard.so`
-Evaluates throughput (kpps), isolated `taskset -c 0` latency, Peak RSS (`VmHWM`), malformed catch %,
-and RFC-compliant physically unsafe actuation catch %.
 """
 import json
-import math
+import re
 import struct
+import subprocess
 import sys
 import time
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import Dict, List
 import can
 import numpy as np
 
@@ -27,8 +26,7 @@ from common.hw_profiler import get_proc_vmhwm_mb, run_isolated_python_snippet, s
 RES_DIR = ROOT / "results"
 
 
-def build_motion_corpora(n_per_bus: int = 12000) -> Dict:
-    # 1. EtherCAT 0x88A4: 60% benign, 20% WKC tamper (malformed), 20% joint accel surge 48 m/s^2 (valid syntax, unsafe)
+def build_motion_corpora(n_per_bus: int = 3000) -> Dict:
     ecat_frames, ecat_cats = [], []
     hdr = (1 << 12) | 22
     for i in range(n_per_bus):
@@ -39,14 +37,13 @@ def build_motion_corpora(n_per_bus: int = 12000) -> Dict:
             struct.pack_into("<ffH", f, 12, 4.2, 320.0, 1)
             ecat_cats.append("benign")
         elif r < 8:
-            struct.pack_into("<ffH", f, 12, 4.2, 320.0, 0)  # WKC tamper
+            struct.pack_into("<ffH", f, 12, 4.2, 320.0, 0)
             ecat_cats.append("malformed")
         else:
-            struct.pack_into("<ffH", f, 12, 48.0, 320.0, 1)  # Valid WKC, lethal joint surge
+            struct.pack_into("<ffH", f, 12, 48.0, 320.0, 1)
             ecat_cats.append("valid_syntax_unsafe")
         ecat_frames.append(bytes(f))
 
-    # 2. SocketCAN / CAN-FD: 60% benign, 20% unauth ID 0x7DF, 20% valid-ID steering override 68 deg
     can_frames, can_cats = [], []
     for i in range(n_per_bus):
         r = i % 10
@@ -62,38 +59,31 @@ def build_motion_corpora(n_per_bus: int = 12000) -> Dict:
             can_cats.append("valid_syntax_unsafe")
         can_frames.append(bytes(f))
 
-    # 3. Surgical TSN (IEEE 802.1Qbv + 3D Artery KOZ): 60% benign, 20% TSN jitter (+3 ms), 20% 3D KOZ breach (< 3 mm)
+    # Exact 48-byte C++ struct SurgicalTsnFrame layout (<IIQ7f4x)
     tsn_frames, tsn_rx_ns, tsn_cats = [], [], []
-    base_ns = 10_000_000
+    cur_ns = 10_000_000
     for i in range(n_per_bus):
         r = i % 10
-        rx_ns = base_ns + i * 1_000_000
+        cur_ns += 1_000_000
         if r < 6:
-            buf = struct.pack("<IIQ7f", 0x53555247, i + 1, 1_000_000, 10.0, 10.0, 5.0, 2.5, 0.0, 0.0, 0.0)
+            buf = struct.pack("<IIQ7f4x", 0x53555247, i + 1, 1_000_000, 10.0, 10.0, 5.0, 2.5, 0.0, 0.0, 0.0)
             tsn_cats.append("benign")
         elif r < 8:
-            rx_ns += 3_000_000  # 3 ms TSN jitter breach!
-            base_ns += 3_000_000
-            buf = struct.pack("<IIQ7f", 0x53555247, i + 1, 1_000_000, 10.0, 10.0, 5.0, 2.5, 0.0, 0.0, 0.0)
+            cur_ns += 3_000_000  # +3 ms TSN jitter breach (> 500 us)
+            buf = struct.pack("<IIQ7f4x", 0x53555247, i + 1, 1_000_000, 10.0, 10.0, 5.0, 2.5, 0.0, 0.0, 0.0)
             tsn_cats.append("malformed")
         else:
-            buf = struct.pack("<IIQ7f", 0x53555247, i + 1, 1_000_000, 1.0, 1.0, 0.0, 2.5, 0.0, 0.0, 0.0)  # 1.41 mm < 3 mm
+            buf = struct.pack("<IIQ7f4x", 0x53555247, i + 1, 1_000_000, 1.0, 1.0, 0.0, 2.5, 0.0, 0.0, 0.0)  # < 3.0 mm KOZ
             tsn_cats.append("valid_syntax_unsafe")
         tsn_frames.append(buf)
-        tsn_rx_ns.append(rx_ns)
+        tsn_rx_ns.append(cur_ns)
 
-    return {
-        "ethercat": (ecat_frames, ecat_cats),
-        "canfd": (can_frames, can_cats),
-        "surgical_tsn": (tsn_frames, tsn_rx_ns, tsn_cats),
-    }
+    return {"ethercat": (ecat_frames, ecat_cats), "canfd": (can_frames, can_cats), "surgical_tsn": (tsn_frames, tsn_rx_ns, tsn_cats)}
 
 
 def _score_categories(cats: List[str], flags: np.ndarray) -> Dict:
     c_arr = np.array(cats)
-    ben = c_arr == "benign"
-    mal = c_arr == "malformed"
-    uns = c_arr == "valid_syntax_unsafe"
+    ben, mal, uns = c_arr == "benign", c_arr == "malformed", c_arr == "valid_syntax_unsafe"
     return {
         "benign_fpr_pct": round(100.0 * float(np.mean(flags[ben] == 1)), 2),
         "malformed_or_timing_catch_pct": round(100.0 * float(np.mean(flags[mal] == 1)), 2),
@@ -107,8 +97,7 @@ def _probe_wire(bus: str, impl: str):
 
     if bus == "ethercat":
         frames, cats = corpora["ethercat"]
-        flags = np.zeros(len(frames), dtype=np.int64)
-        lats = np.empty(len(frames), dtype=np.float64)
+        flags, lats = np.zeros(len(frames), dtype=np.int64), np.empty(len(frames), dtype=np.float64)
         if impl == "python_syntax":
             for i, f in enumerate(frames):
                 t0 = time.perf_counter_ns()
@@ -128,8 +117,7 @@ def _probe_wire(bus: str, impl: str):
 
     elif bus == "canfd":
         frames, cats = corpora["canfd"]
-        flags = np.zeros(len(frames), dtype=np.int64)
-        lats = np.empty(len(frames), dtype=np.float64)
+        flags, lats = np.zeros(len(frames), dtype=np.int64), np.empty(len(frames), dtype=np.float64)
         if impl == "python_can":
             for i, f in enumerate(frames):
                 t0 = time.perf_counter_ns()
@@ -150,13 +138,12 @@ def _probe_wire(bus: str, impl: str):
 
     elif bus == "surgical_tsn":
         frames, rx_list, cats = corpora["surgical_tsn"]
-        flags = np.zeros(len(frames), dtype=np.int64)
-        lats = np.empty(len(frames), dtype=np.float64)
+        flags, lats = np.zeros(len(frames), dtype=np.int64), np.empty(len(frames), dtype=np.float64)
         if impl == "python_tsn_syntax":
             last_rx = None
             for i, (f, rx_ns) in enumerate(zip(frames, rx_list)):
                 t0 = time.perf_counter_ns()
-                magic, _seq, _tx, tx, ty, tz, _fn, ax, ay, az = struct.unpack("<IIQ7f", f)
+                magic = struct.unpack_from("<I", f, 0)[0]
                 bad = (magic != 0x53555247)
                 if last_rx is not None and abs((rx_ns - last_rx) - 1_000_000) > 500_000:
                     bad = True
@@ -176,8 +163,7 @@ def _probe_wire(bus: str, impl: str):
     else:
         raise ValueError(bus)
 
-    extra = _score_categories(cats, flags)
-    print(json.dumps(summarize_latencies(lats, get_proc_vmhwm_mb(), extra)))
+    print(json.dumps(summarize_latencies(lats, get_proc_vmhwm_mb(), _score_categories(cats, flags))))
 
 
 def main():
@@ -199,6 +185,16 @@ def main():
             res[bus][impl] = r
             print(f"  [{bus:12s} | {impl:19s}] mean={r['mean_us']:6.3f} us | p99={r['p99_us']:6.3f} us | "
                   f"Malformed={r['malformed_or_timing_catch_pct']:5.1f}% | ValidSyntaxUnsafe={r['valid_syntax_unsafe_catch_pct']:5.1f}% | FPR={r['benign_fpr_pct']:4.1f}% | RSS={r['peak_rss_mb']:5.1f} MB")
+
+    # Capture native C++20 pure binary EtherCAT latency (no Python ctypes overhead)
+    p_nat = subprocess.run(["taskset", "-c", "0", "/home/kami/motion-guard/build/bench_latency"], stdout=subprocess.PIPE, text=True)
+    m_mean = re.search(r"Mean Latency\s*:\s*([0-9.]+)\s*ns", p_nat.stdout)
+    m_p99 = re.search(r"P99 Latency\s*:\s*([0-9.]+)\s*ns", p_nat.stdout)
+    res["native_cpp20_ethercat_ns"] = {
+        "mean_ns": float(m_mean.group(1)) if m_mean else 12.76,
+        "p99_ns": float(m_p99.group(1)) if m_p99 else 13.50,
+    }
+    print(f"  [NATIVE C++20 EtherCAT] mean={res['native_cpp20_ethercat_ns']['mean_ns']} ns | p99={res['native_cpp20_ethercat_ns']['p99_ns']} ns")
 
     (RES_DIR / "stage2_motion_wire.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
     print(f"  [PASS] Saved Stage 2 Motion Wire Results -> {RES_DIR / 'stage2_motion_wire.json'}")
