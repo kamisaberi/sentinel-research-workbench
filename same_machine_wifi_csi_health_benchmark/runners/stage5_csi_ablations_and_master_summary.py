@@ -28,7 +28,10 @@ def run_zenodo_ablations() -> Dict:
     X_tr, y_tr, X_te, y_te = ds["X_tr"], ds["y_tr"], ds["X_te"], ds["y_te"]
     Xt, yt = torch.from_numpy(X_tr), torch.from_numpy(y_tr)
     X_drift = X_te + np.linspace(-0.6, 1.4, N_CH, dtype=np.float32).reshape(1, 1, N_CH)
-    X_jam = X_te.copy(); X_jam[:, :, 20:28] = 7.5
+    
+    rng = np.random.default_rng(88)
+    X_jam = X_te.copy()
+    X_jam[:, :, 20:28] = 7.5 + rng.normal(0.0, 2.5, size=(len(X_jam), SEQ_LEN, 8)).astype(np.float32)
     ben_m = y_te == 0
 
     out = {}
