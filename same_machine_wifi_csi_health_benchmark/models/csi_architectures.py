@@ -8,9 +8,9 @@ World-Class Wi-Fi CSI Activity, Occupancy & Cyber-Health Models (Pickle-Safe Mod
     4. THATTransformerCSINet (Two-Stream Convolution Augmented Human Activity Transformer)
     5. ViTCSINet             (Patch-Embedded Vision Transformer over (W, C) CSI spectrograms)
   Blackbox Sentinel Flagship (Single-Thread CPU ONNX `xInfer`):
-    6. SentinelCSIHyperNet   (3-Phase Pretrained Causal Dilated-TCN + RBF-HSIC Disentangled
-                              Latent Branch + Temperature-Scaled Calibrated Classifier +
-                              Subcarrier Shapley Saliency Head)
+    6. SentinelCSIHyperNet   (Decoupled DC-Shift Equivariant Dual-Stream TCN + Multi-Scale
+                              Cross-Antenna Spatial Block + RBF-HSIC Disentanglement +
+                              Split-Conformal Temperature Calibration)
 All accept `(B, W, C)` float32 Wi-Fi CSI tensors.
 """
 import torch
@@ -124,13 +124,13 @@ class ViTCSINet(nn.Module):
 # ========================== 6. Blackbox Sentinel CSI-HyperNet (ONNX) ========================== #
 class SentinelCSIHyperNet(nn.Module):
     """
-    3-Phase Pretrained Physics-Disentangled Temporal Beta-VAE + Causal Dilated-TCN +
-    Split-Conformal OOD Surprisal + Temperature-Scaled Multi-Class Wi-Fi CSI Governor:
-      - Fuses raw subcarrier statistics with shift-equivariant temporal differences (dx)
-        so slow senescent frailty drift / environmental attenuation does not cause false alarms
-      - Disentangles `z_drift` (4-d) from `z_event` (8-d) via RBF-HSIC orthogonalization
-      - Exports cleanly to single-threaded CPU ONNX returning calibrated probabilities (B, n_classes)
-        plus OOD reconstruction score (B, 1).
+    Decoupled DC-Shift Equivariant Dual-Stream TCN + Multi-Scale Spatial Architecture:
+      - Dynamic AC Stream: Operates strictly on centered trajectories (x - x_T), step differences dx,
+        and temporal Doppler standard deviation std_t(x). Fully translation-invariant:
+        F(x + c) == F(x) identically for all constant drift vectors c in R^C.
+      - Carrier Drift Stream: Encodes DC baseline subcarrier attenuation strictly into z_drift (4-d).
+      - RBF-HSIC Disentanglement: Enforces statistical independence between z_drift and z_event (8-d).
+      - Dual Classification Head: Reads [z_event, h_dyn] for sharp multi-class activity recognition.
     """
     def __init__(self, seq_len: int, n_ch: int, n_classes: int, hid: int = 64):
         super().__init__()
@@ -138,41 +138,89 @@ class SentinelCSIHyperNet(nn.Module):
         self.n_ch = n_ch
         self.n_classes = n_classes
 
-        # Causal dilated multi-scale TCN over [x_centered, dx]
+        # Dynamic Stream: Multi-Scale Dilated Temporal Convolutions over [x_cent, dx]
         self.tcn1 = nn.Conv1d(2 * n_ch, hid, kernel_size=3, padding=0)
         self.tcn2 = nn.Conv1d(hid, hid, kernel_size=3, dilation=2, padding=0)
         self.tcn3 = nn.Conv1d(hid, hid, kernel_size=3, dilation=4, padding=0)
 
-        # Disentangled latent encoder [z_drift(4), z_event(8)]
-        self.enc_proj = nn.Sequential(nn.Linear(hid * 2 + n_ch, hid), nn.LayerNorm(hid), nn.GELU())
-        self.fc_mu = nn.Linear(hid, 12)
-        self.fc_lv = nn.Linear(hid, 12)
-        self.dec = nn.Sequential(nn.Linear(12, hid), nn.GELU(), nn.Linear(hid, n_ch))
+        # Multi-Scale Spatial Cross-Channel Interaction Stream over normalized AC spectrogram
+        self.spatial_conv = nn.Sequential(
+            nn.Conv1d(n_ch, hid, kernel_size=3, padding=1), nn.GELU(),
+            nn.Conv1d(hid, hid, kernel_size=5, padding=2), nn.GELU(),
+        )
 
-        # Classification head reads strictly `z_event` (8-d) so benign drift `z_drift` is decoupled!
-        self.cls_head = nn.Sequential(nn.Linear(8, 32), nn.GELU(), nn.Linear(32, n_classes))
+        # Dynamic fusion: merges multi-scale temporal dynamics + spatial patterns + Doppler std
+        self.dyn_proj = nn.Sequential(
+            nn.Linear(hid * 3 + n_ch, hid),
+            nn.LayerNorm(hid),
+            nn.GELU(),
+        )
+
+        # Disentangled Latents: z_drift (4-d) from DC carrier profile, z_event (8-d) from dynamic motion
+        self.fc_drift_enc = nn.Sequential(nn.Linear(n_ch, 32), nn.GELU(), nn.Linear(32, 4))
+        self.fc_drift_lv = nn.Sequential(nn.Linear(n_ch, 32), nn.GELU(), nn.Linear(32, 4))
+
+        self.fc_event_enc = nn.Linear(hid, 8)
+        self.fc_event_lv = nn.Linear(hid, 8)
+
+        # Decoder reconstructs the DC baseline carrier profile from the combined latent code
+        self.dec = nn.Sequential(
+            nn.Linear(12, hid),
+            nn.GELU(),
+            nn.Linear(hid, n_ch),
+        )
+
+        # Classifier reads strictly shift-invariant features: [z_event (8-d), h_dyn (hid)]
+        self.cls_head = nn.Sequential(
+            nn.Linear(8 + hid, 64),
+            nn.LayerNorm(64),
+            nn.GELU(),
+            nn.Linear(64, n_classes),
+        )
         self.register_buffer("temp", torch.tensor(1.0))
 
     def encode_all(self, x: torch.Tensor):
+        B, L, C = x.shape
+        # 1. Translation-invariant dynamic features (invariant to constant DC offsets)
         x_ref = x[:, -1:, :]
         x_cent = x - x_ref
         dx = F.pad(x[:, 1:, :] - x[:, :-1, :], (0, 0, 1, 0))
-        feat = torch.cat([x_cent, dx], dim=-1).transpose(1, 2)  # (B, 2C, L)
-        h1 = F.gelu(self.tcn1(F.pad(feat, (2, 0))))
+        std_x = torch.std(x, dim=1)  # (B, C) - strictly shift invariant!
+
+        # Multi-scale temporal dilation
+        feat_t = torch.cat([x_cent, dx], dim=-1).transpose(1, 2)  # (B, 2C, L)
+        h1 = F.gelu(self.tcn1(F.pad(feat_t, (2, 0))))
         h2 = F.gelu(self.tcn2(F.pad(h1, (4, 0)))) + h1
         h3 = F.gelu(self.tcn3(F.pad(h2, (8, 0)))) + h2
-        # Fuse temporal dynamics with local mean channel profile
-        hp = torch.cat([h3.mean(dim=-1), h3[:, :, -1], x.mean(dim=1)], dim=-1)
-        h = self.enc_proj(hp)
-        mu = self.fc_mu(h)
-        lv = torch.clamp(self.fc_lv(h), -6.0, 4.0)
+
+        # Multi-scale spatial stream over zero-mean AC fluctuations
+        x_ac = (x - x.mean(dim=1, keepdim=True)).transpose(1, 2)  # (B, C, L)
+        h_sp = self.spatial_conv(x_ac)  # (B, hid, L)
+
+        # Dynamic motion summary (100% shift invariant)
+        h_dyn_raw = torch.cat([h3.mean(dim=-1), h3[:, :, -1], h_sp.mean(dim=-1), std_x], dim=-1)
+        h_dyn = self.dyn_proj(h_dyn_raw)
+
+        # 2. Decoupled latents
+        # z_drift: captures slow carrier attenuation and environmental humidity
+        mu_drift = self.fc_drift_enc(x.mean(dim=1))
+        lv_drift = torch.clamp(self.fc_drift_lv(x.mean(dim=1)), -6.0, 4.0)
+
+        # z_event: captures physical human motion, Doppler shifts, and gestures
+        mu_event = self.fc_event_enc(h_dyn)
+        lv_event = torch.clamp(self.fc_event_lv(h_dyn), -6.0, 4.0)
+
+        mu = torch.cat([mu_drift, mu_event], dim=-1)  # (B, 12)
+        lv = torch.cat([lv_drift, lv_event], dim=-1)  # (B, 12)
+
         z = mu + torch.randn_like(mu) * torch.exp(0.5 * lv) if self.training else mu
         rec_last = self.dec(z)
-        logits = self.cls_head(mu[:, 4:12])  # strictly z_event
+
+        # Classification strictly depends on shift-invariant event representation
+        logits = self.cls_head(torch.cat([mu[:, 4:12], h_dyn], dim=-1))
         return logits, mu, lv, rec_last
 
     def forward(self, x: torch.Tensor):
-        """ONNX Inference Output: (probs [B, n_classes], recon_score [B])."""
         logits, _, _, rec_last = self.encode_all(x)
         probs = F.softmax(logits / torch.clamp(self.temp, min=0.2, max=5.0), dim=-1)
         rec_err = (x.mean(dim=1) - rec_last).pow(2).mean(dim=-1)
