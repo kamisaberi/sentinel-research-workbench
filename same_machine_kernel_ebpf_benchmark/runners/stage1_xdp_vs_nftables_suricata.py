@@ -110,7 +110,7 @@ def setup_veth_namespace():
 
 
 def cleanup_all():
-    _run(["ip", "netns", "exec", NS_NAME, "bpftool", "net", "detach", "xdpgeneric", "dev", VETH_RX], check=False)
+    _run(["nsenter", f"--net=/var/run/netns/{NS_NAME}", "bpftool", "net", "detach", "xdpgeneric", "dev", VETH_RX], check=False)
     shutil.rmtree(BPF_PIN_DIR, ignore_errors=True)
     _run(["ip", "netns", "del", NS_NAME], check=False)
     _run(["ip", "link", "del", VETH_TX], check=False)
@@ -157,7 +157,7 @@ def bench_ebpf_xdp(flood_meta: Dict) -> Dict:
           "key", "hex", "01", "10", "00", "00",
           "value", "hex", *pol_hex])
 
-    _run(["ip", "netns", "exec", NS_NAME, "bpftool", "net", "attach", "xdpgeneric", "pinned", str(BPF_PIN_DIR / "xdp_firewall"), "dev", VETH_RX])
+    _run(["nsenter", f"--net=/var/run/netns/{NS_NAME}", "bpftool", "net", "attach", "xdpgeneric", "pinned", str(BPF_PIN_DIR / "xdp_firewall"), "dev", VETH_RX])
 
     st_before = _read_bpftool_prog_stats("xdp_firewall")
     rx_before = _get_rx_pkts_in_ns()
@@ -190,7 +190,7 @@ def bench_ebpf_xdp(flood_meta: Dict) -> Dict:
     ns_per_pkt = round(run_ns / run_cnt, 1)
     rx_delivered = max(0, rx_after - rx_before)
 
-    _run(["ip", "netns", "exec", NS_NAME, "bpftool", "net", "detach", "xdpgeneric", "dev", VETH_RX])
+    _run(["nsenter", f"--net=/var/run/netns/{NS_NAME}", "bpftool", "net", "detach", "xdpgeneric", "dev", VETH_RX])
     shutil.rmtree(BPF_PIN_DIR, ignore_errors=True)
 
     res = {
