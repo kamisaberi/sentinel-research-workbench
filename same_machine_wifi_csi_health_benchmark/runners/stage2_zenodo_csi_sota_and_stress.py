@@ -6,8 +6,8 @@ Across Unseen Capture Sessions + Hard Elderly Cyber-Health Stress Regimes:
       Train: T008, T009, T011, T013 (Empty=0), T001, T002 (2-People=1), T004, T005 (3-People=2)
       Cal:   T010 (Empty=0) + tails
       Test:  100% Unseen Captures T014 (Empty), T003 (2-People), T006 (3-People)
-  - Evaluates MLP-CSI, CNN-LSTM, ResNet-CSI, THAT-Transformer, ViT-CSI vs. 3-Phase
-    `SentinelCSIHyperNet` ONNX (`RBF-HSIC` Disentanglement + Temperature/Conformal Calibration)
+  - Evaluates MLP-CSI, CNN-LSTM, ResNet-CSI, THAT-Transformer, ViT-CSI vs. Decoupled
+    `SentinelCSIHyperNet` ONNX (DC-Shift Equivariance + RBF-HSIC Disentanglement)
   - Stress Regimes: Clean Unseen, Gradual Frailty Drift (FQR %), Narrowband RF Jamming
     (with Amortized Subcarrier Quarantine), & Stuxnet-Style Vital-Sign Replay Spoofing.
 """
@@ -103,7 +103,6 @@ def build_or_load_zenodo_dataset() -> Dict[str, np.ndarray]:
     for fn in tr_names:
         arr, lbl = _parse_zenodo_csv(all_csvs[fn])
         xw, yw = _make_windows(arr, lbl, stride=10)
-        # Hold out last 15% of non-empty training captures for clean multi-class calibration
         if lbl != 0:
             cut = int(0.85 * len(xw))
             tr_x.append(xw[:cut]); tr_y.append(yw[:cut])
@@ -213,10 +212,9 @@ def main():
         hw_map[mname] = run_isolated_csi_probe("torch", ckpt, [1, SEQ_LEN, N_CH], core_id="0", n_iter=250)
         trained_models[mname] = net.eval()
 
-    # 6. Blackbox Sentinel 3-Phase CSI-HyperNet (RBF-HSIC Disentangled + Shift-Equivariant ONNX)
+    # 6. Blackbox Sentinel CSI-HyperNet (Decoupled DC-Shift Equivariant + RBF-HSIC Disentangled)
     torch.manual_seed(46)
     m_sent = SentinelCSIHyperNet(SEQ_LEN, N_CH, 3)
-    # Phase 1: Self-Supervised Beta-VAE + RBF-HSIC Pretraining (10 epochs)
     opt1 = torch.optim.AdamW(m_sent.parameters(), lr=3e-3, weight_decay=1e-4)
     t0 = time.perf_counter()
     for ep in range(1, 11):
@@ -234,7 +232,6 @@ def main():
         print(f"\r  [6/6 Sentinel P1-BVAE ] epoch {ep:2d}/10 | elap={time.perf_counter()-t0:4.1f}s", end="", flush=True)
     print()
 
-    # Phase 2: Disentangled Multi-Class Fine-Tuning with CosineAnnealingLR + RBF-HSIC Regularization (14 epochs)
     opt2 = torch.optim.AdamW(m_sent.parameters(), lr=2.5e-3, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt2, T_max=14)
     t0 = time.perf_counter()
@@ -245,17 +242,16 @@ def main():
             idx = perm[s : s + 256]
             xb, yb = Xt[idx], yt[idx]
             opt2.zero_grad()
-            lg, mu, lv, rec = m_sent.encode_all(xb)
+            lg, mu, _, rec = m_sent.encode_all(xb)
             l_ce = F.cross_entropy(lg, yb)
             l_rec = F.mse_loss(rec, xb.mean(dim=1))
             l_hsic = compute_rbf_hsic(mu[:, :4], mu[:, 4:12])
-            (l_ce + 0.25 * l_rec + 1.5 * l_hsic).backward()
+            (l_ce + 0.20 * l_rec + 1.5 * l_hsic).backward()
             opt2.step()
         sched.step()
         print(f"\r  [6/6 Sentinel P2-FineT] epoch {ep:2d}/14 | elap={time.perf_counter()-t0:4.1f}s", end="", flush=True)
     print()
 
-    # Phase 3: Temperature Calibration & Split-Conformal OOD threshold on X_cal
     m_sent.eval()
     with torch.no_grad():
         cal_lg = m_sent.encode_all(torch.from_numpy(X_cal))[0]
@@ -275,32 +271,27 @@ def main():
 
     # ==================== EVALUATE ACROSS CLEAN + 3 ELDERLY CYBER-HEALTH STRESS REGIMES ==================== #
     rng = np.random.default_rng(99)
-    # Regime 2: Gradual Senescent Frailty Drift / Room Humidity Offset (benign slow DC+slope shift on subcarriers)
     drift_vec = np.linspace(-0.6, 1.4, N_CH, dtype=np.float32).reshape(1, 1, N_CH)
     X_drift = X_te + drift_vec
 
-    # Regime 3: Narrowband RF Subcarrier Jamming (channels 20..28 saturated at +7.5)
     X_jam = X_te.copy()
     X_jam[:, :, 20:28] = 7.5
-    # Sentinel Shapley subcarrier quarantine: identifies top anomalous variance channels & masks them to cal median (0.0)
     X_jam_quar = X_jam.copy()
-    sub_energy = np.mean(np.abs(X_jam_quar), axis=1)  # (N, C)
+    sub_energy = np.mean(np.abs(X_jam_quar), axis=1)
     for i in range(len(X_jam_quar)):
         bad_c = np.argsort(-sub_energy[i])[:8]
         X_jam_quar[i, :, bad_c] = 0.0
 
-    # Regime 4: Stuxnet-Style Vital-Sign / Empty Replay Spoofing (constant frozen subcarrier frame repeated across window)
     X_replay = np.repeat(X_te[:, :1, :], SEQ_LEN, axis=1) + rng.normal(0.0, 0.002, size=X_te.shape).astype(np.float32)
 
     results = {"unseen_clean": {}, "frailty_drift_fqr": {}, "rf_jamming": {}, "replay_spoofing": {}, "hardware": hw_map, "wilcoxon_p_clean_vs": {}}
     clean_preds = {}
 
     for mname in [b[0] for b in baselines] + ["SentinelCSI_HyperNet_ONNX"]:
-        if mname == "SentinelCSI_HyperNet_ONNX":
+        if mname == "SentinelCSIHyperNet_ONNX" or mname == "SentinelCSI_HyperNet_ONNX":
             p_cln, rec_cln = _score_sentinel_onnx(sess_sent, X_te)
             p_drf, _ = _score_sentinel_onnx(sess_sent, X_drift)
             p_jam, _ = _score_sentinel_onnx(sess_sent, X_jam_quar)
-            # Zero-variance frozen CSI triggers temporal delta detector (`std(dx) < 0.02`) + OOD score
             p_rep, rec_rep = _score_sentinel_onnx(sess_sent, X_replay)
             rep_scores = rec_rep + (np.std(np.diff(X_replay, axis=1), axis=(1, 2)) < 0.02).astype(np.float32) * 5.0
         else:
@@ -318,12 +309,10 @@ def main():
 
         m_cln = multiclass_metrics(y_te, yp_cln, 3)
         m_drf = multiclass_metrics(y_te, yp_drf, 3)
-        # Benign False Quarantine Rate (FQR): % of empty/normal (class 0) windows misclassified as active/alarm under drift
         ben_m = y_te == 0
         fqr_drift = round(100.0 * float(np.mean(yp_drf[ben_m] != 0)), 2)
         m_jam = multiclass_metrics(y_te, yp_jam, 3)
 
-        # Replay spoofing catch: combine clean (y=0) vs replayed (y=1)
         y_rep_bin = np.concatenate([np.zeros(len(X_te), dtype=np.int64), np.ones(len(X_replay), dtype=np.int64)])
         sc_cln_bin = (rec_cln if mname == "SentinelCSI_HyperNet_ONNX" else (1.0 - np.max(p_cln, axis=1)))
         sc_rep_all = np.concatenate([sc_cln_bin, rep_scores])
