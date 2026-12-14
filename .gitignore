@@ -11,6 +11,7 @@ __pycache__
 
 !same_machine_realtime_xai_benchmark/models
 !same_machine_kernel_ebpf_benchmark/models
+!same_machine_wifi_csi_health_benchmark/models
 # !same_machine_public_benchmark/data
 
 # prop01_neuro_symbolic_cbf_dl/models/*
