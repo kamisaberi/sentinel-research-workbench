@@ -62,7 +62,7 @@ def run_zenodo_ablations() -> Dict:
                 xb, yb = Xt[idx], yt[idx]
                 opt2.zero_grad()
                 lg, mu, _, rec = m.encode_all(xb)
-                loss = F.cross_entropy(lg, yb) + 0.25 * F.mse_loss(rec, xb.mean(dim=1))
+                loss = F.cross_entropy(lg, yb) + 0.20 * F.mse_loss(rec, xb.mean(dim=1))
                 if use_hsic:
                     loss = loss + 1.5 * compute_rbf_hsic(mu[:, :4], mu[:, 4:12])
                 loss.backward(); opt2.step()
