@@ -330,7 +330,7 @@ def build_shared_sections(master: Dict, two_col: bool, mdpi_headings: bool = Fal
         )
     abl_rows_str = "\n".join(abl_rows)
 
-    sec_methods = "Materials and Methods" if mdpi_headings else "Proposed Sovereign Cyber-Health Architecture & Theory"
+    sec_methods = "Materials and Methods" if mdpi_headings else "Proposed Sovereign Cyber-Health Architecture \& Theory"
     sec_results = "Results" if mdpi_headings else "Same-Machine Empirical Results"
     sec_disc = "Discussion" if mdpi_headings else "Discussion, Clinical Privacy, and Regulatory Scope"
     sec_conc = "Conclusions" if mdpi_headings else "Conclusion"

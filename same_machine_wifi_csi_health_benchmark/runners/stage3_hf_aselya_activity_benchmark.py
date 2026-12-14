@@ -161,7 +161,7 @@ def main():
             xb, yb = Xt[idx], yt[idx]
             opt2.zero_grad()
             lg, mu, _, rec = m_sent.encode_all(xb)
-            (F.cross_entropy(lg, yb) + 0.15 * F.mse_loss(rec, xb.mean(dim=1)) + 1.2 * compute_rbf_hsic(mu[:, :4], mu[:, 4:12])).backward()
+            (F.cross_entropy(lg, yb, label_smoothing=0.04) + 0.15 * F.mse_loss(rec, xb.mean(dim=1)) + 1.2 * compute_rbf_hsic(mu[:, :4], mu[:, 4:12])).backward()
             opt2.step()
         sched.step()
         print(f"\r  [6/6 Sentinel P2-FineT] epoch {ep:2d}/18", end="", flush=True)

@@ -150,7 +150,7 @@ class SentinelCSIHyperNet(nn.Module):
             nn.Conv1d(hid, hid, kernel_size=5, padding=2), nn.GELU(),
         )
 
-        in_dyn = (hid * 3 + n_ch) if self.is_spectrum else (hid * 4 + n_ch)
+        in_dyn = (hid * 3 + n_ch) if self.is_spectrum else (hid * 5 + n_ch)
         if not self.is_spectrum:
             self.ant_proj = nn.Sequential(nn.Linear(n_ch, hid), nn.LayerNorm(hid), nn.GELU())
 
@@ -201,7 +201,7 @@ class SentinelCSIHyperNet(nn.Module):
             h_dyn_raw = torch.cat([h3.mean(dim=-1), h3[:, :, -1], h_sp.mean(dim=-1), std_x], dim=-1)
         else:
             h_ant = self.ant_proj(x.mean(dim=1))
-            h_dyn_raw = torch.cat([h3.mean(dim=-1), h3[:, :, -1], h_sp.mean(dim=-1), std_x, h_ant], dim=-1)
+            h_dyn_raw = torch.cat([h3.mean(dim=-1), h3.max(dim=-1).values, h_sp.mean(dim=-1), h_sp.max(dim=-1).values, std_x, h_ant], dim=-1)
 
         h_dyn = self.dyn_proj(h_dyn_raw)
 
