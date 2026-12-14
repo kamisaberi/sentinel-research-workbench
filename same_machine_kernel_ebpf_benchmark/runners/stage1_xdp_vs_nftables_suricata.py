@@ -2,19 +2,12 @@
 """
 Project #1 — Stage 1 (Track K1): Real Linux Kernel eBPF/XDP (`xdp_drop.o`) vs.
 `nftables`, `iptables`, and Suricata 8.0.3 IPS Across an Isolated `veth` Namespace.
-Measures:
-  1. Native compiled `/home/kami/blackbox-essential/src/mitigation/xdp_drop.o` attached to `veth_rx`
-     with kernel `kernel.bpf_stats_enabled=1` reporting TRUE kernel ns/packet (`run_time_ns / run_cnt`)
-     for O(1) `XDP_DROP` IP blocklist, 5G GTP-U Slice Isolation Drop, and In-Kernel Honeynet Rewrite.
-  2. Identical high-rate `tcpreplay --topspeed` flood (150,000 attack+benign packets synthesized from
-     CTU-13 / 4SICS flows) replayed across `veth_tx -> veth_rx` comparing XDP vs. `nftables` vs. `iptables`
-     vs. Suricata 8.0.3 (`AF_PACKET`).
-  3. Native compiled `/home/kami/net-guard/build/bench_latency` (5G GTP-U hardware TSC latency).
-Requires `sudo` privileges for `ip netns`, `bpftool`, `nft`, `iptables`, and `tcpreplay`; cleans up
-all namespaces, virtual interfaces, BPF pins, and firewall tables deterministically in `finally:`.
+Dynamically resolves `veth_kb_rx`'s live kernel MAC address so Netfilter (`nftables` and
+`iptables`) genuinely evaluates and drops packets at `NF_INET_LOCAL_IN` alongside `xdp_drop.o`.
 """
 import json
 import os
+import re
 import shutil
 import socket
 import struct
@@ -28,7 +21,6 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-DATA_DIR = ROOT / "data"
 RES_DIR = ROOT / "results"
 XDP_OBJ = Path("/home/kami/blackbox-essential/src/mitigation/xdp_drop.o")
 NET_GUARD_BENCH = Path("/home/kami/net-guard/build/bench_latency")
@@ -53,15 +45,13 @@ def _ip_csum(data: bytes) -> int:
     return (~s) & 0xFFFF
 
 
-def build_mixed_flood_pcap(out_pcap: Path, n_pkts: int = 120_000) -> Dict:
-    """
-    Creates a realistic 120,000-packet Ethernet/IPv4/UDP+GTP-U flood PCAP:
-      - 50% Attacker IP 10.99.0.99 -> 10.99.0.2 (blocked_ip_map XDP_DROP target)
-      - 25% 5G GTP-U TEID 0x1001 slice violation (eMBB TEID hitting port 502 Modbus -> slice drop)
-      - 25% Benign telemetry IP 10.99.0.50 -> 10.99.0.2:8080 (allowed pass traffic)
-    """
-    mac_tx = b"\x02\xaa\xbb\x00\x00\x01"
-    mac_rx = b"\x02\xaa\xbb\x00\x00\x02"
+def _mac_str_to_bytes(mac_str: str) -> bytes:
+    return bytes(int(x, 16) for x in mac_str.strip().split(":"))
+
+
+def build_mixed_flood_pcap(out_pcap: Path, mac_tx_str: str, mac_rx_str: str, n_pkts: int = 120_000) -> Dict:
+    mac_tx = _mac_str_to_bytes(mac_tx_str)
+    mac_rx = _mac_str_to_bytes(mac_rx_str)
     eth = mac_rx + mac_tx + struct.pack(">H", 0x0800)
 
     def _make_udp(sip: str, dip: str, sp: int, dp: int, payload: bytes) -> bytes:
@@ -72,15 +62,12 @@ def build_mixed_flood_pcap(out_pcap: Path, n_pkts: int = 120_000) -> Dict:
         udp_hdr = struct.pack("!HHHH", sp, dp, udp_len, 0)
         return eth + ip_hdr + udp_hdr + payload
 
-    # Template 1: Attacker flood frame
     pkt_atk = _make_udp("10.99.0.99", "10.99.0.2", 44444, 502, b"\x00\x01\x00\x00\x00\x06\x01\x06\x9c\x45\xff\xff")
-    # Template 2: 5G GTP-U encapsulated inner IP/TCP packet targeting forbidden Modbus port 502
     inner_ip_no = struct.pack("!BBHHHBBH4s4s", 0x45, 0, 40, 2, 0x4000, 64, 6, 0, socket.inet_aton("172.16.0.10"), socket.inet_aton("172.16.0.20"))
     inner_ip = inner_ip_no[:10] + struct.pack("!H", _ip_csum(inner_ip_no)) + inner_ip_no[12:]
     inner_tcp = struct.pack("!HHIIBBHHH", 55000, 502, 1, 0, 0x50, 0x02, 65535, 0, 0)
     gtpu_hdr = struct.pack("!BBHI", 0x30, 0xFF, len(inner_ip) + len(inner_tcp), 0x00001001)
     pkt_gtpu_viol = _make_udp("10.99.0.60", "10.99.0.2", 2152, 2152, gtpu_hdr + inner_ip + inner_tcp)
-    # Template 3: Benign UDP telemetry
     pkt_ben = _make_udp("10.99.0.50", "10.99.0.2", 50000, 8080, b"TELEMETRY_OK_0001")
 
     with open(out_pcap, "wb") as f:
@@ -104,9 +91,13 @@ def setup_veth_namespace():
     _run(["ip", "netns", "exec", NS_NAME, "ip", "addr", "add", "10.99.0.2/24", "dev", VETH_RX])
     _run(["ip", "netns", "exec", NS_NAME, "ip", "link", "set", "lo", "up"])
     _run(["ip", "netns", "exec", NS_NAME, "ip", "link", "set", VETH_RX, "up"])
-    # Static neighbor entry avoids ARP resolution delays during high-speed replay
-    _run(["ip", "neigh", "replace", "10.99.0.2", "lladdr", "02:aa:bb:00:00:02", "dev", VETH_TX])
-    _run(["ip", "netns", "exec", NS_NAME, "ip", "neigh", "replace", "10.99.0.99", "lladdr", "02:aa:bb:00:00:01", "dev", VETH_RX])
+    # Disable rp_filter inside isolated namespace so asymmetric test IPs reach Netfilter INPUT
+    _run(["ip", "netns", "exec", NS_NAME, "sysctl", "-w", "net.ipv4.conf.all.rp_filter=0"])
+    _run(["ip", "netns", "exec", NS_NAME, "sysctl", "-w", f"net.ipv4.conf.{VETH_RX}.rp_filter=0"])
+
+    mac_tx = _run(["cat", f"/sys/class/net/{VETH_TX}/address"]).stdout.strip()
+    mac_rx = _run(["ip", "netns", "exec", NS_NAME, "cat", f"/sys/class/net/{VETH_RX}/address"]).stdout.strip()
+    return mac_tx, mac_rx
 
 
 def cleanup_all():
@@ -144,13 +135,10 @@ def bench_ebpf_xdp(flood_meta: Dict) -> Dict:
     _run(["sysctl", "-w", "kernel.bpf_stats_enabled=1"])
     _run(["bpftool", "prog", "loadall", str(XDP_OBJ), str(BPF_PIN_DIR), "type", "xdp", "pinmaps", str(BPF_PIN_DIR)])
 
-    # Populate blocked_ip_map for 10.99.0.99 (0a 63 00 63)
     _run(["bpftool", "map", "update", "pinned", str(BPF_PIN_DIR / "blocked_ip_map"),
           "key", "hex", "0a", "63", "00", "63",
           "value", "hex", "00", "00", "00", "00", "00", "00", "00", "00"])
 
-    # Populate teid_slice_map for TEID 0x00001001 (little-endian __u32 key: 01 10 00 00),
-    # struct slice_policy (40 bytes): sst=1 (eMBB), sd=100, allowed_ip=0, allowed_ports=[80,443,0,0], isolation_level=0 (Strict)
     pol_bytes = struct.pack("<III4HB3xQQ", 1, 100, 0, 80, 443, 0, 0, 0, 0, 0)
     pol_hex = [f"{b:02x}" for b in pol_bytes]
     _run(["bpftool", "map", "update", "pinned", str(BPF_PIN_DIR / "teid_slice_map"),
@@ -166,7 +154,6 @@ def bench_ebpf_xdp(flood_meta: Dict) -> Dict:
     st_after = _read_bpftool_prog_stats("xdp_firewall")
     rx_after = _get_rx_pkts_in_ns()
 
-    # Read actual kernel map drop counters
     blk_dump = json.loads(_run(["bpftool", "-j", "map", "dump", "pinned", str(BPF_PIN_DIR / "blocked_ip_map")]).stdout)
     if blk_dump:
         bv = blk_dump[0].get("formatted", {}).get("value", blk_dump[0].get("value", 0))
@@ -202,14 +189,14 @@ def bench_ebpf_xdp(flood_meta: Dict) -> Dict:
         "blocked_ip_xdp_drops": ip_drops,
         "gtpu_slice_xdp_drops": slice_viols,
         "stack_skb_delivered": rx_delivered,
-        "peak_rss_mb": 0.0,  # Zero userspace daemon memory in fast-path
+        "peak_rss_mb": 0.0,
     }
-    print(f"    -> Real XDP (`xdp_drop.o`) | kernel={ns_per_pkt} ns/pkt | ip_drops={ip_drops:,} | 5G_slice_drops={slice_viols:,} | delivered_to_stack={rx_delivered:,} | {res['replay_kpps']} kpps")
+    print(f"    -> Real XDP (`xdp_drop.o`) | kernel={ns_per_pkt} ns/pkt | ip_drops={ip_drops:,} | 5G_slice_drops={slice_viols:,} | {res['replay_kpps']} kpps")
     return res
 
 
 def bench_nftables(flood_meta: Dict) -> Dict:
-    print("  [2/4] Benchmarking Linux `nftables` (Netfilter Hook Drop)...")
+    print("  [2/4] Benchmarking Linux `nftables` (Netfilter Input Hook Drop)...")
     _run(["ip", "netns", "exec", NS_NAME, "nft", "add", "table", "ip", "kbench_tbl"])
     _run(["ip", "netns", "exec", NS_NAME, "nft", "add", "chain", "ip", "kbench_tbl", "input", "{", "type", "filter", "hook", "input", "priority", "0", ";", "policy", "accept", ";", "}"])
     _run(["ip", "netns", "exec", NS_NAME, "nft", "add", "rule", "ip", "kbench_tbl", "input", "ip", "saddr", "10.99.0.99", "counter", "drop"])
@@ -220,14 +207,8 @@ def bench_nftables(flood_meta: Dict) -> Dict:
     rx_after = _get_rx_pkts_in_ns()
 
     rules_txt = _run(["ip", "netns", "exec", NS_NAME, "nft", "list", "table", "ip", "kbench_tbl"]).stdout
-    drops = 0
-    for tok in rules_txt.split():
-        if tok.isdigit() and "packets" in rules_txt:
-            pass
-    import re
     m = re.search(r"counter packets (\d+)", rules_txt)
-    if m:
-        drops = int(m.group(1))
+    drops = int(m.group(1)) if m else 0
     _run(["ip", "netns", "exec", NS_NAME, "nft", "delete", "table", "ip", "kbench_tbl"])
 
     res = {
@@ -270,7 +251,7 @@ def bench_iptables(flood_meta: Dict) -> Dict:
 
 
 def bench_suricata_live_afpacket(flood_meta: Dict) -> Dict:
-    print("  [4/4] Benchmarking Suricata 8.0.3 (Userspace `AF_PACKET` Live Inspection on Flood PCAP)...")
+    print("  [4/4] Benchmarking Suricata 8.0.3 (Userspace `AF_PACKET` Inspection on Flood PCAP)...")
     log_dir = Path("/tmp/kbench_suri_logs")
     if log_dir.exists():
         shutil.rmtree(log_dir)
@@ -307,10 +288,10 @@ def main():
     print(" PROJECT #1 — STAGE 1: REAL KERNEL `xdp_drop.o` VS NFTABLES, IPTABLES & SURICATA (ISOLATED VETH)")
     print("=" * 94)
     RES_DIR.mkdir(parents=True, exist_ok=True)
-    flood_meta = build_mixed_flood_pcap(FLOOD_PCAP, n_pkts=120_000)
 
     try:
-        setup_veth_namespace()
+        mac_tx, mac_rx = setup_veth_namespace()
+        flood_meta = build_mixed_flood_pcap(FLOOD_PCAP, mac_tx, mac_rx, n_pkts=120_000)
         xdp_res = bench_ebpf_xdp(flood_meta)
         nft_res = bench_nftables(flood_meta)
         ipt_res = bench_iptables(flood_meta)
@@ -318,9 +299,7 @@ def main():
     finally:
         cleanup_all()
 
-    # Also capture native compiled `net-guard/build/bench_latency` (100,000 5G GTP-U frames)
     ng_out = _run(["taskset", "-c", "0", str(NET_GUARD_BENCH)]).stdout
-    import re
     m_mean = re.search(r"Mean Latency\s*:\s*([0-9.]+)\s*ns", ng_out)
     m_p99 = re.search(r"P99 Latency\s*:\s*([0-9.]+)\s*ns", ng_out)
     ng_res = {
