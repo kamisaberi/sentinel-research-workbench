@@ -5,7 +5,7 @@ Recognition Benchmark Across 6 Geriatric Activities & Transitions:
   Classes: 0=empty, 1=sitting, 2=standing, 3=walking, 4=sit_transition, 5=walk_transition
 Uses synchronized 6-antenna-pair (`ant01..ant23`) physical trials with strict trial-level holdouts
 (train on trials 1..15, calibrate on trial 16..17, test on unseen trials 18..19) across
-MLP-CSI, CNN-LSTM, ResNet-CSI, THAT-Transformer, ViT-CSI, and 3-Phase `SentinelCSIHyperNet` ONNX.
+MLP-CSI, CNN-LSTM, ResNet-CSI, THAT-Transformer, ViT-CSI, and Decoupled `SentinelCSIHyperNet` ONNX.
 """
 import json
 import re
@@ -66,14 +66,13 @@ def load_hf_trials() -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np
         min_l = min(len(a) for a in arrs)
         if min_l < SEQ_LEN + 2:
             continue
-        mat = np.column_stack([a[:min_l] for a in arrs]).astype(np.float32)  # (T, 6)
+        mat = np.column_stack([a[:min_l] for a in arrs]).astype(np.float32)
         Xw = np.lib.stride_tricks.sliding_window_view(mat, window_shape=SEQ_LEN, axis=0)
         Xw = np.transpose(Xw, (0, 2, 1))[::4].astype(np.float32)
         by_cls[ACT_MAP[act_tok]].append((trial_key, Xw))
 
     for c_id, t_list in sorted(by_cls.items()):
         n_t = len(t_list)
-        # Strict trial-level split: ~70% train trials, ~15% cal trials, ~15% unseen test trials
         i1 = max(1, int(0.70 * n_t))
         i2 = max(i1 + 1, int(0.85 * n_t)) if n_t >= 3 else i1
         for k, (_, Xw) in enumerate(t_list):
@@ -136,7 +135,7 @@ def main():
         preds[mname] = yp
         res["models"][mname] = {"metrics": multiclass_metrics(y_te, yp, 6), "hardware": hw}
 
-    # 6. Blackbox Sentinel 3-Phase CSI-HyperNet ONNX
+    # 6. Blackbox Sentinel CSI-HyperNet ONNX
     torch.manual_seed(56)
     m_sent = SentinelCSIHyperNet(SEQ_LEN, N_CH, 6)
     opt1 = torch.optim.AdamW(m_sent.parameters(), lr=3e-3, weight_decay=1e-4)
@@ -153,8 +152,8 @@ def main():
     print()
 
     opt2 = torch.optim.AdamW(m_sent.parameters(), lr=3e-3, weight_decay=1e-4)
-    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt2, T_max=16)
-    for ep in range(1, 17):
+    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt2, T_max=18)
+    for ep in range(1, 19):
         m_sent.train()
         perm = torch.randperm(len(Xt))
         for s in range(0, len(Xt), 256):
@@ -162,10 +161,10 @@ def main():
             xb, yb = Xt[idx], yt[idx]
             opt2.zero_grad()
             lg, mu, _, rec = m_sent.encode_all(xb)
-            (F.cross_entropy(lg, yb) + 0.25 * F.mse_loss(rec, xb.mean(dim=1)) + 1.5 * compute_rbf_hsic(mu[:, :4], mu[:, 4:12])).backward()
+            (F.cross_entropy(lg, yb) + 0.15 * F.mse_loss(rec, xb.mean(dim=1)) + 1.2 * compute_rbf_hsic(mu[:, :4], mu[:, 4:12])).backward()
             opt2.step()
         sched.step()
-        print(f"\r  [6/6 Sentinel P2-FineT] epoch {ep:2d}/16", end="", flush=True)
+        print(f"\r  [6/6 Sentinel P2-FineT] epoch {ep:2d}/18", end="", flush=True)
     print()
 
     m_sent.eval()
