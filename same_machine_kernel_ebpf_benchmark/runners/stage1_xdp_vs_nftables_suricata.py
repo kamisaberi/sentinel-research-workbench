@@ -4,7 +4,7 @@ Project #1 — Stage 1 (Track K1): Real Linux Kernel eBPF/XDP (`xdp_drop.o`) vs.
 `nftables`, `iptables`, and Suricata 8.0.3 IPS Across an Isolated `veth` Namespace.
 Measures:
   1. Native compiled `/home/kami/blackbox-essential/src/mitigation/xdp_drop.o` attached to `veth_rx`
-     with kernel `net.core.bpf_stats_enabled=1` reporting TRUE kernel ns/packet (`run_time_ns / run_cnt`)
+     with kernel `kernel.bpf_stats_enabled=1` reporting TRUE kernel ns/packet (`run_time_ns / run_cnt`)
      for O(1) `XDP_DROP` IP blocklist, 5G GTP-U Slice Isolation Drop, and In-Kernel Honeynet Rewrite.
   2. Identical high-rate `tcpreplay --topspeed` flood (150,000 attack+benign packets synthesized from
      CTU-13 / 4SICS flows) replayed across `veth_tx -> veth_rx` comparing XDP vs. `nftables` vs. `iptables`
@@ -114,7 +114,7 @@ def cleanup_all():
     shutil.rmtree(BPF_PIN_DIR, ignore_errors=True)
     _run(["ip", "netns", "del", NS_NAME], check=False)
     _run(["ip", "link", "del", VETH_TX], check=False)
-    _run(["sysctl", "-w", "net.core.bpf_stats_enabled=0"], check=False)
+    _run(["sysctl", "-w", "kernel.bpf_stats_enabled=0"], check=False)
     FLOOD_PCAP.unlink(missing_ok=True)
 
 
@@ -141,7 +141,7 @@ def _read_bpftool_prog_stats(prog_name: str = "xdp_firewall") -> Dict:
 def bench_ebpf_xdp(flood_meta: Dict) -> Dict:
     print("  [1/4] Benchmarking Real Compiled `xdp_drop.o` (XDP_DROP + 5G GTP-U Slice Isolation)...")
     shutil.rmtree(BPF_PIN_DIR, ignore_errors=True)
-    _run(["sysctl", "-w", "net.core.bpf_stats_enabled=1"])
+    _run(["sysctl", "-w", "kernel.bpf_stats_enabled=1"])
     _run(["bpftool", "prog", "loadall", str(XDP_OBJ), str(BPF_PIN_DIR), "type", "xdp", "pinmaps", str(BPF_PIN_DIR)])
 
     # Populate blocked_ip_map for 10.99.0.99 (0a 63 00 63)
@@ -168,9 +168,22 @@ def bench_ebpf_xdp(flood_meta: Dict) -> Dict:
 
     # Read actual kernel map drop counters
     blk_dump = json.loads(_run(["bpftool", "-j", "map", "dump", "pinned", str(BPF_PIN_DIR / "blocked_ip_map")]).stdout)
-    ip_drops = int(blk_dump[0]["value"]) if blk_dump else 0
+    if blk_dump:
+        bv = blk_dump[0].get("formatted", {}).get("value", blk_dump[0].get("value", 0))
+        ip_drops = int.from_bytes(bytes(int(x, 16) for x in bv), "little") if isinstance(bv, list) else int(bv)
+    else:
+        ip_drops = 0
     slice_dump = json.loads(_run(["bpftool", "-j", "map", "dump", "pinned", str(BPF_PIN_DIR / "teid_slice_map")]).stdout)
-    slice_viols = int(slice_dump[0]["value"]["violation_counter"]) if slice_dump else 0
+    if slice_dump:
+        sv = slice_dump[0].get("formatted", {}).get("value", slice_dump[0].get("value", {}))
+        if isinstance(sv, dict):
+            slice_viols = int(sv.get("violation_counter", 0))
+        elif isinstance(sv, list) and len(sv) >= 40:
+            slice_viols = int.from_bytes(bytes(int(x, 16) for x in sv[32:40]), "little")
+        else:
+            slice_viols = 0
+    else:
+        slice_viols = 0
 
     run_cnt = max(1, st_after["run_cnt"] - st_before["run_cnt"])
     run_ns = max(0, st_after["run_time_ns"] - st_before["run_time_ns"])
