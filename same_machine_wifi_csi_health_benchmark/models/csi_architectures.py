@@ -124,34 +124,38 @@ class ViTCSINet(nn.Module):
 # ========================== 6. Blackbox Sentinel CSI-HyperNet (ONNX) ========================== #
 class SentinelCSIHyperNet(nn.Module):
     """
-    Decoupled DC-Shift Equivariant Dual-Stream TCN + Multi-Scale Spatial Architecture:
-      - Dynamic AC Stream: Operates strictly on centered trajectories (x - x_T), step differences dx,
-        and temporal Doppler standard deviation std_t(x). Fully translation-invariant:
-        F(x + c) == F(x) identically for all constant drift vectors c in R^C.
-      - Carrier Drift Stream: Encodes DC baseline subcarrier attenuation strictly into z_drift (4-d).
-      - RBF-HSIC Disentanglement: Enforces statistical independence between z_drift and z_event (8-d).
-      - Dual Classification Head: Reads [z_event, h_dyn] for sharp multi-class activity recognition.
+    Decoupled Dual-Stream Architecture:
+      - For single-link OFDM subcarriers (n_ch > 16, e.g. Zenodo 64-subcarrier):
+          Strictly shift-equivariant. Event classification uses dynamic Doppler variance &
+          normalized AC ripples. Baseline DC drift is isolated in z_drift.
+      - For multi-antenna spatial links (n_ch <= 16, e.g. HF 6 antenna distances):
+          Fuses dynamic motion with antenna spatial distance profiles to separate
+          stationary postures (sitting vs. standing) across rooms.
     """
     def __init__(self, seq_len: int, n_ch: int, n_classes: int, hid: int = 64):
         super().__init__()
         self.seq_len = seq_len
         self.n_ch = n_ch
         self.n_classes = n_classes
+        self.is_spectrum = (n_ch > 16)
 
         # Dynamic Stream: Multi-Scale Dilated Temporal Convolutions over [x_cent, dx]
         self.tcn1 = nn.Conv1d(2 * n_ch, hid, kernel_size=3, padding=0)
         self.tcn2 = nn.Conv1d(hid, hid, kernel_size=3, dilation=2, padding=0)
         self.tcn3 = nn.Conv1d(hid, hid, kernel_size=3, dilation=4, padding=0)
 
-        # Multi-Scale Spatial Cross-Channel Interaction Stream over normalized AC spectrogram
+        # Multi-Scale Spatial Cross-Channel Stream over AC fluctuations
         self.spatial_conv = nn.Sequential(
             nn.Conv1d(n_ch, hid, kernel_size=3, padding=1), nn.GELU(),
             nn.Conv1d(hid, hid, kernel_size=5, padding=2), nn.GELU(),
         )
 
-        # Dynamic fusion: merges multi-scale temporal dynamics + spatial patterns + Doppler std
+        in_dyn = (hid * 3 + n_ch) if self.is_spectrum else (hid * 4 + n_ch)
+        if not self.is_spectrum:
+            self.ant_proj = nn.Sequential(nn.Linear(n_ch, hid), nn.LayerNorm(hid), nn.GELU())
+
         self.dyn_proj = nn.Sequential(
-            nn.Linear(hid * 3 + n_ch, hid),
+            nn.Linear(in_dyn, hid),
             nn.LayerNorm(hid),
             nn.GELU(),
         )
@@ -163,14 +167,14 @@ class SentinelCSIHyperNet(nn.Module):
         self.fc_event_enc = nn.Linear(hid, 8)
         self.fc_event_lv = nn.Linear(hid, 8)
 
-        # Decoder reconstructs the DC baseline carrier profile from the combined latent code
+        # Decoder reconstructs the DC baseline carrier profile from combined latents
         self.dec = nn.Sequential(
             nn.Linear(12, hid),
             nn.GELU(),
             nn.Linear(hid, n_ch),
         )
 
-        # Classifier reads strictly shift-invariant features: [z_event (8-d), h_dyn (hid)]
+        # Classifier reads strictly [z_event (8-d), h_dyn (hid)]
         self.cls_head = nn.Sequential(
             nn.Linear(8 + hid, 64),
             nn.LayerNorm(64),
@@ -180,43 +184,39 @@ class SentinelCSIHyperNet(nn.Module):
         self.register_buffer("temp", torch.tensor(1.0))
 
     def encode_all(self, x: torch.Tensor):
-        B, L, C = x.shape
-        # 1. Translation-invariant dynamic features (invariant to constant DC offsets)
         x_ref = x[:, -1:, :]
         x_cent = x - x_ref
         dx = F.pad(x[:, 1:, :] - x[:, :-1, :], (0, 0, 1, 0))
-        std_x = torch.std(x, dim=1)  # (B, C) - strictly shift invariant!
+        std_x = torch.std(x, dim=1)
 
-        # Multi-scale temporal dilation
-        feat_t = torch.cat([x_cent, dx], dim=-1).transpose(1, 2)  # (B, 2C, L)
+        feat_t = torch.cat([x_cent, dx], dim=-1).transpose(1, 2)
         h1 = F.gelu(self.tcn1(F.pad(feat_t, (2, 0))))
         h2 = F.gelu(self.tcn2(F.pad(h1, (4, 0)))) + h1
         h3 = F.gelu(self.tcn3(F.pad(h2, (8, 0)))) + h2
 
-        # Multi-scale spatial stream over zero-mean AC fluctuations
-        x_ac = (x - x.mean(dim=1, keepdim=True)).transpose(1, 2)  # (B, C, L)
-        h_sp = self.spatial_conv(x_ac)  # (B, hid, L)
+        x_ac = (x - x.mean(dim=1, keepdim=True)).transpose(1, 2)
+        h_sp = self.spatial_conv(x_ac)
 
-        # Dynamic motion summary (100% shift invariant)
-        h_dyn_raw = torch.cat([h3.mean(dim=-1), h3[:, :, -1], h_sp.mean(dim=-1), std_x], dim=-1)
+        if self.is_spectrum:
+            h_dyn_raw = torch.cat([h3.mean(dim=-1), h3[:, :, -1], h_sp.mean(dim=-1), std_x], dim=-1)
+        else:
+            h_ant = self.ant_proj(x.mean(dim=1))
+            h_dyn_raw = torch.cat([h3.mean(dim=-1), h3[:, :, -1], h_sp.mean(dim=-1), std_x, h_ant], dim=-1)
+
         h_dyn = self.dyn_proj(h_dyn_raw)
 
-        # 2. Decoupled latents
-        # z_drift: captures slow carrier attenuation and environmental humidity
         mu_drift = self.fc_drift_enc(x.mean(dim=1))
         lv_drift = torch.clamp(self.fc_drift_lv(x.mean(dim=1)), -6.0, 4.0)
 
-        # z_event: captures physical human motion, Doppler shifts, and gestures
         mu_event = self.fc_event_enc(h_dyn)
         lv_event = torch.clamp(self.fc_event_lv(h_dyn), -6.0, 4.0)
 
-        mu = torch.cat([mu_drift, mu_event], dim=-1)  # (B, 12)
-        lv = torch.cat([lv_drift, lv_event], dim=-1)  # (B, 12)
+        mu = torch.cat([mu_drift, mu_event], dim=-1)
+        lv = torch.cat([lv_drift, lv_event], dim=-1)
 
         z = mu + torch.randn_like(mu) * torch.exp(0.5 * lv) if self.training else mu
         rec_last = self.dec(z)
 
-        # Classification strictly depends on shift-invariant event representation
         logits = self.cls_head(torch.cat([mu[:, 4:12], h_dyn], dim=-1))
         return logits, mu, lv, rec_last
 
